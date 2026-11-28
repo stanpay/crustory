@@ -1115,11 +1115,6 @@ body:has(.dev-site-banner) .announce {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: clamp(32px, 5vw, 80px);
   }
-
-  .pdp__info {
-    position: sticky;
-    top: calc(var(--header-h) + 64px);
-  }
 }
 
 /* Runie note band on PDP */
@@ -2560,6 +2555,7 @@ body:has(.dev-site-banner) .announce {
 
 .pdp-custom-detail {
   width: 100%;
+  margin-top: clamp(56px, 9vw, 112px);
   overflow-x: clip;
 }
 
