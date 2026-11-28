@@ -267,6 +267,10 @@ body:has(.dev-site-banner) .announce {
 .hd__top > a.wordmark {
   grid-column: 2;
   justify-self: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 8px;
+  box-sizing: content-box;
 }
 
 .hd__util {

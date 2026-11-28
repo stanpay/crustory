@@ -26,10 +26,21 @@ export function Header({
   const [userName, setUserName] = useState<string | null>(initialUserName);
   const [loggingOut, setLoggingOut] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
 
   function closeMenu() {
     setOpen(false);
+  }
+
+  function getMenuFocusables() {
+    const root = menuPanelRef.current;
+    if (!root) return [] as HTMLElement[];
+    return Array.from(
+      root.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex !== -1);
   }
 
   const nav = useMemo(
@@ -91,7 +102,27 @@ export function Header({
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMenu();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusables = getMenuFocusables();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey) {
+        if (!active || active === first || !menuPanelRef.current?.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !menuPanelRef.current?.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -198,7 +229,14 @@ export function Header({
             aria-label={t("closeMenu")}
             onClick={closeMenu}
           />
-          <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label={t("menu")}>
+          <div
+            ref={menuPanelRef}
+            className="menu"
+            id="site-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t("menu")}
+          >
             <div className="menu__top">
               <Link href="/" className="wordmark" onClick={closeMenu} aria-label={t("homeAria")}>
                 <Wordmark />
@@ -254,7 +292,12 @@ export function Header({
               <Link href="/policies/guide" onClick={closeMenu}>
                 {t("guide")}
               </Link>
-              <a href="https://www.instagram.com/crustory_jeju/" target="_blank" rel="noreferrer">
+              <a
+                href="https://www.instagram.com/crustory_jeju/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={closeMenu}
+              >
                 Instagram
               </a>
             </div>
