@@ -595,10 +595,10 @@ export function buildGoods1128(
         ja: "スタックCRUSTORYロゴのノットストラップエコバッグ",
       },
       lead: {
-        ko: "매듭 스트랩이 포인트인 에코백. 장보기·산책·피자 픽업까지, 손을 가볍게 해 줍니다.",
-        en: "A tote with knot straps. From errands to pizza pickup—keeps your hands light.",
-        zh: "结带设计的环保袋。买菜、散步、取披萨，都让双手轻松。",
-        ja: "ノットストラップがポイントのエコバッグ。買い出しからピザの受け取りまで、手を軽くします。",
+        ko: "매듭 스트랩이 포인트인 에코백. 장보기·산책·여행까지, 손을 가볍게 해 줍니다.",
+        en: "A tote with knot straps. From errands to walks—keeps your hands light.",
+        zh: "结带设计的环保袋。买菜、散步、出行，都让双手轻松。",
+        ja: "ノットストラップがポイントのエコバッグ。買い出しから散歩・旅まで、手を軽くします。",
       },
       storyTitle: {
         ko: "내려놓고 쉬어도 돼",
