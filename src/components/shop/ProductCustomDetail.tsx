@@ -11,6 +11,7 @@ import {
 import { useLocale } from "@/components/i18n/LocaleProvider";
 
 type Props = {
+  /** 가능하면 서버에서 미리 sanitize된 HTML */
   html: string;
   css: string;
 };

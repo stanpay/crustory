@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductDetailContent } from "@/components/pages/ProductDetailContent";
 import { parseImages, PRODUCT_IMAGE_FALLBACK } from "@/lib/format";
 import { messages, OG_LOCALE, pickLocalized } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
-import { prisma } from "@/lib/prisma";
 import {
-  productListSelect,
-  toPublicProductListItem,
-} from "@/lib/product-public";
+  deprioritizeDetailImages,
+  sanitizeDetailHtml,
+} from "@/lib/product-detail";
+import {
+  getProductForPdp,
+  getRelatedProducts,
+} from "@/lib/product-queries";
+import { toPublicProductListItem } from "@/lib/product-public";
 import {
   buildProductJsonLd,
   DEFAULT_OG_IMAGE,
@@ -21,8 +25,8 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await prisma.product.findUnique({ where: { slug } });
-  if (!product) return { title: "Product" };
+  const product = await getProductForPdp(slug);
+  if (!product || !product.published) return { title: "Product" };
 
   const locale = await getRequestLocale();
   const m = messages[locale];
@@ -47,19 +51,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetailPage({ params }: Props) {
-  await connection();
   const { slug } = await params;
-  const product = await prisma.product.findUnique({ where: { slug } });
+  const product = await getProductForPdp(slug);
   if (!product || !product.published) notFound();
 
-  const relatedRows = await prisma.product.findMany({
-    where: { published: true, NOT: { id: product.id } },
-    orderBy: { createdAt: "asc" },
-    take: 4,
-    select: productListSelect,
-  });
-
   const images = parseImages(product.images);
+  const heroSrc = images[0] || PRODUCT_IMAGE_FALLBACK;
+  // 관련 상품 조회보다 먼저 preload 힌트를 보내 갤러리 LCP를 앞당긴다.
+  preload(heroSrc, { as: "image", fetchPriority: "high" });
+
+  const relatedRows = await getRelatedProducts(product.id);
 
   return (
     <>
@@ -82,7 +83,9 @@ export default async function ProductDetailPage({ params }: Props) {
           descriptionI18n: product.descriptionI18n,
           images: product.images,
           saleType: product.saleType,
-          detailHtml: product.detailHtml,
+          detailHtml: deprioritizeDetailImages(
+            sanitizeDetailHtml(product.detailHtml),
+          ),
           detailCss: product.detailCss,
         }}
         related={relatedRows.map(toPublicProductListItem)}

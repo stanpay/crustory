@@ -5,6 +5,7 @@ import {
   productListSelect,
   toPublicProductListItem,
 } from "@/lib/product-public";
+import { revalidateProductCaches } from "@/lib/revalidate-products";
 import { z } from "zod";
 
 export async function GET(req: Request) {
@@ -64,6 +65,7 @@ export async function POST(req: Request) {
         options: JSON.stringify(body.options),
       },
     });
+    revalidateProductCaches(product.slug);
     return NextResponse.json({ product });
   } catch (e) {
     if (e instanceof Error && e.message === "UNAUTHORIZED") {

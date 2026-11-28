@@ -52,6 +52,7 @@ export function ProductCard({
         />
         <Link
           href={`/shop/${slug}`}
+          prefetch
           className="product-card__image-link"
           aria-label={displayName}
         />
@@ -65,7 +66,7 @@ export function ProductCard({
           )
         )}
       </div>
-      <Link href={`/shop/${slug}`} className="product-card__link">
+      <Link href={`/shop/${slug}`} prefetch className="product-card__link">
         <h3 className="product-card__name">{displayName}</h3>
         <p className="product-card__price">{formatPrice(price, locale)}</p>
       </Link>

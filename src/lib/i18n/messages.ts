@@ -984,10 +984,10 @@ const dict = {
     ja: "商品・購入案内",
   },
   guideShopBody: {
-    ko: "Shop은 상품 소개용입니다. 현재 온라인 장바구니·주문·결제는 제공하지 않습니다. 궁금한 점은",
-    en: "Shop is for browsing products. Online cart, orders, and payment aren't available yet. Leave questions via",
-    zh: "Shop 用于介绍商品。目前不提供在线购物车、下单与支付。有疑问请",
-    ja: "Shopは商品紹介用です。現在オンラインカート・注文・決済は提供していません。ご質問は",
+    ko: "Shop은 상품 소개용입니다. 궁금한 점은",
+    en: "Shop is for browsing products. Leave questions via",
+    zh: "Shop 用于介绍商品。有疑问请",
+    ja: "Shopは商品紹介用です。ご質問は",
   },
   guidePizzaTitle: { ko: "매장·피자", en: "Store & pizza", zh: "门店与披萨", ja: "店舗・ピザ" },
   guidePizzaBody: {

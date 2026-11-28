@@ -938,6 +938,69 @@ body:has(.dev-site-banner) .announce {
 }
 
 /* ── Product detail ──────────────────────────────────────── */
+.pdp-skeleton {
+  display: block;
+  background: color-mix(in srgb, var(--ink) 6%, var(--tile, var(--paper-2)));
+  border-radius: 2px;
+  animation: pdp-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.pdp-skeleton--crumb {
+  width: 120px;
+  height: 14px;
+  margin-block: 3px;
+}
+
+.pdp-skeleton--gallery {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 0;
+}
+
+.pdp-skeleton--cat {
+  width: 64px;
+  height: 13px;
+}
+
+.pdp-skeleton--title {
+  width: min(280px, 90%);
+  height: 28px;
+  margin-top: 10px;
+}
+
+.pdp-skeleton--price {
+  width: 96px;
+  height: 18px;
+  margin-top: 12px;
+}
+
+.pdp-skeleton--lead {
+  width: 100%;
+  height: 14px;
+  margin-top: 20px;
+}
+
+.pdp-skeleton--lead-short {
+  width: 72%;
+  margin-top: 8px;
+}
+
+.pdp-skeleton--cta {
+  width: 100%;
+  height: 44px;
+  margin-top: 28px;
+}
+
+@keyframes pdp-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
 .crumbs {
   font-size: 13px;
   color: var(--ink-3);

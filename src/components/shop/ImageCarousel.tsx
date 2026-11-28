@@ -22,6 +22,8 @@ type Props = {
   height?: number;
   /** When set, overrides hover/focus pause (e.g. parent card hover). */
   paused?: boolean;
+  /** PDP LCP — 첫 장에 high fetch priority */
+  priority?: boolean;
 };
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
@@ -60,6 +62,7 @@ export function ImageCarousel({
   width = 800,
   height = 800,
   paused: pausedProp,
+  priority = false,
 }: Props) {
   const { t } = useLocale();
   const slides = images.length > 0 ? images : [PRODUCT_IMAGE_FALLBACK];
@@ -167,19 +170,24 @@ export function ImageCarousel({
           style={{ transform: `translate3d(-${pos * 100}%, 0, 0)` }}
           onTransitionEnd={onTrackTransitionEnd}
         >
-          {loopSlides.map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={`${src}-${i}`}
-              src={src}
-              alt={i === realIndex ? alt : ""}
-              width={width}
-              height={height}
-              loading={i === 0 ? "eager" : "lazy"}
-              draggable={false}
-              aria-hidden={i !== realIndex}
-            />
-          ))}
+          {loopSlides.map((src, i) => {
+            const isLcp = priority && i === 0;
+            return (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={`${src}-${i}`}
+                src={src}
+                alt={i === realIndex ? alt : ""}
+                width={width}
+                height={height}
+                loading={isLcp || i === 0 ? "eager" : "lazy"}
+                fetchPriority={isLcp ? "high" : i === 0 ? "auto" : "low"}
+                decoding={isLcp ? "sync" : "async"}
+                draggable={false}
+                aria-hidden={i !== realIndex}
+              />
+            );
+          })}
         </div>
       </div>
 
