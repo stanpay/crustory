@@ -246,7 +246,7 @@ body:has(.dev-site-banner) .announce {
   display: inline;
 }
 
-/* 공식 로고(브랜드 매뉴얼 v2) — font-size가 로고 높이. 화면 최소 높이 20px, 색은 검정 */
+/* 공식 로고(검정, crustory_logo.pdf) — font-size가 로고 높이. 화면 최소 높이 20px */
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -1460,9 +1460,27 @@ body:has(.dev-site-banner) .announce {
   margin-top: 16px;
 }
 
+.story-tile__comic {
+  margin: 16px 0 0;
+}
+
+.story-tile__comic img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 @media (min-width: 720px) {
   .stories {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .story-tile--comic {
+    grid-column: 1 / -1;
+  }
+
+  .story-tile__comic {
+    max-width: 840px;
   }
 }
 
@@ -1474,6 +1492,30 @@ body:has(.dev-site-banner) .announce {
 
 .block {
   padding-top: clamp(64px, 9vw, 120px);
+}
+
+/* Runie story comic */
+.runie-comic {
+  margin: clamp(32px, 5vw, 56px) auto 0;
+  max-width: 840px;
+}
+
+.runie-comic img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.runie-comic figcaption {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  line-height: 1.55;
+}
+
+.runie-comic__back {
+  margin: 28px auto 64px;
+  max-width: 840px;
 }
 
 /* ── Long-form story pages ────────────────────────────── */

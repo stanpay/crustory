@@ -96,18 +96,18 @@ export function MeetRunieContent() {
               {t("homeCtaGoods")}
             </Link>
           </article>
-          <article className="story-tile">
+          <article className="story-tile story-tile--comic">
             <p className="story-tile__meta">{t("runieNextMeta")}</p>
             <h3>{t("runieNextTitle")}</h3>
             <p>{t("runieNextBody")}</p>
-            <a
-              href="https://www.instagram.com/crustory_jeju/"
-              target="_blank"
-              rel="noreferrer"
-              className="arrow-link"
-            >
-              {t("runieIgCta")}
-            </a>
+            <figure className="story-tile__comic">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/story/runie-story-comic.webp"
+                alt={t("runieComicAlt")}
+                loading="lazy"
+              />
+            </figure>
           </article>
         </div>
       </section>
