@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AdminDeleteButton } from "@/components/admin/AdminDeleteButton";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -42,7 +43,7 @@ export default async function AdminNoticesPage() {
             <th>문구</th>
             <th>노출</th>
             <th>수정일</th>
-            <th>편집</th>
+            <th>관리</th>
           </tr>
         </thead>
         <tbody>
@@ -56,9 +57,15 @@ export default async function AdminNoticesPage() {
               </td>
               <td>{n.updatedAt.toLocaleString("ko-KR")}</td>
               <td>
-                <Link href={`/admin/notices/${n.id}/edit`} className="btn btn-ghost">
-                  수정
-                </Link>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+                  <Link href={`/admin/notices/${n.id}/edit`} className="btn btn-ghost">
+                    수정
+                  </Link>
+                  <AdminDeleteButton
+                    endpoint={`/api/admin/notices/${n.id}`}
+                    confirmMessage={`「${n.title}」 공지를 삭제할까요?`}
+                  />
+                </div>
               </td>
             </tr>
           ))}

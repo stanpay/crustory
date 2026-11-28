@@ -77,3 +77,36 @@ export async function PATCH(req: Request, ctx: Ctx) {
     return NextResponse.json({ error: "상품 수정 실패" }, { status: 500 });
   }
 }
+
+export async function DELETE(_req: Request, ctx: Ctx) {
+  try {
+    await requireAdmin();
+    const { slug } = await ctx.params;
+
+    const product = await prisma.product.findUnique({
+      where: { slug },
+      select: { id: true, _count: { select: { orderItems: true } } },
+    });
+    if (!product) {
+      return NextResponse.json({ error: "상품을 찾을 수 없습니다." }, { status: 404 });
+    }
+    if (product._count.orderItems > 0) {
+      return NextResponse.json(
+        {
+          error:
+            "주문 이력이 있는 상품은 삭제할 수 없습니다. 비공개로 전환해 주세요.",
+        },
+        { status: 409 },
+      );
+    }
+
+    await prisma.product.delete({ where: { slug } });
+    return NextResponse.json({ ok: true });
+  } catch (e) {
+    if (e instanceof Error && e.message === "UNAUTHORIZED") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+    console.error(e);
+    return NextResponse.json({ error: "상품 삭제 실패" }, { status: 500 });
+  }
+}

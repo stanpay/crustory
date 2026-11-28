@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import { useRouter } from "next/navigation";
+import { AdminDeleteButton } from "@/components/admin/AdminDeleteButton";
 
 type Props = {
   product: {
@@ -188,6 +189,17 @@ export function ProductStockForm({ product }: Props) {
             {savingStock ? "…" : "확인"}
           </button>
           {msg && <span className="admin-product-card__msg">{msg}</span>}
+        </div>
+
+        <div
+          className="admin-product-card__actions"
+          style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 8 }}
+        >
+          <AdminDeleteButton
+            endpoint={`/api/products/${product.slug}`}
+            confirmMessage={`「${product.name}」 상품을 삭제할까요?`}
+            style={{ minHeight: 32, height: 32, padding: "0 10px", fontSize: "0.8rem" }}
+          />
         </div>
       </div>
     </article>
