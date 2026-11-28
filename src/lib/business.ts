@@ -8,6 +8,8 @@ export const business = {
   businessType: "도매 및 소매업",
   businessItem: "기념품, 관광 민예품 및 장식용품 소매업",
   openedAt: "2026년 11월 1일",
+  /** 굿즈 명함(public/products/business-card.webp) 기준 */
+  email: "cute_lovee@naver.com",
   instagram: "https://www.instagram.com/crustory_jeju/",
   instagramHandle: "@crustory_jeju",
   kakaoChannel: "https://pf.kakao.com/_npFwX",

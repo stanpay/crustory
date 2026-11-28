@@ -917,7 +917,6 @@ const dict = {
     zh: "提交。",
     ja: "から可能です。",
   },
-  loginWithdrawLink: { ko: "회원탈퇴", en: "Delete account", zh: "注销账户", ja: "会員退会" },
   accountTitle: { ko: "계정", en: "Account", zh: "账户", ja: "アカウント" },
   accountLead: {
     ko: "스토어 정책에 따라 회원탈퇴를 제공합니다.",
@@ -975,34 +974,136 @@ const dict = {
     ja: "カカオログインでアカウントを作れます。削除は",
   },
 
-  // —— privacy (short page) ——
+  // —— privacy ——
   privacyTitle: {
     ko: "개인정보처리방침",
     en: "Privacy policy",
     zh: "隐私政策",
     ja: "プライバシーポリシー",
   },
-  privacyP1: {
-    ko: "크러스토리는 고객 문의·계정 처리를 위해 이름, 이메일, 연락처를 수집할 수 있습니다. 온라인 주문·PG 결제는 사용하지 않으며 카드 번호를 저장하지 않습니다. 앱 이용 시 안내 푸시를 위해 알림 토큰을 수집할 수 있습니다.",
-    en: "CRUSTORY may collect name, email, and contact details for inquiries and accounts. We don't run online orders or PG payments and don't store card numbers. The app may collect notification tokens for push alerts.",
-    zh: "CRUSTORY 可能为客户咨询与账户处理收集姓名、邮箱与联系方式。我们不使用在线订单或支付网关，也不存储卡号。使用应用时可能为推送通知收集通知令牌。",
-    ja: "CRUSTORYはお問い合わせ・アカウント処理のため、氏名・メール・連絡先を収集することがあります。オンライン注文・PG決済は使わず、カード番号は保存しません。アプリ利用時は案内プッシュのため通知トークンを収集することがあります。",
+  privacyMetaDescription: {
+    ko: "크러스토리 개인정보 수집·이용, 카카오 로그인, 분석 도구, 보관·파기 및 권리 행사 안내.",
+    en: "How CRUSTORY collects and uses personal data, Kakao login, analytics, retention, and your rights.",
+    zh: "CRUSTORY 如何收集与使用个人信息、Kakao 登录、分析工具、保存销毁与权利行使说明。",
+    ja: "CRUSTORYの個人情報の収集・利用、カカオログイン、分析ツール、保管・廃棄および権利行使のご案内。",
   },
-  privacyP2: {
-    ko: "수집된 정보는 관련 법령에 따른 보관 기간 동안 유지되며, 목적 달성 후 파기합니다. 회원은",
-    en: "Collected data is kept for the periods required by law and deleted when the purpose is fulfilled. Members can request deletion on the",
-    zh: "所收集信息在相关法律规定的期限内保存，目的达成后销毁。会员可在",
-    ja: "収集した情報は関連法令の保管期間中保持し、目的達成後に破棄します。会員は",
+  privacyEffective: {
+    ko: "시행일: 2026년 11월 1일",
+    en: "Effective: November 1, 2026",
+    zh: "生效日期：2026年11月1日",
+    ja: "施行日: 2026年11月1日",
   },
-  privacyP2After: {
-    ko: "에서 계정 삭제를 요청할 수 있습니다. 자세한 운영 정책은 정식 오픈 전 확정본으로 교체됩니다.",
-    en: " page. Detailed operating policy will be replaced with a final version before official launch.",
-    zh: "申请删除账户。详细运营政策将在正式上线前以确定版替换。",
-    ja: "からアカウント削除を依頼できます。詳細な運用ポリシーは正式オープン前に確定版へ差し替えます。",
+  privacyLegalNote: {
+    ko: "",
+    en: "The Korean text below is the reference version for legal purposes.",
+    zh: "以下韩文正文为法律参考版本。",
+    ja: "下記の韓国語本文を法的な参考とします。",
+  },
+  privacyIntro: {
+    ko: "크러스토리(이하 “회사”)는 「개인정보 보호법」 등 관련 법령에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속·원활하게 처리할 수 있도록 다음과 같이 개인정보처리방침을 수립·공개합니다.",
+    en: "CRUSTORY (“Company”) establishes and discloses this privacy policy to protect personal information under applicable law and to handle related requests promptly.",
+    zh: "CRUSTORY（以下简称“公司”）依据相关法律法规制定并公开本隐私政策，以保护个人信息并及时处理相关请求。",
+    ja: "CRUSTORY（以下「当社」）は関連法令に従い個人情報を保護し、関連するお問い合わせを円滑に処理するため、本プライバシーポリシーを定め公開します。",
+  },
+  privacyS1Title: {
+    ko: "1. 수집하는 개인정보 항목 및 수집 방법",
+    en: "1. Data we collect and how",
+    zh: "1. 收集的个人信息与方式",
+    ja: "1. 収集する個人情報と方法",
+  },
+  privacyS1Body: {
+    ko: "회사는 서비스 제공을 위해 다음 정보를 수집할 수 있습니다.\n• 회원(카카오 로그인): 카카오 식별자, 닉네임·프로필 등 카카오가 동의 범위에서 제공하는 정보, 이메일(제공되는 경우)\n• 고객 문의: 이름, 이메일, 연락처, 문의 내용(카카오 채널·인스타그램·이메일 등)\n• 앱 이용: 푸시 알림 발송을 위한 디바이스 알림 토큰\n• 자동 수집: 접속 로그, 기기·브라우저 정보, 쿠키 및 유사 기술, 이용 행태(Google Analytics / Google Tag Manager, Microsoft Clarity)\n온라인 주문·PG 결제는 운영하지 않으며, 카드 번호 등 결제 정보는 저장하지 않습니다.",
+    en: "We may collect:\n• Members (Kakao login): Kakao ID, nickname/profile within Kakao consent scope, email if provided\n• Inquiries: name, email, contact, message (Kakao channel, Instagram, email, etc.)\n• App use: device push tokens for notifications\n• Automatically: access logs, device/browser info, cookies and similar tech, usage analytics (Google Analytics / GTM, Microsoft Clarity)\nWe do not run online checkout or PG payments and do not store card numbers.",
+    zh: "我们可能收集：\n• 会员（Kakao 登录）：Kakao 标识符、在授权范围内的昵称/资料、邮箱（如有）\n• 咨询：姓名、邮箱、联系方式、咨询内容（Kakao 频道、Instagram、邮箱等）\n• 应用使用：用于推送的设备通知令牌\n• 自动收集：访问日志、设备/浏览器信息、Cookie 及类似技术、使用行为（Google Analytics / GTM、Microsoft Clarity）\n我们不提供在线订单或支付网关，也不存储卡号。",
+    ja: "当社は次の情報を収集することがあります。\n• 会員（カカオログイン）：カカオ識別子、同意範囲内のニックネーム・プロフィール、メール（提供時）\n• お問い合わせ：氏名、メール、連絡先、内容（カカオチャネル・Instagram・メール等）\n• アプリ利用：プッシュ通知用デバイストークン\n• 自動収集：アクセスログ、端末・ブラウザ情報、Cookie等、利用行動（Google Analytics / GTM、Microsoft Clarity）\nオンライン注文・PG決済は行わず、カード番号等の決済情報は保存しません。",
+  },
+  privacyS2Title: {
+    ko: "2. 개인정보의 이용 목적",
+    en: "2. Purpose of use",
+    zh: "2. 使用目的",
+    ja: "2. 利用目的",
+  },
+  privacyS2Body: {
+    ko: "수집한 개인정보는 회원 식별·로그인, 고객 문의 응대, 서비스·이벤트 안내(푸시 포함), 서비스 개선·통계 분석, 법령상 의무 이행을 위해 이용합니다.",
+    en: "We use personal data for member identification and login, responding to inquiries, service/event notices (including push), service improvement and analytics, and legal obligations.",
+    zh: "用于会员识别与登录、客户咨询答复、服务/活动通知（含推送）、服务改进与统计分析，以及履行法定义务。",
+    ja: "会員識別・ログイン、お問い合わせ対応、サービス・イベント案内（プッシュ含む）、改善・統計分析、法令上の義務履行のために利用します。",
+  },
+  privacyS3Title: {
+    ko: "3. 보유 및 이용 기간",
+    en: "3. Retention",
+    zh: "3. 保存期限",
+    ja: "3. 保有・利用期間",
+  },
+  privacyS3Body: {
+    ko: "원칙적으로 목적 달성 시 지체 없이 파기합니다. 다만 관련 법령에 따라 일정 기간 보관이 필요한 경우에는 해당 기간 동안 보관 후 파기합니다. 회원 탈퇴 시 카카오 연동 회원 정보와 푸시 토큰은 삭제합니다.",
+    en: "We delete data without undue delay when the purpose is fulfilled, unless law requires a retention period. On account deletion, Kakao-linked member data and push tokens are removed.",
+    zh: "原则上在目的达成后及时销毁；法律要求保留的，在相应期限届满后销毁。注销时删除 Kakao 关联会员信息与推送令牌。",
+    ja: "目的達成後は遅滞なく破棄します。法令で保管が必要な場合はその期間保管後に破棄します。退会時はカカオ連携の会員情報とプッシュトークンを削除します。",
+  },
+  privacyS4Title: {
+    ko: "4. 제3자 제공 및 처리위탁",
+    en: "4. Third parties & processors",
+    zh: "4. 向第三方提供与委托处理",
+    ja: "4. 第三者提供・処理委託",
+  },
+  privacyS4Body: {
+    ko: "회사는 이용자 동의 없이 개인정보를 외부에 제공하지 않습니다. 다만 카카오 로그인(카카오), 웹·앱 분석(Google LLC — Analytics/Tag Manager, Microsoft — Clarity), 호스팅·인프라 등 서비스 운영에 필요한 범위에서 처리가 이루어질 수 있습니다. 관련 사업자는 각 서비스의 개인정보 처리방침을 따릅니다.",
+    en: "We do not provide personal data to third parties without consent. Processing may occur as needed for Kakao login (Kakao), web/app analytics (Google Analytics/GTM, Microsoft Clarity), and hosting/infrastructure. Those providers follow their own privacy policies.",
+    zh: "未经同意，我们不向外部提供个人信息。但在 Kakao 登录、网站/应用分析（Google Analytics/GTM、Microsoft Clarity）及托管基础设施等运营所需范围内可能发生处理。相关方适用其各自隐私政策。",
+    ja: "同意なく個人情報を外部提供しません。ただしカカオログイン、Web・アプリ分析（Google Analytics/GTM、Microsoft Clarity）、ホスティング等の運営に必要な範囲で処理されることがあります。各事業者のポリシーに従います。",
+  },
+  privacyS5Title: {
+    ko: "5. 이용자의 권리",
+    en: "5. Your rights",
+    zh: "5. 用户权利",
+    ja: "5. 利用者の権利",
+  },
+  privacyS5BodyBefore: {
+    ko: "이용자는 언제든지 개인정보 열람·정정·삭제·처리정지 등을 요청할 수 있습니다. 회원은",
+    en: "You may request access, correction, deletion, or suspension of processing at any time. Members can request deletion on the",
+    zh: "您可随时请求查阅、更正、删除或停止处理个人信息。会员可在",
+    ja: "利用者はいつでも閲覧・訂正・削除・処理停止等を請求できます。会員は",
+  },
+  privacyS5BodyAfter: {
+    ko: "에서 계정 삭제를 요청할 수 있으며, 아래 문의 창구로도 요청할 수 있습니다.",
+    en: " page, or via the contact channels below.",
+    zh: "申请删除账户，也可通过下方联系渠道提出请求。",
+    ja: "からアカウント削除を依頼でき、下記窓口でも請求できます。",
+  },
+  privacyS6Title: {
+    ko: "6. 개인정보 보호책임자 및 문의",
+    en: "6. Privacy contact",
+    zh: "6. 个人信息保护负责人与咨询",
+    ja: "6. 個人情報保護責任者・お問い合わせ",
+  },
+  privacyS6Body: {
+    ko: "개인정보 관련 문의·권리 행사는 아래로 연락해 주세요.\n• 책임자: 대표 {ceo}\n• 이메일: {email}\n• 카카오 채널: 문의하기\n• 인스타그램: {instagram}",
+    en: "For privacy questions or rights requests:\n• Officer: CEO {ceo}\n• Email: {email}\n• Kakao channel: Contact us\n• Instagram: {instagram}",
+    zh: "隐私相关咨询与权利行使请联系：\n• 负责人：代表人 {ceo}\n• 邮箱：{email}\n• Kakao 频道：咨询\n• Instagram：{instagram}",
+    ja: "個人情報に関するお問い合わせ・権利行使は下記へ。\n• 責任者：代表 {ceo}\n• メール：{email}\n• カカオチャネル：お問い合わせ\n• Instagram：{instagram}",
+  },
+  privacyS7Title: {
+    ko: "7. 방침의 변경",
+    en: "7. Changes",
+    zh: "7. 政策变更",
+    ja: "7. ポリシーの変更",
+  },
+  privacyS7Body: {
+    ko: "본 방침이 변경되는 경우 웹사이트 공지 등을 통해 안내합니다.",
+    en: "If this policy changes, we will announce it on the website or by other notice.",
+    zh: "本政策变更时，将通过网站公告等方式告知。",
+    ja: "本ポリシーを変更する場合は、ウェブサイト等でお知らせします。",
   },
 
   // —— terms titles (body stays KO for legal accuracy; UI chrome only) ——
   termsTitle: { ko: "이용약관", en: "Terms of use", zh: "使用条款", ja: "利用規約" },
+  termsMetaDescription: {
+    ko: "크러스토리 서비스 이용약관. 사업자 정보, 회원, 책임 및 문의 안내.",
+    en: "CRUSTORY terms of use — business info, membership, liability, and contact.",
+    zh: "CRUSTORY 服务使用条款：经营者信息、会员、责任与咨询说明。",
+    ja: "CRUSTORYサービス利用規約。事業者情報、会員、責任およびお問い合わせ。",
+  },
   termsEffective: {
     ko: "시행일: 2026년 11월 1일",
     en: "Effective: November 1, 2026",
@@ -1014,6 +1115,73 @@ const dict = {
     en: "The legally binding text is in Korean below.",
     zh: "具有法律效力的正文如下（韩文）。",
     ja: "法的に有効な本文は下記の韓国語です。",
+  },
+
+  guideMetaDescription: {
+    ko: "크러스토리 상품·구매·픽업 등 이용안내.",
+    en: "CRUSTORY guide for products, buying, and pickup.",
+    zh: "CRUSTORY 商品、购买与取货等使用指南。",
+    ja: "CRUSTORYの商品・購入・受け取りなどのご利用案内。",
+  },
+  loginMetaDescription: {
+    ko: "카카오 계정으로 크러스토리에 로그인하세요.",
+    en: "Log in to CRUSTORY with your Kakao account.",
+    zh: "使用 Kakao 账号登录 CRUSTORY。",
+    ja: "カカオアカウントでCRUSTORYにログイン。",
+  },
+  accountMetaDescription: {
+    ko: "크러스토리 계정 관리 및 회원탈퇴.",
+    en: "Manage your CRUSTORY account and delete membership.",
+    zh: "管理 CRUSTORY 账户与注销。",
+    ja: "CRUSTORYアカウント管理と退会。",
+  },
+  siteMetaDescription: {
+    ko: "혼자 온 여행을, 더 잘 즐길 수 있도록. 제주 혼행객을 위한 1인 피자와 러니 굿즈 — F&B 라이프스타일 브랜드 크러스토리.",
+    en: "Help solo travelers enjoy the trip more. One-person pizza and Runie goods for Jeju solo travelers — CRUSTORY.",
+    zh: "让独自旅行更加尽兴。面向济州独自旅行者的一人份披萨与 Runie 好物 — CRUSTORY。",
+    ja: "ひとり旅をもっと楽しめるように。済州のひとり旅向け1人ピザとRunieグッズ — CRUSTORY。",
+  },
+  siteDefaultTitle: {
+    ko: "크러스토리 | 제주 혼행객을 위한 1인 피자와 러니 굿즈",
+    en: "CRUSTORY | Pizza for one & Runie goods for Jeju solo travelers",
+    zh: "CRUSTORY | 济州独自旅行者的一人份披萨与 Runie 好物",
+    ja: "CRUSTORY | 済州ひとり旅の1人ピザとRunieグッズ",
+  },
+  notFoundTitle: {
+    ko: "페이지를 찾을 수 없어요",
+    en: "Page not found",
+    zh: "找不到页面",
+    ja: "ページが見つかりません",
+  },
+  notFoundLead: {
+    ko: "주소가 바뀌었거나 없는 페이지입니다.",
+    en: "This page may have moved or never existed.",
+    zh: "地址可能已更改，或页面不存在。",
+    ja: "住所が変わったか、存在しないページです。",
+  },
+  notFoundHome: {
+    ko: "홈으로",
+    en: "Back to home",
+    zh: "返回首页",
+    ja: "ホームへ",
+  },
+  accountLoginRequired: {
+    ko: "회원탈퇴는 로그인 후 이용할 수 있습니다.",
+    en: "Sign in to delete your account.",
+    zh: "登录后才能注销账户。",
+    ja: "退会はログイン後にご利用いただけます。",
+  },
+  accountGoLogin: {
+    ko: "로그인하기",
+    en: "Log in",
+    zh: "去登录",
+    ja: "ログインする",
+  },
+  loginWithdrawHint: {
+    ko: "회원탈퇴는 로그인 후 계정 페이지에서 진행할 수 있습니다.",
+    en: "After logging in, you can delete your account on the account page.",
+    zh: "登录后可在账户页注销。",
+    ja: "退会はログイン後、アカウントページで行えます。",
   },
 } as const satisfies Record<string, Record<Locale, string>>;
 
