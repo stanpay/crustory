@@ -91,13 +91,13 @@ export default function BrandPage() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/logo-1x1.png"
+            src="/brand/logo-1x1.webp"
             alt="CRUSTORY 1:1 로고"
             style={{ width: "100%", borderRadius: 4, border: "1px solid var(--line)" }}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/wordmark.png"
+            src="/brand/wordmark.webp"
             alt="CRUSTORY 로고"
             style={{
               width: "100%",

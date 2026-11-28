@@ -10,17 +10,17 @@ const FILMS = {
   noFinishLine: {
     title: "NO FINISH LINE",
     src: "/videos/runie-no-finish-line.mp4",
-    poster: "/videos/runie-no-finish-line.jpg",
+    poster: "/videos/runie-no-finish-line.webp",
   },
   theFirstCut: {
     title: "THE FIRST CUT.",
     src: "/videos/runie-the-first-cut.mp4",
-    poster: "/videos/runie-the-first-cut.jpg",
+    poster: "/videos/runie-the-first-cut.webp",
   },
   theSecretIsServed: {
     title: "THE SECRET IS SERVED.",
     src: "/videos/runie-the-secret-is-served.mp4",
-    poster: "/videos/runie-the-secret-is-served.jpg",
+    poster: "/videos/runie-the-secret-is-served.webp",
   },
 } as const;
 

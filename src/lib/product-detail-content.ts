@@ -1,5 +1,7 @@
 /** 관리자/시드용 상품 상세 HTML·CSS — 실제 판매 PDP 수준 */
 
+import { buildGoods1128 } from "./product-detail-goods-1128";
+
 export type DetailLocale = "ko" | "en" | "zh" | "ja";
 
 export type DetailCopy = {
@@ -428,6 +430,134 @@ function L(
   }
   return out;
 }
+
+type LocStr = Record<DetailLocale, string>;
+type LocFeatures = Record<DetailLocale, { title: string; body: string }[]>;
+type LocSpecs = Record<DetailLocale, { label: string; value: string }[]>;
+
+const KICKER_GOODS: LocStr = {
+  ko: "CRUSTORY GOODS",
+  en: "CRUSTORY GOODS",
+  zh: "CRUSTORY GOODS",
+  ja: "CRUSTORY GOODS",
+};
+
+const FEATURES_TITLE: LocStr = {
+  ko: "포인트",
+  en: "Highlights",
+  zh: "亮点",
+  ja: "ポイント",
+};
+
+const GALLERY_CAPTION: LocStr = {
+  ko: "PRODUCT DETAIL",
+  en: "PRODUCT DETAIL",
+  zh: "PRODUCT DETAIL",
+  ja: "PRODUCT DETAIL",
+};
+
+const SPECS_TITLE: LocStr = {
+  ko: "제품 정보",
+  en: "Product info",
+  zh: "产品信息",
+  ja: "商品情報",
+};
+
+const CARE_TITLE: LocStr = {
+  ko: "유의사항",
+  en: "Care",
+  zh: "使用提示",
+  ja: "注意事項",
+};
+
+const BUY_TITLE: LocStr = {
+  ko: "구매 안내",
+  en: "How to buy",
+  zh: "购买说明",
+  ja: "ご購入について",
+};
+
+const BUY_NORMAL: LocStr = {
+  ko: "문의하기를 통해 옵션과 수량을 알려 주세요. 확인 후 결제·배송을 안내드립니다.",
+  en: "Use Inquire to tell us options and quantity. We’ll confirm payment and shipping next.",
+  zh: "请通过「咨询」告知选项与数量。确认后我们会指引付款与配送。",
+  ja: "「お問い合わせ」からオプションと数量をお知らせください。確認後、お支払いと発送をご案内します。",
+};
+
+const CARE_APPAREL: LocStr = {
+  ko: "찬물·단독 세탁을 권장합니다. 뒤집어서 세탁하고 건조기는 피해주세요. 사이즈는 문의 시 안내드립니다.",
+  en: "Cold wash separately, inside-out. Avoid tumble drying. Ask about sizing when you inquire.",
+  zh: "建议单独冷水翻面洗涤，请勿烘干。尺码请在咨询时确认。",
+  ja: "冷水・単独・裏返して洗濯を推奨。乾燥機は避けて。サイズはお問い合わせ時にご案内します。",
+};
+
+const CARE_CERAMIC: LocStr = {
+  ko: "전자레인지·식기세척기는 프린트 상태에 따라 권장하지 않을 수 있습니다. 부드러운 스펀지로 손세척해 주세요.",
+  en: "Microwave/dishwasher may not be recommended depending on the print. Hand-wash with a soft sponge.",
+  zh: "视印花情况，可能不建议微波炉/洗碗机。请用软海绵手洗。",
+  ja: "プリントにより電子レンジ・食洗機は非推奨の場合があります。やわらかいスポンジで手洗いを。",
+};
+
+const CARE_PAPER: LocStr = {
+  ko: "습기·직사광선을 피해 보관해 주세요. 찢어지거나 접히지 않도록 주의해 주세요.",
+  en: "Keep away from moisture and direct sun. Avoid folding or tearing.",
+  zh: "请远离潮湿与直射阳光，避免折叠或撕破。",
+  ja: "湿気と直射日光を避けて保管を。折り曲げや破れにご注意ください。",
+};
+
+const CARE_HARD_GOODS: LocStr = {
+  ko: "강한 충격과 고온을 피해 주세요. 부드러운 천으로 닦아 관리합니다.",
+  en: "Avoid hard impacts and high heat. Wipe with a soft cloth.",
+  zh: "请避免强烈撞击与高温。用软布擦拭保养。",
+  ja: "強い衝撃と高温を避け、やわらかい布で拭いてください。",
+};
+
+/** 일반 판매 굿즈용 상세 정의 헬퍼 */
+export function defineNormalGoods(input: {
+  visual: ProductVisual;
+  quote: LocStr;
+  title: LocStr;
+  lead: LocStr;
+  storyTitle: LocStr;
+  story: LocStr;
+  features: LocFeatures;
+  specs: LocSpecs;
+  care: LocStr;
+  buy?: LocStr;
+}): ProductDetailDef {
+  return {
+    visual: input.visual,
+    copy: L(
+      input.quote,
+      KICKER_GOODS,
+      input.title,
+      input.lead,
+      input.storyTitle,
+      input.story,
+      FEATURES_TITLE,
+      input.features,
+      GALLERY_CAPTION,
+      SPECS_TITLE,
+      input.specs,
+      CARE_TITLE,
+      input.care,
+      BUY_TITLE,
+      input.buy ?? BUY_NORMAL,
+    ),
+  };
+}
+
+export const GOODS_CARE = {
+  apparel: CARE_APPAREL,
+  ceramic: CARE_CERAMIC,
+  paper: CARE_PAPER,
+  hard: CARE_HARD_GOODS,
+} as const;
+
+const GOODS_1128 = buildGoods1128(
+  defineNormalGoods,
+  GOODS_CARE,
+) as Record<string, ProductDetailDef>;
 
 const PRODUCTS: Record<string, ProductDetailDef> = {
   "runie-plush-keyring": {
@@ -1570,6 +1700,8 @@ const PRODUCTS: Record<string, ProductDetailDef> = {
       },
     ),
   },
+
+  ...GOODS_1128,
 };
 
 export function getProductDetailFields(slug: string) {
