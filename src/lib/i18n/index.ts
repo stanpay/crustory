@@ -1,10 +1,12 @@
 export {
+  DEFAULT_LOCALE,
   LOCALES,
   LOCALE_COOKIE,
   LOCALE_LABELS,
   LOCALE_SHORT,
   detectBrowserLocale,
   isLocale,
+  isSearchBot,
   parseAcceptLanguage,
   resolveLocaleFromLanguageTag,
   type Locale,

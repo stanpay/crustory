@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getMetadataBase } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const origin = getMetadataBase().origin;
 
   const staticEntries: MetadataRoute.Sitemap = [

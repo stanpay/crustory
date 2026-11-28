@@ -10,7 +10,6 @@ import {
 } from "react";
 import {
   LOCALE_COOKIE,
-  detectBrowserLocale,
   interpolate,
   isLocale,
   messages,
@@ -53,11 +52,10 @@ export function LocaleProvider({
       const stored = localStorage.getItem(LOCALE_COOKIE);
       if (isLocale(stored)) {
         next = stored;
-      } else {
-        next = detectBrowserLocale();
       }
+      // localStorage 없으면 서버 initialLocale 유지 (검색봇·첫 방문 SSR과 일치)
     } catch {
-      next = detectBrowserLocale();
+      next = initialLocale;
     }
 
     setLocaleState(next);

@@ -4,6 +4,9 @@ export type Locale = (typeof LOCALES)[number];
 
 export const LOCALE_COOKIE = "crustory-locale";
 
+/** 사이트 기본 로케일 — Accept-Language·쿠키 없을 때 / 검색봇 */
+export const DEFAULT_LOCALE: Locale = "ko";
+
 export const LOCALE_LABELS: Record<Locale, string> = {
   ko: "한국어",
   en: "English",
@@ -18,23 +21,30 @@ export const LOCALE_SHORT: Record<Locale, string> = {
   ja: "JA",
 };
 
+const SEARCH_BOT_UA =
+  /Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|Baiduspider|YandexBot|Slurp|facebookexternalhit|Twitterbot|LinkedInBot|Applebot|Yeti|NaverBot|ia_archiver/i;
+
+export function isSearchBot(userAgent: string | null | undefined): boolean {
+  return Boolean(userAgent && SEARCH_BOT_UA.test(userAgent));
+}
+
 export function isLocale(value: string | null | undefined): value is Locale {
   return LOCALES.includes(value as Locale);
 }
 
-/** Accept-Language / navigator.language → 지원 로케일. 그 외는 en */
+/** Accept-Language / navigator.language → 지원 로케일. 그 외는 ko */
 export function resolveLocaleFromLanguageTag(tag: string | null | undefined): Locale {
-  if (!tag) return "en";
+  if (!tag) return DEFAULT_LOCALE;
   const base = tag.trim().toLowerCase().split("-")[0];
   if (base === "ko") return "ko";
   if (base === "en") return "en";
   if (base === "zh") return "zh";
   if (base === "ja") return "ja";
-  return "en";
+  return DEFAULT_LOCALE;
 }
 
 export function parseAcceptLanguage(header: string | null | undefined): Locale {
-  if (!header) return "en";
+  if (!header) return DEFAULT_LOCALE;
 
   const candidates = header
     .split(",")
@@ -54,11 +64,11 @@ export function parseAcceptLanguage(header: string | null | undefined): Locale {
     }
   }
 
-  return "en";
+  return DEFAULT_LOCALE;
 }
 
 export function detectBrowserLocale(): Locale {
-  if (typeof navigator === "undefined") return "en";
+  if (typeof navigator === "undefined") return DEFAULT_LOCALE;
   const tags =
     Array.isArray(navigator.languages) && navigator.languages.length > 0
       ? navigator.languages
@@ -71,5 +81,5 @@ export function detectBrowserLocale(): Locale {
     }
   }
 
-  return "en";
+  return DEFAULT_LOCALE;
 }
