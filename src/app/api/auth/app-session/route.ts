@@ -26,9 +26,7 @@ export async function GET(req: Request) {
   const next = safeNextPath(url.searchParams.get("next"));
 
   if (!token) {
-    return NextResponse.redirect(
-      `${siteBase}/login?error=${encodeURIComponent("세션이 없습니다.")}`,
-    );
+    return NextResponse.redirect(`${siteBase}/login?error=no_session`);
   }
 
   try {
@@ -40,8 +38,6 @@ export async function GET(req: Request) {
     attachCustomerSession(res, token);
     return res;
   } catch {
-    return NextResponse.redirect(
-      `${siteBase}/login?error=${encodeURIComponent("세션이 만료되었습니다.")}`,
-    );
+    return NextResponse.redirect(`${siteBase}/login?error=session_expired`);
   }
 }

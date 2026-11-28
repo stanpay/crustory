@@ -6,6 +6,10 @@ import { ProductDetailContent } from "@/components/pages/ProductDetailContent";
 import { parseImages, PRODUCT_IMAGE_FALLBACK } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import {
+  productListSelect,
+  toPublicProductListItem,
+} from "@/lib/product-public";
+import {
   buildProductJsonLd,
   DEFAULT_OG_IMAGE,
   pageSocialMeta,
@@ -41,10 +45,11 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = await prisma.product.findUnique({ where: { slug } });
   if (!product || !product.published) notFound();
 
-  const related = await prisma.product.findMany({
+  const relatedRows = await prisma.product.findMany({
     where: { published: true, NOT: { id: product.id } },
     orderBy: { createdAt: "asc" },
     take: 4,
+    select: productListSelect,
   });
 
   const images = parseImages(product.images);
@@ -73,7 +78,7 @@ export default async function ProductDetailPage({ params }: Props) {
           detailHtml: product.detailHtml,
           detailCss: product.detailCss,
         }}
-        related={related}
+        related={relatedRows.map(toPublicProductListItem)}
       />
     </>
   );

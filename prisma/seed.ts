@@ -827,8 +827,8 @@ async function main() {
     data: {
       slot: "home_intro",
       imageUrl: "/images/banners/home-intro-default.webp",
-      alt: "러니 — 홈 intro",
-      html: `<img class="banner-fill" src="/images/banners/home-intro-default.webp" alt="러니 — 홈 intro" />`,
+      alt: "러니",
+      html: `<img class="banner-fill" src="/images/banners/home-intro-default.webp" alt="러니" />`,
       css: `.banner-fill { width: 100%; height: 100%; object-fit: cover; display: block; }`,
       active: true,
       sortOrder: 0,

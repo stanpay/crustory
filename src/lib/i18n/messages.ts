@@ -513,53 +513,17 @@ const dict = {
     zh: "七连胜赛马走进披萨店那天的短篇漫画。",
     ja: "7連勝の競走馬がピザ屋に入った日の短い漫画。",
   },
-  runieStoryCta: {
-    ko: "만화 읽기",
-    en: "Read the comic",
-    zh: "阅读漫画",
-    ja: "漫画を読む",
-  },
   runieIgCta: {
     ko: "인스타그램에서 보기",
     en: "See on Instagram",
     zh: "在 Instagram 查看",
     ja: "Instagramで見る",
   },
-  runieComicMeta: {
-    ko: "Webtoon",
-    en: "Webtoon",
-    zh: "Webtoon",
-    ja: "Webtoon",
-  },
-  runieComicTitle: {
-    ko: "러니 이야기",
-    en: "Runie's story",
-    zh: "Runie 的故事",
-    ja: "Runieの物語",
-  },
-  runieComicLead: {
-    ko: "결승선 대신, 천천히. 러니가 크러스토리에 오기까지.",
-    en: "No finish line — just take it slow. How Runie found Crustory.",
-    zh: "没有终点线，慢慢来。Runie 来到 Crustory 之前。",
-    ja: "ゴールラインの代わりに、ゆっくり。RunieがCrustoryに来るまで。",
-  },
   runieComicAlt: {
     ko: "러니 이야기 8컷 만화",
     en: "Runie story — eight-panel comic",
     zh: "Runie 故事八格漫画",
     ja: "Runie物語・8コマ漫画",
-  },
-  runieComicCaption: {
-    ko: "To you who have run breathlessly — 여기엔 결승선이 없어요.",
-    en: "To you who have run breathlessly — there's no finish line here.",
-    zh: "致一路奔跑的你——这里没有终点线。",
-    ja: "息を切らして走ってきたあなたへ。ここにはゴールラインがない。",
-  },
-  runieComicBack: {
-    ko: "Meet Runie로 돌아가기",
-    en: "Back to Meet Runie",
-    zh: "返回 Meet Runie",
-    ja: "Meet Runieに戻る",
   },
 
   // —— pizza ——
@@ -904,6 +868,54 @@ const dict = {
     en: "Continue with Kakao",
     zh: "使用 Kakao 继续",
     ja: "カカオで続ける",
+  },
+  loginErrorKakaoConfig: {
+    ko: "카카오 로그인이 아직 설정되지 않았습니다.",
+    en: "Kakao login is not configured yet.",
+    zh: "Kakao 登录尚未配置。",
+    ja: "カカオログインはまだ設定されていません。",
+  },
+  loginErrorCancelled: {
+    ko: "카카오 로그인이 취소되었습니다.",
+    en: "Kakao login was cancelled.",
+    zh: "已取消 Kakao 登录。",
+    ja: "カカオログインがキャンセルされました。",
+  },
+  loginErrorInvalid: {
+    ko: "잘못된 로그인 요청입니다.",
+    en: "Invalid login request.",
+    zh: "无效的登录请求。",
+    ja: "不正なログインリクエストです。",
+  },
+  loginErrorExpired: {
+    ko: "로그인 세션이 만료되었습니다. 다시 시도해 주세요.",
+    en: "Your login session expired. Please try again.",
+    zh: "登录会话已过期，请重试。",
+    ja: "ログインセッションが期限切れです。もう一度お試しください。",
+  },
+  loginErrorNotAdmin: {
+    ko: "관리자로 등록된 카카오 계정이 아닙니다.",
+    en: "This Kakao account is not registered as an admin.",
+    zh: "该 Kakao 账号未注册为管理员。",
+    ja: "管理者として登録されたカカオアカウントではありません。",
+  },
+  loginErrorNoSession: {
+    ko: "세션이 없습니다.",
+    en: "No session found.",
+    zh: "没有会话。",
+    ja: "セッションがありません。",
+  },
+  loginErrorSessionExpired: {
+    ko: "세션이 만료되었습니다.",
+    en: "Session expired.",
+    zh: "会话已过期。",
+    ja: "セッションの期限が切れました。",
+  },
+  loginErrorGeneric: {
+    ko: "로그인에 실패했습니다. 다시 시도해 주세요.",
+    en: "Sign-in failed. Please try again.",
+    zh: "登录失败，请重试。",
+    ja: "ログインに失敗しました。もう一度お試しください。",
   },
   loginContactBefore: {
     ko: "상품 문의는 로그인 없이도 ",

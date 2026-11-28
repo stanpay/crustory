@@ -34,12 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      url: `${origin}/meet-runie/story`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.65,
-    },
-    {
       url: `${origin}/jeju-guide`,
       lastModified: new Date(),
       changeFrequency: "monthly",

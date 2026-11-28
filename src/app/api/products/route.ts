@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import {
+  productListSelect,
+  toPublicProductListItem,
+} from "@/lib/product-public";
 import { z } from "zod";
 
 export async function GET(req: Request) {
@@ -13,14 +17,21 @@ export async function GET(req: Request) {
     } catch {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+    const products = await prisma.product.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    return NextResponse.json({ products });
   }
 
-  const products = await prisma.product.findMany({
-    where: all ? undefined : { published: true },
+  const rows = await prisma.product.findMany({
+    where: { published: true },
     orderBy: { createdAt: "desc" },
+    select: productListSelect,
   });
 
-  return NextResponse.json({ products });
+  return NextResponse.json({
+    products: rows.map(toPublicProductListItem),
+  });
 }
 
 const createSchema = z.object({

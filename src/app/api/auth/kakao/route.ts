@@ -25,8 +25,6 @@ export async function GET(req: Request) {
     return res;
   } catch (e) {
     console.error(e);
-    return NextResponse.redirect(
-      `${siteUrl}/login?error=${encodeURIComponent("카카오 로그인이 아직 설정되지 않았습니다.")}`,
-    );
+    return NextResponse.redirect(`${siteUrl}/login?error=kakao_config`);
   }
 }

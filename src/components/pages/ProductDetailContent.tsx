@@ -31,7 +31,7 @@ export type RelatedProduct = {
   price: number;
   images: string;
   saleType: "NORMAL" | "PREORDER";
-  stock: number;
+  soldOut: boolean;
 };
 
 export function ProductDetailContent({
@@ -156,7 +156,7 @@ export function ProductDetailContent({
                 price={p.price}
                 images={p.images}
                 saleType={p.saleType}
-                stock={p.stock}
+                soldOut={p.soldOut}
               />
             ))}
           </div>

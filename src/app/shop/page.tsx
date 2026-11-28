@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ShopContent } from "@/components/pages/ShopContent";
+import {
+  productListSelect,
+  toPublicProductListItem,
+} from "@/lib/product-public";
 import { pageSocialMeta } from "@/lib/seo";
 import type { SaleType } from "@prisma/client";
 
@@ -26,10 +30,13 @@ export default async function ShopPage({ searchParams }: Props) {
       ? (params.type as SaleType)
       : undefined;
 
-  const products = await prisma.product.findMany({
+  const rows = await prisma.product.findMany({
     where: { published: true, ...(type ? { saleType: type } : {}) },
     orderBy: { createdAt: "asc" },
+    select: productListSelect,
   });
 
-  return <ShopContent products={products} type={type} />;
+  return (
+    <ShopContent products={rows.map(toPublicProductListItem)} type={type} />
+  );
 }

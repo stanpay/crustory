@@ -82,9 +82,11 @@ export function pageSocialMeta(opts: {
   description: string;
   path: string;
   image?: string;
+  imageAlt?: string;
   locale?: string;
 }) {
   const image = opts.image || DEFAULT_OG_IMAGE;
+  const imageAlt = (opts.imageAlt ?? opts.title ?? "CRUSTORY").trim();
   return {
     description: opts.description,
     alternates: { canonical: opts.path },
@@ -92,7 +94,7 @@ export function pageSocialMeta(opts: {
       title: opts.title,
       description: opts.description,
       url: opts.path,
-      images: [{ url: image }],
+      images: [{ url: image, alt: imageAlt }],
       ...(opts.locale ? { locale: opts.locale } : {}),
     },
     twitter: {

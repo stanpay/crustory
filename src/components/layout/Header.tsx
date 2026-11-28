@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useT } from "@/components/i18n/LocaleProvider";
@@ -25,6 +25,12 @@ export function Header({
   const [loggedIn, setLoggedIn] = useState(initialLoggedIn);
   const [userName, setUserName] = useState<string | null>(initialUserName);
   const [loggingOut, setLoggingOut] = useState(false);
+  const menuBtnRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  function closeMenu() {
+    setOpen(false);
+  }
 
   const nav = useMemo(
     () => [
@@ -85,9 +91,16 @@ export function Header({
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    if (wasOpen.current && !open) {
+      menuBtnRef.current?.focus();
+    }
+    wasOpen.current = open;
   }, [open]);
 
   async function handleLogout() {
@@ -114,6 +127,7 @@ export function Header({
     <header className={`hd${scrolled ? " is-scrolled" : ""}`}>
       <div className="hd__top">
         <button
+          ref={menuBtnRef}
           type="button"
           className="hd__menu-btn"
           aria-expanded={open}
@@ -182,18 +196,18 @@ export function Header({
             type="button"
             className="menu__backdrop"
             aria-label={t("closeMenu")}
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           />
           <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label={t("menu")}>
             <div className="menu__top">
-              <Link href="/" className="wordmark" onClick={() => setOpen(false)} aria-label="CRUSTORY 홈">
+              <Link href="/" className="wordmark" onClick={closeMenu} aria-label="CRUSTORY 홈">
                 <Wordmark />
               </Link>
               <button
                 type="button"
                 className="menu__close"
                 aria-label={t("closeMenu")}
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
                 autoFocus
               >
                 ×
@@ -202,7 +216,7 @@ export function Header({
             <ul className="menu__list">
               {menu.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} onClick={() => setOpen(false)}>
+                  <Link href={item.href} onClick={closeMenu}>
                     <strong>{item.label}</strong>
                     <small>{item.note}</small>
                   </Link>
@@ -212,7 +226,7 @@ export function Header({
             <div className="menu__foot">
               {loggedIn ? (
                 <>
-                  <Link href="/account" onClick={() => setOpen(false)}>
+                  <Link href="/account" onClick={closeMenu}>
                     {userName || t("member")} · {t("account")}
                   </Link>
                   <button
@@ -225,7 +239,7 @@ export function Header({
                   </button>
                 </>
               ) : (
-                <Link href="/login" onClick={() => setOpen(false)}>
+                <Link href="/login" onClick={closeMenu}>
                   {t("kakaoLogin")}
                 </Link>
               )}
@@ -233,11 +247,11 @@ export function Header({
                 href={business.kakaoChannel}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
               >
                 {t("contactUs")}
               </a>
-              <Link href="/policies/guide" onClick={() => setOpen(false)}>
+              <Link href="/policies/guide" onClick={closeMenu}>
                 {t("guide")}
               </Link>
               <a href="https://www.instagram.com/crustory_jeju/" target="_blank" rel="noreferrer">

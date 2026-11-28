@@ -1,17 +1,24 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import {
+  productPublicDetailSelect,
+  toPublicProductDetail,
+} from "@/lib/product-public";
 import { z } from "zod";
 
 type Ctx = { params: Promise<{ slug: string }> };
 
 export async function GET(_req: Request, ctx: Ctx) {
   const { slug } = await ctx.params;
-  const product = await prisma.product.findUnique({ where: { slug } });
-  if (!product || !product.published) {
+  const row = await prisma.product.findFirst({
+    where: { slug, published: true },
+    select: productPublicDetailSelect,
+  });
+  if (!row) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
-  return NextResponse.json({ product });
+  return NextResponse.json({ product: toPublicProductDetail(row) });
 }
 
 const patchSchema = z.object({

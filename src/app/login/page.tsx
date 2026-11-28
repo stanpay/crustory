@@ -4,11 +4,18 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useT } from "@/components/i18n/LocaleProvider";
 import { business } from "@/lib/business";
+import {
+  LOGIN_ERROR_MESSAGE_KEYS,
+  resolveLoginErrorCode,
+} from "@/lib/login-errors";
 
 function LoginInner() {
   const t = useT();
   const params = useSearchParams();
-  const error = params.get("error");
+  const errorCode = resolveLoginErrorCode(params.get("error"));
+  const errorMessage = errorCode
+    ? t(LOGIN_ERROR_MESSAGE_KEYS[errorCode])
+    : null;
   const next = params.get("next") || "/";
   const href = `/api/auth/kakao?next=${encodeURIComponent(next)}`;
 
@@ -20,7 +27,7 @@ function LoginInner() {
       </header>
 
       <div className="panel">
-        {error && <p className="toast-error">{error}</p>}
+        {errorMessage && <p className="toast-error">{errorMessage}</p>}
         <a href={href} className="btn btn-kakao btn-block">
           {t("loginKakao")}
         </a>
