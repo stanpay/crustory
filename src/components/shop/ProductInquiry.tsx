@@ -1,19 +1,23 @@
-import Link from "next/link";
+"use client";
 
-type Props = {
-  productName: string;
-};
+import { useT } from "@/components/i18n/LocaleProvider";
+import { business } from "@/lib/business";
 
-export function ProductInquiry({ productName }: Props) {
-  const href = `/contact?subject=${encodeURIComponent(`${productName} 문의`)}`;
+export function ProductInquiry() {
+  const t = useT();
   return (
     <div className="panel" style={{ marginTop: "1.25rem", padding: "1.25rem" }}>
       <p className="muted" style={{ marginBottom: "1rem" }}>
-        지금은 온라인 주문을 받지 않아요. 궁금한 점이 있으면 문의해 주세요.
+        {t("pdpInquiryLead")}
       </p>
-      <Link href={href} className="btn btn-dark btn-block">
-        문의하기
-      </Link>
+      <a
+        href={business.kakaoChannel}
+        className="btn btn-dark btn-block"
+        target="_blank"
+        rel="noreferrer"
+      >
+        {t("contactUs")}
+      </a>
     </div>
   );
 }

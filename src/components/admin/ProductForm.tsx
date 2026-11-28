@@ -3,15 +3,19 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { LocalizedFields } from "@/components/admin/LocalizedFields";
 import { ProductImageField } from "@/components/admin/ProductImageField";
 import { ProductDetailEditor } from "@/components/admin/ProductDetailEditor";
+import { stringifyLocalizedMap, type LocalizedMap } from "@/lib/i18n";
 
 export type ProductOptionDraft = { name: string; values: string };
 
 export type ProductFormValues = {
   name: string;
+  nameI18n: LocalizedMap;
   slug: string;
   description: string;
+  descriptionI18n: LocalizedMap;
   detailHtml: string;
   detailCss: string;
   price: number;
@@ -69,9 +73,12 @@ function toPayload(values: ProductFormValues) {
 
   return {
     name: values.name.trim(),
+    nameI18n: stringifyLocalizedMap(values.nameI18n),
     slug: values.slug.trim().toLowerCase(),
     description: values.description.trim(),
+    descriptionI18n: stringifyLocalizedMap(values.descriptionI18n),
     detailHtml: values.detailHtml,
+    detailHtmlI18n: "{}",
     detailCss: values.detailCss,
     price: Number(values.price),
     stock: Number(values.stock),
@@ -242,9 +249,12 @@ export function ProductForm({ mode, initial }: Props) {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 name: payload.name,
+                nameI18n: payload.nameI18n,
                 slug: payload.slug,
                 description: payload.description,
+                descriptionI18n: payload.descriptionI18n,
                 detailHtml: payload.detailHtml,
+                detailHtmlI18n: payload.detailHtmlI18n,
                 detailCss: payload.detailCss,
                 price: payload.price,
                 stock: payload.stock,
@@ -292,7 +302,7 @@ export function ProductForm({ mode, initial }: Props) {
         className={`form-field${fieldErrors.name ? " is-error" : ""}`}
         data-field="name"
       >
-        <label htmlFor="product-name">상품명</label>
+        <label htmlFor="product-name">상품명 (한국어)</label>
         <input
           id="product-name"
           value={values.name}
@@ -301,6 +311,18 @@ export function ProductForm({ mode, initial }: Props) {
         />
         <FieldHint error={fieldErrors.name} />
       </div>
+
+      <LocalizedFields
+        idPrefix="product-name-i18n"
+        label="상품명"
+        values={values.nameI18n}
+        onChange={(nameI18n) => setField("nameI18n", nameI18n)}
+        placeholder={{
+          en: "Product name in English",
+          zh: "中文商品名",
+          ja: "日本語の商品名",
+        }}
+      />
 
       <div
         className={`form-field${fieldErrors.slug ? " is-error" : ""}`}
@@ -325,7 +347,7 @@ export function ProductForm({ mode, initial }: Props) {
         className={`form-field${fieldErrors.description ? " is-error" : ""}`}
         data-field="description"
       >
-        <label htmlFor="product-description">설명</label>
+        <label htmlFor="product-description">설명 (한국어)</label>
         <textarea
           id="product-description"
           rows={4}
@@ -335,6 +357,20 @@ export function ProductForm({ mode, initial }: Props) {
         />
         <FieldHint error={fieldErrors.description} />
       </div>
+
+      <LocalizedFields
+        idPrefix="product-description-i18n"
+        label="설명"
+        multiline
+        rows={3}
+        values={values.descriptionI18n}
+        onChange={(descriptionI18n) => setField("descriptionI18n", descriptionI18n)}
+        placeholder={{
+          en: "Short description in English",
+          zh: "中文简介",
+          ja: "日本語の説明",
+        }}
+      />
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
         <div
@@ -468,6 +504,7 @@ export function ProductForm({ mode, initial }: Props) {
       <ProductDetailEditor
         html={values.detailHtml}
         css={values.detailCss}
+        productName={values.name}
         onHtmlChange={(detailHtml) => setField("detailHtml", detailHtml)}
         onCssChange={(detailCss) => setField("detailCss", detailCss)}
       />

@@ -22,6 +22,7 @@ export default async function AdminNewNoticePage() {
         mode="create"
         initial={{
           title: "",
+          titleI18n: { en: "", zh: "", ja: "" },
           active: true,
         }}
       />

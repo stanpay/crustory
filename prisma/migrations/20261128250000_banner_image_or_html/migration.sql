@@ -1,0 +1,9 @@
+-- AlterTable
+ALTER TABLE "Banner" DROP COLUMN "bubbleText",
+DROP COLUMN "bubbleI18n",
+ADD COLUMN     "kind" TEXT NOT NULL DEFAULT 'IMAGE',
+ADD COLUMN     "html" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "css" TEXT NOT NULL DEFAULT '';
+
+-- AlterTable
+ALTER TABLE "Banner" ALTER COLUMN "imageUrl" SET DEFAULT '';

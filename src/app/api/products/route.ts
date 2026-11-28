@@ -25,9 +25,12 @@ export async function GET(req: Request) {
 
 const createSchema = z.object({
   name: z.string().min(1),
+  nameI18n: z.string().default("{}"),
   slug: z.string().min(1),
   description: z.string().min(1),
+  descriptionI18n: z.string().default("{}"),
   detailHtml: z.string().default(""),
+  detailHtmlI18n: z.string().default("{}"),
   detailCss: z.string().default(""),
   price: z.number().int().nonnegative(),
   stock: z.number().int().nonnegative(),

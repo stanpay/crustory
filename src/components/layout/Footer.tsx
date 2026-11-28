@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { Runie } from "@/components/brand/Runie";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { useT } from "@/components/i18n/LocaleProvider";
+import { business } from "@/lib/business";
 
 export function Footer() {
   const t = useT();
@@ -12,9 +14,9 @@ export function Footer() {
       <div className="wrap">
         <div className="ft__grid">
           <div className="ft__brand">
-            <p className="wordmark" style={{ margin: 0 }}>
-              crustory
-            </p>
+            <div className="wordmark">
+              <Wordmark decorative={false} />
+            </div>
             <p>
               For solo travelers, from Jeju.
               <br />
@@ -33,7 +35,11 @@ export function Footer() {
           <div>
             <h2>{t("ftSupport")}</h2>
             <ul>
-              <li><Link href="/contact">{t("contactUs")}</Link></li>
+              <li>
+                <a href={business.kakaoChannel} target="_blank" rel="noreferrer">
+                  {t("contactUs")}
+                </a>
+              </li>
               <li><Link href="/account">{t("account")}</Link></li>
               <li><Link href="/policies/guide">{t("guide")}</Link></li>
             </ul>
@@ -50,14 +56,25 @@ export function Footer() {
           </div>
         </div>
         <div className="ft__legal">
-          <span>© {new Date().getFullYear()} CRUSTORY</span>
-          <span>
-            <Link href="/policies/terms">{t("terms")}</Link>
-            {" · "}
-            <Link href="/policies/privacy">
-              <b>{t("privacy")}</b>
-            </Link>
-          </span>
+          <div className="ft__biz">
+            <span>
+              {business.brand} ({business.brandEn}) · {t("ftCeo")} {business.ceo}
+            </span>
+            <span>
+              {t("ftBizNo")} {business.registrationNumber}
+            </span>
+            <span>{business.address}</span>
+          </div>
+          <div className="ft__legal-links">
+            <span>© {new Date().getFullYear()} {business.brandEn}</span>
+            <span>
+              <Link href="/policies/terms">{t("terms")}</Link>
+              {" · "}
+              <Link href="/policies/privacy">
+                <b>{t("privacy")}</b>
+              </Link>
+            </span>
+          </div>
         </div>
       </div>
       <Runie pose="peek" className="ft__runie" title="" />

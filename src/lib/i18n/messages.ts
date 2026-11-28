@@ -1,170 +1,1001 @@
 import type { Locale } from "./locales";
 
-type Messages = {
-  menu: string;
-  openMenu: string;
-  closeMenu: string;
-  mainNav: string;
-  login: string;
-  logout: string;
-  contact: string;
-  contactUs: string;
-  account: string;
-  member: string;
-  kakaoLogin: string;
-  guide: string;
-  language: string;
-  changeLanguage: string;
-  navShop: string;
-  navMeetRunie: string;
-  navOurStory: string;
-  navPizza: string;
-  navJejuGuide: string;
-  noteShop: string;
-  noteMeetRunie: string;
-  noteOurStory: string;
-  notePizza: string;
-  noteJejuGuide: string;
-  ftExplore: string;
-  ftSupport: string;
-  ftNews: string;
-  ftTagline: string;
-  terms: string;
-  privacy: string;
+/** 키마다 ko/en/zh/ja를 함께 두어 누락을 막는다. */
+const dict = {
+  // —— chrome ——
+  menu: { ko: "Menu", en: "Menu", zh: "Menu", ja: "Menu" },
+  openMenu: { ko: "메뉴 열기", en: "Open menu", zh: "打开菜单", ja: "メニューを開く" },
+  closeMenu: { ko: "메뉴 닫기", en: "Close menu", zh: "关闭菜单", ja: "メニューを閉じる" },
+  mainNav: { ko: "주요 메뉴", en: "Main navigation", zh: "主导航", ja: "メインメニュー" },
+  login: { ko: "로그인", en: "Log in", zh: "登录", ja: "ログイン" },
+  logout: { ko: "로그아웃", en: "Log out", zh: "退出登录", ja: "ログアウト" },
+  contact: { ko: "문의", en: "Contact", zh: "咨询", ja: "お問い合わせ" },
+  contactUs: { ko: "문의하기", en: "Contact us", zh: "联系我们", ja: "お問い合わせ" },
+  account: { ko: "계정", en: "Account", zh: "账户", ja: "アカウント" },
+  member: { ko: "회원", en: "Member", zh: "会员", ja: "会員" },
+  kakaoLogin: { ko: "카카오 로그인", en: "Kakao login", zh: "Kakao 登录", ja: "カカオログイン" },
+  guide: { ko: "이용안내", en: "Guide", zh: "使用指南", ja: "ご利用案内" },
+  language: { ko: "언어", en: "Language", zh: "语言", ja: "言語" },
+  changeLanguage: { ko: "언어 변경", en: "Change language", zh: "更改语言", ja: "言語を変更" },
+  navShop: { ko: "Shop", en: "Shop", zh: "Shop", ja: "Shop" },
+  navMeetRunie: { ko: "Meet Runie", en: "Meet Runie", zh: "Meet Runie", ja: "Meet Runie" },
+  navOurStory: { ko: "Our Story", en: "Our Story", zh: "Our Story", ja: "Our Story" },
+  navPizza: { ko: "Pizza", en: "Pizza", zh: "Pizza", ja: "Pizza" },
+  navJejuGuide: { ko: "Jeju Guide", en: "Jeju Guide", zh: "Jeju Guide", ja: "Jeju Guide" },
+  noteShop: { ko: "러니 굿즈", en: "Runie goods", zh: "Runie 周边", ja: "Runie グッズ" },
+  noteMeetRunie: {
+    ko: "7연승 후 은퇴한 경주마",
+    en: "A retired racehorse after 7 straight wins",
+    zh: "七连胜后退役的赛马",
+    ja: "7連勝後に引退した競走馬",
+  },
+  noteOurStory: {
+    ko: "혼행객 120명의 이야기에서",
+    en: "From 120 solo travelers' stories",
+    zh: "源自120位独自旅行者的故事",
+    ja: "120人の一人旅の物語から",
+  },
+  notePizza: {
+    ko: "8인치, 혼자 먹기 좋은 크기",
+    en: "8-inch, just right for one",
+    zh: "8寸，适合一人享用",
+    ja: "8インチ、一人にちょうどいいサイズ",
+  },
+  noteJejuGuide: { ko: "준비 중", en: "Coming soon", zh: "即将推出", ja: "準備中" },
+  ftExplore: { ko: "둘러보기", en: "Explore", zh: "浏览", ja: "探す" },
+  ftSupport: { ko: "고객 지원", en: "Support", zh: "客户支持", ja: "サポート" },
+  ftNews: { ko: "소식", en: "News", zh: "动态", ja: "ニュース" },
+  ftTagline: {
+    ko: "혼자 온 여행을, 더 잘 즐길 수 있도록.",
+    en: "Helping solo travelers enjoy the trip more.",
+    zh: "让独自旅行更加尽兴。",
+    ja: "ひとり旅をもっと楽しめるように。",
+  },
+  terms: { ko: "이용약관", en: "Terms of use", zh: "使用条款", ja: "利用規約" },
+  privacy: { ko: "개인정보처리방침", en: "Privacy policy", zh: "隐私政策", ja: "プライバシーポリシー" },
+  ftCeo: { ko: "대표", en: "CEO", zh: "代表人", ja: "代表" },
+  ftBizNo: {
+    ko: "사업자등록번호",
+    en: "Business registration no.",
+    zh: "事业者注册号",
+    ja: "事業者登録番号",
+  },
+  productDetailAria: {
+    ko: "상품 상세",
+    en: "Product details",
+    zh: "商品详情",
+    ja: "商品詳細",
+  },
+  runieAlt: { ko: "러니", en: "Runie", zh: "Runie", ja: "Runie" },
+  photoPizzaHeukdwaeji: {
+    ko: "대정 마농 흑돼지 피자",
+    en: "Daejeong Manong black pork pizza",
+    zh: "大静马农黑猪肉披萨",
+    ja: "大静マノン黒豚ピザ",
+  },
+  photoPizzaDanggeun: {
+    ko: "구좌 당근 핫치킨 피자",
+    en: "Gujwa carrot hot chicken pizza",
+    zh: "旧左胡萝卜辣鸡披萨",
+    ja: "旧左にんじんホットチキンピザ",
+  },
+  photoPizzaBanban: {
+    ko: "흑돼지와 당근 반반 피자",
+    en: "Black pork and carrot half & half pizza",
+    zh: "黑猪肉与胡萝卜各半披萨",
+    ja: "黒豚とにんじんのハーフ＆ハーフピザ",
+  },
+  photoSauceDip: {
+    ko: "유리 그릇에 담긴 멜젓 갈릭 디핑소스",
+    en: "Meljeot garlic dipping sauce in a glass bowl",
+    zh: "玻璃碗中的鱼酱蒜香蘸酱",
+    ja: "ガラス器に入ったメルジョットガーリックディップ",
+  },
+  photoSauceTube: {
+    ko: "크러스토리 멜젓 갈릭 소스 튜브 패키지 시안",
+    en: "CRUSTORY meljeot garlic sauce tube package mockup",
+    zh: "CRUSTORY 鱼酱蒜香酱软管包装草案",
+    ja: "CRUSTORYメルジョットガーリックソース チューブパッケージ案",
+  },
+  photoGoodsLineup: {
+    ko: "러니 굿즈 라인업 — 티셔츠, 모자, 토트백, 키링, 머그컵",
+    en: "Runie goods lineup — tee, cap, tote, keyring, mug",
+    zh: "Runie 周边系列 — T恤、帽子、托特包、钥匙扣、马克杯",
+    ja: "Runieグッズラインアップ — Tシャツ、帽子、トート、キーリング、マグ",
+  },
+  photoTeeCharcoalWear: {
+    ko: "러니 티셔츠 차콜을 입고 피자를 먹는 모습",
+    en: "Wearing the Runie charcoal tee while eating pizza",
+    zh: "穿着 Runie 炭灰色 T 恤吃披萨",
+    ja: "Runie Tシャツ チャコールを着てピザを食べる様子",
+  },
+  photoTeeWhiteWear: {
+    ko: "러니 당근 티셔츠 화이트를 입고 피자를 먹는 모습",
+    en: "Wearing the Runie carrot white tee while eating pizza",
+    zh: "穿着 Runie 胡萝卜白色 T 恤吃披萨",
+    ja: "RunieにんじんTシャツ ホワイトを着てピザを食べる様子",
+  },
+  photoRunieLetter: {
+    ko: "러니가 혼자 여행 온 사람에게 쓴 편지",
+    en: "A letter Runie wrote to someone traveling alone",
+    zh: "Runie 写给独自旅行者的信",
+    ja: "Runieが一人旅の人に書いた手紙",
+  },
+  viewAll: { ko: "전체 보기", en: "View all", zh: "查看全部", ja: "すべて見る" },
+  loading: { ko: "로딩 중…", en: "Loading…", zh: "加载中…", ja: "読み込み中…" },
+  soldOut: { ko: "품절", en: "Sold out", zh: "售罄", ja: "売り切れ" },
+  preorder: { ko: "예약판매", en: "Pre-order", zh: "预售", ja: "予約販売" },
+  currencyWon: { ko: "원", en: "", zh: "韩元", ja: "ウォン" },
+
+  // —— home ——
+  homeBubble: {
+    ko: "여긴 결승선 없어.",
+    en: "There's no finish line here.",
+    zh: "这里没有终点线。",
+    ja: "ここにはゴールラインがない。",
+  },
+  homeKicker: {
+    ko: "For solo travelers, from Jeju",
+    en: "For solo travelers, from Jeju",
+    zh: "For solo travelers, from Jeju",
+    ja: "For solo travelers, from Jeju",
+  },
+  homeTitle: {
+    ko: "혼자 온 여행을,\n더 잘 즐길 수 있도록.",
+    en: "So solo trips\nfeel a little better.",
+    zh: "让独自旅行，\n更加尽兴。",
+    ja: "ひとり旅を、\nもっと楽しめるように。",
+  },
+  homeBody: {
+    ko: "크러스토리는 제주를 혼자 여행하는 사람을 위한 브랜드예요. 8인치 1인 피자, 그리고 은퇴한 경주마 러니와 함께 음식·굿즈·이야기를 만듭니다.",
+    en: "CRUSTORY is a brand for people traveling Jeju alone. We make food, goods, and stories with 8-inch pizzas for one — and Runie, a retired racehorse.",
+    zh: "CRUSTORY 是为独自旅行济州的人而生的品牌。我们用8寸一人份披萨，以及退役赛马 Runie，一起做食物、周边与故事。",
+    ja: "CRUSTORYは、済州をひとりで旅する人のためのブランドです。8インチの一人ピザと、引退した競走馬Runieとともに、食・グッズ・物語をつくります。",
+  },
+  homeCtaGoods: { ko: "러니 굿즈 보기", en: "See Runie goods", zh: "查看 Runie 周边", ja: "Runieグッズを見る" },
+  homeCtaWho: { ko: "러니는 누구?", en: "Who is Runie?", zh: "Runie 是谁？", ja: "Runieって誰？" },
+  homeGoodsTitle: { ko: "러니 굿즈", en: "Runie goods", zh: "Runie 周边", ja: "Runieグッズ" },
+  homeRunieName: { ko: "러니", en: "Runie", zh: "Runie", ja: "Runie" },
+  homeRunieEn: {
+    ko: "RUNIE · Retired racehorse",
+    en: "RUNIE · Retired racehorse",
+    zh: "RUNIE · 退役赛马",
+    ja: "RUNIE · 引退した競走馬",
+  },
+  homeRunieLead: {
+    ko: "일곱 번 연속으로 1등을 하고, 여덟 번째 경주 전날 그만뒀어요. 이유를 물으면 “그냥.”이라고 해요. 요즘은 혼자 여행 온 사람 옆에 조용히 있는 일을 해요.",
+    en: "He won seven races in a row, then quit the day before the eighth. Ask why and he says, “Just because.” These days he quietly stays beside people traveling alone.",
+    zh: "他连赢七场，却在第八场前一天停了下来。问起原因，只说「就这样。」如今他安静地陪在独自旅行的人身边。",
+    ja: "七連勝したあと、八走目の前日にやめました。理由を聞くと「別に。」とだけ言います。今は一人旅の人のそばに、静かにいる仕事をしています。",
+  },
+  homeSpecOrigin: { ko: "출신", en: "From", zh: "出身", ja: "出身" },
+  homeSpecOriginVal: { ko: "제주", en: "Jeju", zh: "济州", ja: "済州" },
+  homeSpecRecord: { ko: "전적", en: "Record", zh: "战绩", ja: "戦績" },
+  homeSpecRecordVal: {
+    ko: "7전 7승, 그리고 은퇴",
+    en: "7 starts, 7 wins — then retired",
+    zh: "7战7胜，然后退役",
+    ja: "7戦7勝、そして引退",
+  },
+  homeSpecTrait: { ko: "성격", en: "Personality", zh: "性格", ja: "性格" },
+  homeSpecTraitVal: {
+    ko: "무심함. 가끔 위트.",
+    en: "Aloof. Occasional wit.",
+    zh: "漫不经心。偶尔机智。",
+    ja: "そっけない。たまにウィット。",
+  },
+  homeSpecCatch: { ko: "입버릇", en: "Catchphrase", zh: "口头禅", ja: "口癖" },
+  homeSpecCatchVal: {
+    ko: "여긴 결승선 없어.",
+    en: "There's no finish line here.",
+    zh: "这里没有终点线。",
+    ja: "ここにはゴールラインがない。",
+  },
+  homeRunieMore: { ko: "러니 이야기 더 보기", en: "More about Runie", zh: "了解更多 Runie", ja: "Runieの話をもっと" },
+  homeFilmTitle: { ko: "브랜드 필름", en: "Brand films", zh: "品牌短片", ja: "ブランドフィルム" },
+  homeFilmLink: { ko: "러니 이야기", en: "Runie's story", zh: "Runie 的故事", ja: "Runieの物語" },
+  homePizzaMeta: {
+    ko: "Pizza · 1호점 준비 중",
+    en: "Pizza · First store coming soon",
+    zh: "Pizza · 1号店筹备中",
+    ja: "Pizza · 1号店準備中",
+  },
+  homePizzaTitle: {
+    ko: "혼자 먹기 딱 좋은 8인치",
+    en: "8 inches — just right for one",
+    zh: "刚好一人份的8寸",
+    ja: "一人にちょうどいい8インチ",
+  },
+  homePizzaBody: {
+    ko: "두 판은 많고 한 조각은 아쉬운 혼행객을 위해, 제주 식재료로 만든 1인 피자. 접어서 들고 다니는 RUNIE FOLD 패키지도 함께 준비하고 있어요.",
+    en: "For solo travelers who find two pizzas too much and one slice too little — a one-person pizza made with Jeju ingredients. We're also preparing the fold-and-carry RUNIE FOLD package.",
+    zh: "为觉得两份太多、一片又不够的独自旅行者，用济州食材做的一人披萨。折叠随身的 RUNIE FOLD 包装也在准备中。",
+    ja: "二枚は多くて一切れでは足りない一人旅のために、済州の食材でつくる一人ピザ。折りたたんで持ち歩けるRUNIE FOLDパッケージも準備中です。",
+  },
+  homePizzaCta: { ko: "메뉴 보기", en: "See the menu", zh: "查看菜单", ja: "メニューを見る" },
+  homeStoryMeta: { ko: "Our Story", en: "Our Story", zh: "Our Story", ja: "Our Story" },
+  homeStoryTitle: {
+    ko: "게스트하우스에서 들은 120개의 혼행 이야기",
+    en: "120 solo-travel stories heard at a guesthouse",
+    zh: "在民宿听来的120个独自旅行故事",
+    ja: "ゲストハウスで聞いた120の一人旅の話",
+  },
+  homeStoryBody: {
+    ko: "번아웃 끝에 제주에 머물며 만난 여행자들의 이야기가 크러스토리의 시작이 됐어요.",
+    en: "Stories from travelers we met while staying in Jeju after burnout became the start of CRUSTORY.",
+    zh: "在倦怠之后留在济州、遇见的旅行者们的故事，成了 CRUSTORY 的起点。",
+    ja: "バーンアウトのあと済州に滞在し、出会った旅人たちの話がCRUSTORYの始まりになりました。",
+  },
+  homeStoryCta: { ko: "브랜드 이야기", en: "Brand story", zh: "品牌故事", ja: "ブランドストーリー" },
+  homePromise1Title: {
+    ko: "제주에서 시작했어요",
+    en: "Started in Jeju",
+    zh: "从济州开始",
+    ja: "済州から始まりました",
+  },
+  homePromise1Body: {
+    ko: "제주 혼행객의 이야기에서 나온 브랜드.",
+    en: "A brand born from Jeju solo travelers' stories.",
+    zh: "源自济州独自旅行者故事的品牌。",
+    ja: "済州の一人旅の話から生まれたブランド。",
+  },
+
+  // —— shop ——
+  shopTitle: { ko: "러니 굿즈", en: "Runie goods", zh: "Runie 周边", ja: "Runieグッズ" },
+  shopLead: {
+    ko: "혼자 떠난 여행에 하나쯤 챙겨 가기 좋은 것들.",
+    en: "Little things worth packing for a solo trip.",
+    zh: "独自旅行时值得带上一件的小物。",
+    ja: "ひとり旅に一つくらい持っていきたいもの。",
+  },
+  shopFilterAll: { ko: "전체", en: "All", zh: "全部", ja: "すべて" },
+  shopFilterBuy: { ko: "바로 구매", en: "Ready to buy", zh: "现货购买", ja: "すぐ購入" },
+  shopFilterPre: { ko: "예약판매", en: "Pre-order", zh: "预售", ja: "予約販売" },
+  shopFilterAria: { ko: "상품 분류", en: "Product filters", zh: "商品分类", ja: "商品カテゴリ" },
+  shopCount: {
+    ko: "상품 {count}개",
+    en: "{count} products",
+    zh: "{count} 件商品",
+    ja: "商品 {count}点",
+  },
+  shopEmpty: {
+    ko: "아직 준비된 상품이 없어요.",
+    en: "No products yet.",
+    zh: "还没有商品。",
+    ja: "まだ商品がありません。",
+  },
+  shopLookbook: { ko: "룩북", en: "Lookbook", zh: "Lookbook", ja: "ルックブック" },
+  shopTeeCharcoalAria: {
+    ko: "러니 티셔츠 차콜 보기",
+    en: "View Runie tee charcoal",
+    zh: "查看 Runie 炭灰色 T 恤",
+    ja: "Runie Tシャツ チャコールを見る",
+  },
+  shopTeeWhiteAria: {
+    ko: "러니 당근 티셔츠 화이트 보기",
+    en: "View Runie carrot tee white",
+    zh: "查看 Runie 胡萝卜白色 T 恤",
+    ja: "Runie にんじんTシャツ ホワイトを見る",
+  },
+
+  // —— product detail ——
+  pdpCrumbAria: { ko: "경로", en: "Breadcrumb", zh: "面包屑", ja: "パンくず" },
+  pdpCat: { ko: "러니 굿즈", en: "Runie goods", zh: "Runie 周边", ja: "Runieグッズ" },
+  pdpCatPre: {
+    ko: "러니 굿즈 · 예약판매",
+    en: "Runie goods · Pre-order",
+    zh: "Runie 周边 · 预售",
+    ja: "Runieグッズ · 予約販売",
+  },
+  pdpPreNotice: {
+    ko: "예약판매 예정 상품이에요. 판매·수령 일정은 문의로 안내드려요.",
+    en: "This item is for upcoming pre-order. Ask us about sale and pickup dates.",
+    zh: "此为预售商品。销售与领取时间请通过咨询了解。",
+    ja: "予約販売予定の商品です。販売・受取日程はお問い合わせください。",
+  },
+  pdpPreBadge: { ko: "예약판매", en: "Pre-order", zh: "预售", ja: "予約販売" },
+  pdpTabBuy: { ko: "구매 안내", en: "Buying info", zh: "购买说明", ja: "購入案内" },
+  pdpTabBuy1: {
+    ko: "현재 온라인 주문·결제는 제공하지 않습니다.",
+    en: "Online ordering and payment are not available yet.",
+    zh: "目前不提供在线下单与支付。",
+    ja: "現在、オンライン注文・決済はご利用いただけません。",
+  },
+  pdpTabBuy2Before: {
+    ko: "상품 문의는 ",
+    en: "Leave product questions via ",
+    zh: "商品相关问题请通过",
+    ja: "商品に関するご質問は",
+  },
+  pdpTabBuy2After: {
+    ko: "로 남겨 주세요.",
+    en: ".",
+    zh: "留言。",
+    ja: "からお願いします。",
+  },
+  pdpTabReturn: { ko: "교환·반품", en: "Exchange & returns", zh: "换货与退货", ja: "交換・返品" },
+  pdpTabReturn1: {
+    ko: "오프라인·별도 안내로 구매한 경우에만 적용됩니다.",
+    en: "Applies only to purchases made offline or under separate guidance.",
+    zh: "仅适用于线下或另行指引的购买。",
+    ja: "オフライン・別途案内でご購入の場合にのみ適用されます。",
+  },
+  pdpTabReturn2Before: {
+    ko: "자세한 내용은 ",
+    en: "See the ",
+    zh: "详情请查看",
+    ja: "詳しくは",
+  },
+  pdpTabReturn2After: {
+    ko: "를 확인해 주세요.",
+    en: " for details.",
+    zh: "。",
+    ja: "をご確認ください。",
+  },
+  pdpRelated: {
+    ko: "함께 보면 좋은 것",
+    en: "You may also like",
+    zh: "猜你还喜欢",
+    ja: "あわせて見たいもの",
+  },
+  pdpInquiryLead: {
+    ko: "지금은 온라인 주문을 받지 않아요. 궁금한 점이 있으면 문의해 주세요.",
+    en: "We're not taking online orders right now. Reach out if you have questions.",
+    zh: "目前暂不接受在线订单。如有疑问请联系我们。",
+    ja: "いまはオンライン注文を受け付けていません。ご質問があればお問い合わせください。",
+  },
+  pdpInquirySubject: {
+    ko: "{name} 문의",
+    en: "Inquiry: {name}",
+    zh: "{name} 咨询",
+    ja: "{name} についての問い合わせ",
+  },
+  filmAria: {
+    ko: "러니 브랜드 필름 — {title}",
+    en: "Runie brand film — {title}",
+    zh: "Runie 品牌短片 — {title}",
+    ja: "Runieブランドフィルム — {title}",
+  },
+  filmUnsupported: {
+    ko: "이 브라우저에서는 영상을 재생할 수 없어요.",
+    en: "This browser can't play the video.",
+    zh: "此浏览器无法播放视频。",
+    ja: "このブラウザでは動画を再生できません。",
+  },
+
+  // —— meet runie ——
+  runieTitle: {
+    ko: "러니를 소개할게요",
+    en: "Meet Runie",
+    zh: "介绍一下 Runie",
+    ja: "Runieを紹介します",
+  },
+  runieLead: {
+    ko: "무심하지만 위트 있는, 은퇴한 제주 경주마.",
+    en: "An aloof, witty retired racehorse from Jeju.",
+    zh: "漫不经心却机智的退役济州赛马。",
+    ja: "そっけないけれどウィットのある、引退した済州の競走馬。",
+  },
+  runieName: { ko: "러니", en: "Runie", zh: "Runie", ja: "Runie" },
+  runieEn: {
+    ko: "RUNIE · Retired racehorse from Jeju",
+    en: "RUNIE · Retired racehorse from Jeju",
+    zh: "RUNIE · 来自济州的退役赛马",
+    ja: "RUNIE · 済州出身の引退競走馬",
+  },
+  runieIntro: {
+    ko: "러니는 크러스토리의 마스코트가 아니라, 자기 이야기를 가진 캐릭터예요. 7연승 뒤 은퇴한 경주마가 처음으로 ‘이기지 않아도 되는’ 시간을 보내는 이야기를 그려요.",
+    en: "Runie isn't just a mascot — he's a character with his own story. We follow a racehorse who retired after seven wins, spending time where winning no longer matters.",
+    zh: "Runie 不只是吉祥物，而是有自己故事的角色。我们讲述七连胜后退役的赛马，第一次过上「不必再赢」的日子。",
+    ja: "Runieはマスコットではなく、自分の物語を持つキャラクターです。7連勝後に引退した競走馬が、初めて「勝たなくてもいい」時間を過ごす話を描きます。",
+  },
+  runieSpecTraitVal: {
+    ko: "무심함. 말수 적음. 가끔 위트.",
+    en: "Aloof. Few words. Occasional wit.",
+    zh: "漫不经心。话少。偶尔机智。",
+    ja: "そっけない。口数は少ない。たまにウィット。",
+  },
+  runieSpecLikes: { ko: "좋아하는 것", en: "Likes", zh: "喜欢", ja: "好きなもの" },
+  runieSpecLikesVal: {
+    ko: "바람 부는 오름, 혼자 먹는 따뜻한 피자",
+    en: "Windy oreums, warm pizza eaten alone",
+    zh: "有风的山丘，独自吃的热披萨",
+    ja: "風の吹くオルム、ひとりで食べる温かいピザ",
+  },
+  runieTimelineTitle: {
+    ko: "결승선이 사라지기까지",
+    en: "Until the finish line disappeared",
+    zh: "直到终点线消失",
+    ja: "ゴールラインがなくなるまで",
+  },
+  runieRace1No: { ko: "1–3승", en: "Wins 1–3", zh: "第1–3胜", ja: "1–3勝" },
+  runieRace1Title: {
+    ko: "제주 경마장 데뷔",
+    en: "Debut at Jeju Racecourse",
+    zh: "济州赛马场出道",
+    ja: "済州競馬場デビュー",
+  },
+  runieRace1Body: {
+    ko: "출발은 늦었는데 도착은 제일 빨랐다. 본인은 그게 왜 대단한지 잘 몰랐다.",
+    en: "He left late but arrived first. He never quite got why that was a big deal.",
+    zh: "起跑晚了，却最先到。他自己不太明白这有什么了不起。",
+    ja: "スタートは遅かったのに一番早く着いた。本人はそれがなぜすごいのかよくわからなかった。",
+  },
+  runieRace2No: { ko: "4–6승", en: "Wins 4–6", zh: "第4–6胜", ja: "4–6勝" },
+  runieRace2Title: {
+    ko: "연승, 그리고 피로",
+    en: "Winning streak — and fatigue",
+    zh: "连胜，还有疲惫",
+    ja: "連勝、そして疲労",
+  },
+  runieRace2Body: {
+    ko: "이길수록 다음 경주가 더 빨리 왔다. 결승선을 지나도 쉴 수가 없었다.",
+    en: "The more he won, the sooner the next race came. Even past the finish line, there was no rest.",
+    zh: "赢得越多，下一场来得越快。过了终点线也无法休息。",
+    ja: "勝つほど次のレースが早く来た。ゴールを過ぎても休めなかった。",
+  },
+  runieRace3No: { ko: "7승", en: "7th win", zh: "第7胜", ja: "7勝" },
+  runieRace3Title: {
+    ko: "일곱 번째 1등",
+    en: "A seventh first place",
+    zh: "第七次第一",
+    ja: "七度目の1着",
+  },
+  runieRace3Body: {
+    ko: "기록이 생겼다. 박수도 받았다. 그런데 이상하게 아무 느낌이 없었다.",
+    en: "A record. Applause. And strangely, nothing much to feel.",
+    zh: "留下了纪录，也有了掌声。奇怪的是，几乎没有感觉。",
+    ja: "記録ができた。拍手ももらった。なのに不思議と何も感じなかった。",
+  },
+  runieRace4No: { ko: "은퇴", en: "Retirement", zh: "退役", ja: "引退" },
+  runieRace4Title: {
+    ko: "여덟 번째 경주에 나가지 않았다",
+    en: "He didn't enter the eighth race",
+    zh: "他没有参加第八场比赛",
+    ja: "八走目には出なかった",
+  },
+  runieRace4Body: {
+    ko: "이유를 물으면 “그냥.” 대신 처음으로 천천히 제주를 걸어 봤다.",
+    en: "Ask why and he'd say “Just because.” Instead he walked Jeju slowly for the first time.",
+    zh: "问起原因只说「就这样。」他第一次慢慢走遍了济州。",
+    ja: "理由を聞くと「別に。」そのかわり初めてゆっくり済州を歩いてみた。",
+  },
+  runieRace5No: { ko: "지금", en: "Now", zh: "现在", ja: "いま" },
+  runieRace5Title: {
+    ko: "혼자 온 사람 옆에",
+    en: "Beside people who came alone",
+    zh: "陪在独自前来的人身边",
+    ja: "ひとりで来た人のそばに",
+  },
+  runieRace5Body: {
+    ko: "결승선 없는 길을 걷는 여행자들 옆에 조용히 있는다. 가끔 한마디 한다.",
+    en: "He stays quietly beside travelers on roads with no finish line. Sometimes he says a line.",
+    zh: "他安静地陪在走在没有终点之路上的旅人旁边，偶尔说上一句。",
+    ja: "ゴールのない道を歩く旅人のそばに静かにいる。たまに一言いう。",
+  },
+  runieQuote: {
+    ko: "여긴 결승선 없어.",
+    en: "There's no finish line here.",
+    zh: "这里没有终点线。",
+    ja: "ここにはゴールラインがない。",
+  },
+  runieQuoteBy: { ko: "— 러니", en: "— Runie", zh: "— Runie", ja: "— Runie" },
+  runieGoodsMeta: { ko: "Goods", en: "Goods", zh: "Goods", ja: "Goods" },
+  runieGoodsTitle: {
+    ko: "러니와 같이 다니기",
+    en: "Take Runie with you",
+    zh: "和 Runie 一起走",
+    ja: "Runieと一緒に出かける",
+  },
+  runieGoodsBody: {
+    ko: "키링, 티셔츠, 머그컵, 스티커, 엽서. 혼자 떠나는 길에 하나쯤 챙겨 가기 좋은 것들.",
+    en: "Keyrings, tees, mugs, stickers, postcards — easy to pack for a solo trip.",
+    zh: "钥匙扣、T恤、马克杯、贴纸、明信片。独自上路时值得带上一件。",
+    ja: "キーリング、Tシャツ、マグ、ステッカー、ポストカード。ひとり旅に一つ持っていきたいもの。",
+  },
+  runieNextMeta: {
+    ko: "Coming next",
+    en: "Coming next",
+    zh: "Coming next",
+    ja: "Coming next",
+  },
+  runieNextTitle: {
+    ko: "짧은 애니메이션과 웹툰",
+    en: "Short animation and webtoon",
+    zh: "短动画与网络漫画",
+    ja: "短いアニメとウェブトゥーン",
+  },
+  runieNextBody: {
+    ko: "러니의 제주 생활을 짧은 이야기로 이어갈 예정이에요.",
+    en: "We'll keep telling short stories from Runie's life in Jeju.",
+    zh: "我们会继续用短篇讲述 Runie 在济州的生活。",
+    ja: "Runieの済州での暮らしを短い話で続けていく予定です。",
+  },
+  runieIgCta: {
+    ko: "인스타그램에서 보기",
+    en: "See on Instagram",
+    zh: "在 Instagram 查看",
+    ja: "Instagramで見る",
+  },
+
+  // —— pizza ——
+  pizzaTitle: {
+    ko: "혼자 먹기 딱 좋은 8인치",
+    en: "8 inches — just right for one",
+    zh: "刚好一人份的8寸",
+    ja: "一人にちょうどいい8インチ",
+  },
+  pizzaLead: {
+    ko: "제주 식재료로 만든 1인 피자. 1호점 오픈을 준비하고 있어요.",
+    en: "One-person pizza with Jeju ingredients. Our first store is on the way.",
+    zh: "用济州食材做的一人披萨。1号店开业筹备中。",
+    ja: "済州の食材でつくる一人ピザ。1号店オープンを準備しています。",
+  },
+  pizzaSig1Meta: {
+    ko: "Signature · 12,900원",
+    en: "Signature · ₩12,900",
+    zh: "Signature · 12,900韩元",
+    ja: "Signature · 12,900ウォン",
+  },
+  pizzaSig1Name: {
+    ko: "대정 마농 흑돼지 피자",
+    en: "Daejeong Manong black pork pizza",
+    zh: "大静马农黑猪肉披萨",
+    ja: "大静マノン黒豚ピザ",
+  },
+  pizzaSig1Desc: {
+    ko: "대정 마농(마늘)과 제주 흑돼지를 올린 시그니처. 7월 팝업에서 가장 많이 팔렸어요.",
+    en: "Signature with Daejeong garlic (manong) and Jeju black pork — our July popup bestseller.",
+    zh: "大静蒜（马农）与济州黑猪肉的招牌款。七月快闪店卖得最好。",
+    ja: "大静のマノン（にんにく）と済州黒豚のシグネチャー。7月ポップアップで一番売れました。",
+  },
+  pizzaSig2Meta: {
+    ko: "Signature · 12,900원",
+    en: "Signature · ₩12,900",
+    zh: "Signature · 12,900韩元",
+    ja: "Signature · 12,900ウォン",
+  },
+  pizzaSig2Name: {
+    ko: "구좌 당근 핫치킨 피자",
+    en: "Gujwa carrot hot chicken pizza",
+    zh: "旧左胡萝卜辣鸡披萨",
+    ja: "旧左にんじんホットチキンピザ",
+  },
+  pizzaSig2Desc: {
+    ko: "구좌 당근 라페와 핫치킨을 올린 시그니처.",
+    en: "Signature with Gujwa carrot rapée and hot chicken.",
+    zh: "旧左胡萝卜泥与辣鸡的招牌款。",
+    ja: "旧左のにんじんラペとホットチキンのシグネチャー。",
+  },
+  pizzaSig3Meta: {
+    ko: "Half & Half",
+    en: "Half & Half",
+    zh: "Half & Half",
+    ja: "Half & Half",
+  },
+  pizzaSig3Name: {
+    ko: "흑돼지 + 당근 반반",
+    en: "Black pork + carrot half & half",
+    zh: "黑猪肉 + 胡萝卜各半",
+    ja: "黒豚＋にんじん ハーフ＆ハーフ",
+  },
+  pizzaSig3Desc: {
+    ko: "두 시그니처를 한 판에 반씩. 팝업에서 가장 많이 고른 구성이에요.",
+    en: "Both signatures on one pie. The popup's most-picked combo.",
+    zh: "两款招牌各一半。快闪店最受欢迎的组合。",
+    ja: "二つのシグネチャーを一枚に半分ずつ。ポップアップでいちばん選ばれた構成です。",
+  },
+  pizzaMenuTitle: { ko: "메뉴", en: "Menu", zh: "菜单", ja: "メニュー" },
+  pizzaMenu1Name: {
+    ko: "대정 마농 흑돼지 피자",
+    en: "Daejeong Manong black pork pizza",
+    zh: "大静马农黑猪肉披萨",
+    ja: "大静マノン黒豚ピザ",
+  },
+  pizzaMenu1Price: {
+    ko: "12,900원",
+    en: "₩12,900",
+    zh: "12,900韩元",
+    ja: "12,900ウォン",
+  },
+  pizzaMenu1Desc: {
+    ko: "제주 흑돼지와 대정 마농",
+    en: "Jeju black pork & Daejeong garlic",
+    zh: "济州黑猪肉与大静蒜",
+    ja: "済州黒豚と大静マノン",
+  },
+  pizzaMenu2Name: {
+    ko: "구좌 당근 핫치킨 피자",
+    en: "Gujwa carrot hot chicken pizza",
+    zh: "旧左胡萝卜辣鸡披萨",
+    ja: "旧左にんじんホットチキンピザ",
+  },
+  pizzaMenu2Price: {
+    ko: "12,900원",
+    en: "₩12,900",
+    zh: "12,900韩元",
+    ja: "12,900ウォン",
+  },
+  pizzaMenu2Desc: {
+    ko: "구좌 당근 라페와 핫치킨",
+    en: "Gujwa carrot rapée & hot chicken",
+    zh: "旧左胡萝卜泥与辣鸡",
+    ja: "旧左にんじんラペとホットチキン",
+  },
+  pizzaMenu3Name: { ko: "포테이토 피자", en: "Potato pizza", zh: "土豆披萨", ja: "ポテトピザ" },
+  pizzaMenu3Price: {
+    ko: "10,900원",
+    en: "₩10,900",
+    zh: "10,900韩元",
+    ja: "10,900ウォン",
+  },
+  pizzaMenu4Name: {
+    ko: "페퍼로니 피자",
+    en: "Pepperoni pizza",
+    zh: "意式辣肠披萨",
+    ja: "ペパロニピザ",
+  },
+  pizzaMenu4Price: {
+    ko: "9,900원",
+    en: "₩9,900",
+    zh: "9,900韩元",
+    ja: "9,900ウォン",
+  },
+  pizzaMenu5Name: { ko: "치즈 피자", en: "Cheese pizza", zh: "芝士披萨", ja: "チーズピザ" },
+  pizzaMenu5Price: {
+    ko: "8,900원",
+    en: "₩8,900",
+    zh: "8,900韩元",
+    ja: "8,900ウォン",
+  },
+  pizzaMenu6Name: { ko: "반반", en: "Half & half", zh: "各半", ja: "ハーフ＆ハーフ" },
+  pizzaMenu6Desc: {
+    ko: "흑돼지 + 당근",
+    en: "Black pork + carrot",
+    zh: "黑猪肉 + 胡萝卜",
+    ja: "黒豚＋にんじん",
+  },
+  pizzaMenu7Name: {
+    ko: "멜젓 갈릭 디핑소스",
+    en: "Meljeot garlic dipping sauce",
+    zh: "鱼酱蒜香蘸酱",
+    ja: "メルジョットガーリックディップ",
+  },
+  pizzaMenu7Price: {
+    ko: "1,000원",
+    en: "₩1,000",
+    zh: "1,000韩元",
+    ja: "1,000ウォン",
+  },
+  pizzaMenu7Desc: {
+    ko: "제주식 멜젓으로 만든 갈릭 디핑소스",
+    en: "Garlic dip made with Jeju-style meljeot",
+    zh: "用济州风味鱼酱做的蒜香蘸酱",
+    ja: "済州風メルジョットのガーリックディップ",
+  },
+  pizzaMenuNote: {
+    ko: "2026년 7월 유료 팝업 때의 메뉴와 가격이에요. 정식 메뉴와 가격은 1호점 오픈 때 확정돼요.",
+    en: "Menu and prices from the July 2026 paid popup. Final menu and prices will be set when the first store opens.",
+    zh: "以上为 2026 年 7 月付费快闪时的菜单与价格。正式菜单与价格将在 1 号店开业时确定。",
+    ja: "2026年7月の有料ポップアップ時点のメニューと価格です。正式メニューと価格は1号店オープン時に確定します。",
+  },
+  pizzaSauceTitle: {
+    ko: "멜젓 갈릭 디핑소스",
+    en: "Meljeot garlic dipping sauce",
+    zh: "鱼酱蒜香蘸酱",
+    ja: "メルジョットガーリックディップ",
+  },
+  pizzaSauceNote: {
+    ko: "피자를 찍어 먹는 제주식 멜젓 갈릭 소스. 팝업에서 “소스만 따로 사고 싶다”는 요청이 이어져, 튜브 제품으로도 준비하고 있어요. (오른쪽은 패키지 시안)",
+    en: "A Jeju-style meljeot garlic sauce for dipping pizza. Guests kept asking to buy the sauce alone, so we're also preparing a tube product. (Right: package mockup)",
+    zh: "蘸披萨吃的济州风味鱼酱蒜香酱。快闪时不断有人想单独买酱，我们也在准备软管装。（右图为包装草案）",
+    ja: "ピザにつける済州風メルジョットガーリックソース。ポップアップで「ソースだけ欲しい」という声が続き、チューブ商品も準備中です。（右はパッケージ案）",
+  },
+  pizzaTeaserTitle: { ko: "티저 필름", en: "Teaser film", zh: "预告短片", ja: "ティーザーフィルム" },
+  pizzaPkgNo: { ko: "Package", en: "Package", zh: "Package", ja: "Package" },
+  pizzaPkgBody: {
+    ko: "접어서 한 손에 들고 다닐 수 있는 패키지. 바다 앞에서, 오름 아래에서, 숙소에서 혼자 먹기 편하도록 준비하고 있어요.",
+    en: "A package you can fold and carry in one hand — easy to eat alone by the sea, under an oreum, or at your stay.",
+    zh: "可折叠单手携带的包装。方便在海边、山丘下或住宿处独自享用。",
+    ja: "折りたたんで片手で持てるパッケージ。海辺で、オルムの下で、宿で、ひとりで食べやすいように準備しています。",
+  },
+  pizzaStoreNo: { ko: "Store", en: "Store", zh: "Store", ja: "Store" },
+  pizzaStoreTitle: { ko: "1호점 안내", en: "First store", zh: "1号店信息", ja: "1号店のご案内" },
+  pizzaStoreBody: {
+    ko: "위치, 운영 시간, 방문 안내는 오픈 일정에 맞춰 이곳에 알려드릴게요. 이후 픽업 주문도 연결할 예정이에요.",
+    en: "Location, hours, and visit info will appear here as we open. Pickup orders will follow.",
+    zh: "位置、营业时间与到访说明会随开业进度在此公布。之后也将接入取餐订单。",
+    ja: "場所・営業時間・来店案内はオープンに合わせてここに掲載します。その後ピックアップ注文もつなぐ予定です。",
+  },
+  pizzaStoreCta: {
+    ko: "오픈 소식 문의하기",
+    en: "Ask about the opening",
+    zh: "咨询开业消息",
+    ja: "オープン情報を問い合わせる",
+  },
+
+  // —— our story ——
+  storyTitle: {
+    ko: "혼자 온 여행을,\n더 잘 즐길 수 있도록.",
+    en: "So solo trips\nfeel a little better.",
+    zh: "让独自旅行，\n更加尽兴。",
+    ja: "ひとり旅を、\nもっと楽しめるように。",
+  },
+  storyLead: {
+    ko: "크러스토리가 시작된 이야기",
+    en: "How CRUSTORY began",
+    zh: "CRUSTORY 的起点",
+    ja: "CRUSTORYが始まった話",
+  },
+  storyCh1No: { ko: "01 · 시작", en: "01 · Beginning", zh: "01 · 开始", ja: "01 · はじまり" },
+  storyCh1Title: {
+    ko: "번아웃 이후, 제주에 머물렀어요",
+    en: "After burnout, we stayed in Jeju",
+    zh: "倦怠之后，我们留在了济州",
+    ja: "バーンアウトのあと、済州に滞在しました",
+  },
+  storyCh1Body: {
+    ko: "일을 멈추고 제주에 내려와 게스트하우스에서 지냈어요. 그곳엔 혼자 온 여행자가 많았어요. 쉬러 왔다는 사람, 처음으로 혼자 떠나 봤다는 사람, 이유 없이 왔다는 사람.",
+    en: "We paused work, came down to Jeju, and stayed at a guesthouse. Many guests were traveling alone — to rest, for a first solo trip, or for no clear reason at all.",
+    zh: "我们停下工作来到济州，住在民宿。那里有很多独自旅行的人——有人来休息，有人第一次独自出门，也有人说不出理由。",
+    ja: "仕事を止めて済州に下り、ゲストハウスで過ごしました。そこには一人旅の人が多くいました。休みに来た人、初めてひとりで出た人、理由なく来た人。",
+  },
+  storyCh2No: { ko: "02 · 듣기", en: "02 · Listening", zh: "02 · 倾听", ja: "02 · 聞く" },
+  storyCh2Title: {
+    ko: "120명이 넘는 혼행객과 이야기했어요",
+    en: "We talked with over 120 solo travelers",
+    zh: "我们和超过 120 位独自旅行者聊过",
+    ja: "120人を超える一人旅の人と話しました",
+  },
+  storyCh2Body: {
+    ko: "혼자 여행하는 20–30대에게 무엇이 좋고 무엇이 아쉬운지 물었어요. 혼자 먹기엔 양이 많은 식사, 기념할 만한 작은 물건, 그리고 ‘잘 쉬고 있는 걸까’ 하는 마음.",
+    en: "We asked solo travelers in their 20s–30s what worked and what didn't: meals too big for one, small keepsakes, and the quiet worry of “Am I resting well?”",
+    zh: "我们问二十多三十多的独自旅行者，什么好、什么遗憾：一人份太大的餐食、值得纪念的小物，以及「我有好好休息吗」的心情。",
+    ja: "一人旅の20〜30代に、何が良くて何が足りないかを聞きました。一人には多い食事、記念になる小さなもの、そして「ちゃんと休めているのかな」という気持ち。",
+  },
+  storyCh2Body2: {
+    ko: "그 대답들이 피자와 굿즈, 그리고 러니가 되었어요.",
+    en: "Those answers became pizza, goods — and Runie.",
+    zh: "那些回答，成了披萨、周边，还有 Runie。",
+    ja: "その答えがピザとグッズ、そしてRunieになりました。",
+  },
+  storyCh3No: { ko: "03 · 지금", en: "03 · Now", zh: "03 · 现在", ja: "03 · いま" },
+  storyCh3Title: {
+    ko: "제주에서, 혼자인 사람을 위한 브랜드",
+    en: "From Jeju — a brand for people on their own",
+    zh: "在济州，为独自前行的人而生的品牌",
+    ja: "済州から、ひとりの人のためのブランド",
+  },
+  storyCh3Body: {
+    ko: "8인치 1인 피자로 한 끼를, 러니 굿즈로 여행의 기억을, 이야기로 다음 여행을 만들어요. 크러스토리는 제주에서 시작해 혼행이라는 방식 자체를 더 즐겁게 만들고 싶어요.",
+    en: "An 8-inch pizza for a meal, Runie goods for trip memories, and stories for the next journey. CRUSTORY started in Jeju to make solo travel itself more enjoyable.",
+    zh: "用8寸一人披萨填饱一餐，用 Runie 周边留下旅行记忆，用故事开启下一段旅程。CRUSTORY 从济州出发，想让独自旅行这种方式本身更愉快。",
+    ja: "8インチの一人ピザで一食を、Runieグッズで旅の記憶を、物語で次の旅をつくります。CRUSTORYは済州から始まり、一人旅というあり方そのものをもっと楽しくしたいと思っています。",
+  },
+  storyPull: {
+    ko: "피자 브랜드가 아니라, 혼행을 위한 브랜드.",
+    en: "Not a pizza brand — a brand for solo travel.",
+    zh: "不是披萨品牌，而是为独自旅行而生的品牌。",
+    ja: "ピザブランドではなく、一人旅のためのブランド。",
+  },
+  storyValuesTitle: {
+    ko: "우리가 지키는 것",
+    en: "What we hold to",
+    zh: "我们坚持的事",
+    ja: "私たちが守ること",
+  },
+  storyValue1Body: {
+    ko: "혼자여도 충분하게. 1인분의 크기, 혼자 다니는 동선에 맞춘 제품을 만들어요.",
+    en: "Enough even alone. Products sized for one and routes meant for traveling solo.",
+    zh: "独自也足够。按一人份的尺寸、独自行动的动线做产品。",
+    ja: "ひとりでも十分なように。一人分のサイズ、ひとりで動く動線に合わせた製品をつくります。",
+  },
+  storyValue2Body: {
+    ko: "음식, 굿즈, 이야기가 따로 놀지 않도록. 하나의 경험으로 이어지게 해요.",
+    en: "Food, goods, and stories shouldn't drift apart — they connect as one experience.",
+    zh: "食物、周边与故事不各自为政，而是连成同一种体验。",
+    ja: "食・グッズ・物語がバラバラにならないように。ひとつの体験としてつなげます。",
+  },
+  storyValue3Body: {
+    ko: "여행에도 일상에도 정해진 결승선은 없어요. 러니가 늘 하는 말이기도 해요.",
+    en: "There's no set finish line in travel or everyday life — something Runie always says.",
+    zh: "旅行与日常都没有既定的终点线——这也是 Runie 常说的话。",
+    ja: "旅にも日常にも決まったゴールはありません。Runieがいつも言う言葉でもあります。",
+  },
+  storyCta: {
+    ko: "러니 만나러 가기",
+    en: "Go meet Runie",
+    zh: "去见见 Runie",
+    ja: "Runieに会いに行く",
+  },
+
+  // —— jeju guide ——
+  jejuTitle: {
+    ko: "러니의 제주 가이드",
+    en: "Runie's Jeju guide",
+    zh: "Runie 的济州指南",
+    ja: "Runieの済州ガイド",
+  },
+  jejuLead: {
+    ko: "혼자 가기 좋은 장소, 혼자 걷기 좋은 코스, 그리고 러니가 좋아하는 제주. 지금 천천히 모으고 있어요.",
+    en: "Places good to go alone, routes good to walk alone, and the Jeju Runie loves. We're gathering them slowly.",
+    zh: "适合独自前往的地方、适合独自走的路线，以及 Runie 喜欢的济州。我们正在慢慢收集。",
+    ja: "ひとりで行きやすい場所、ひとりで歩きやすいコース、そしてRunieが好きな済州。いまゆっくり集めています。",
+  },
+  jejuCtaGoods: { ko: "러니 굿즈 보기", en: "See Runie goods", zh: "查看 Runie 周边", ja: "Runieグッズを見る" },
+  jejuCtaMeet: { ko: "러니 만나기", en: "Meet Runie", zh: "见见 Runie", ja: "Runieに会う" },
+
+  // —— contact ——
+  contactTitle: { ko: "문의하기", en: "Contact us", zh: "联系我们", ja: "お問い合わせ" },
+  contactLead: {
+    ko: "상품·매장·협업 문의를 남겨 주세요. 온라인 주문은 받지 않습니다.",
+    en: "Ask about products, the store, or collaboration. We don't take online orders.",
+    zh: "请留下商品、门店或合作相关问题。我们不接受在线订单。",
+    ja: "商品・店舗・コラボのご質問をお送りください。オンライン注文は受け付けていません。",
+  },
+  contactDone: {
+    ko: "문의가 잘 접수됐어요. 확인하는 대로 답장드릴게요.",
+    en: "We've received your message. We'll reply once we've reviewed it.",
+    zh: "已收到您的留言。确认后我们会回复。",
+    ja: "お問い合わせを受け付けました。確認次第ご返信します。",
+  },
+  contactName: { ko: "이름", en: "Name", zh: "姓名", ja: "お名前" },
+  contactEmail: { ko: "이메일", en: "Email", zh: "邮箱", ja: "メール" },
+  contactMessage: { ko: "내용", en: "Message", zh: "内容", ja: "内容" },
+  contactSend: { ko: "보내기", en: "Send", zh: "发送", ja: "送信" },
+  contactSending: { ko: "전송 중…", en: "Sending…", zh: "发送中…", ja: "送信中…" },
+  contactFail: { ko: "전송 실패", en: "Send failed", zh: "发送失败", ja: "送信に失敗しました" },
+  contactFailGeneric: { ko: "실패", en: "Failed", zh: "失败", ja: "失敗" },
+
+  // —— login / account ——
+  loginTitle: { ko: "로그인", en: "Log in", zh: "登录", ja: "ログイン" },
+  loginLead: {
+    ko: "카카오 계정으로 로그인하면 앱 알림·계정 관리를 이용할 수 있습니다.",
+    en: "Log in with Kakao to use app notifications and account settings.",
+    zh: "使用 Kakao 账号登录后可使用应用通知与账户管理。",
+    ja: "カカオアカウントでログインすると、アプリ通知・アカウント管理が使えます。",
+  },
+  loginKakao: {
+    ko: "카카오로 계속하기",
+    en: "Continue with Kakao",
+    zh: "使用 Kakao 继续",
+    ja: "カカオで続ける",
+  },
+  loginContactBefore: {
+    ko: "상품 문의는 로그인 없이도 ",
+    en: "Product questions work without logging in via ",
+    zh: "商品咨询无需登录，可通过",
+    ja: "商品のご質問はログインなしでも",
+  },
+  loginContactAfter: {
+    ko: "에서 가능합니다.",
+    en: ".",
+    zh: "提交。",
+    ja: "から可能です。",
+  },
+  loginWithdrawLink: { ko: "회원탈퇴", en: "Delete account", zh: "注销账户", ja: "会員退会" },
+  accountTitle: { ko: "계정", en: "Account", zh: "账户", ja: "アカウント" },
+  accountLead: {
+    ko: "스토어 정책에 따라 회원탈퇴를 제공합니다.",
+    en: "We offer account deletion per our store policy.",
+    zh: "依据商店政策提供账户注销。",
+    ja: "ストアポリシーに従い会員退会を提供しています。",
+  },
+  accountBody: {
+    ko: "회원탈퇴 시 카카오 연동 회원 정보와 푸시 토큰이 삭제됩니다.",
+    en: "Deleting your account removes Kakao-linked member info and push tokens.",
+    zh: "注销后将删除 Kakao 关联会员信息与推送令牌。",
+    ja: "退会するとカカオ連携の会員情報とプッシュトークンが削除されます。",
+  },
+  accountConfirm: {
+    ko: "회원탈퇴하면 로그인 정보가 제거됩니다. 계속할까요?",
+    en: "Deleting your account removes login info. Continue?",
+    zh: "注销后登录信息将被删除。要继续吗？",
+    ja: "退会するとログイン情報が削除されます。続行しますか？",
+  },
+  accountDelete: { ko: "회원탈퇴", en: "Delete account", zh: "注销账户", ja: "会員退会" },
+  accountDeleting: { ko: "처리 중…", en: "Working…", zh: "处理中…", ja: "処理中…" },
+  accountDeleteFail: {
+    ko: "회원탈퇴 실패",
+    en: "Couldn't delete account",
+    zh: "注销失败",
+    ja: "退会に失敗しました",
+  },
+
+  // —— guide ——
+  guideTitle: { ko: "이용안내", en: "Guide", zh: "使用指南", ja: "ご利用案内" },
+  guideShopTitle: {
+    ko: "상품·구매 안내",
+    en: "Products & buying",
+    zh: "商品与购买",
+    ja: "商品・購入案内",
+  },
+  guideShopBody: {
+    ko: "Shop은 상품 소개용입니다. 현재 온라인 장바구니·주문·결제는 제공하지 않습니다. 궁금한 점은",
+    en: "Shop is for browsing products. Online cart, orders, and payment aren't available yet. Leave questions via",
+    zh: "Shop 用于介绍商品。目前不提供在线购物车、下单与支付。有疑问请",
+    ja: "Shopは商品紹介用です。現在オンラインカート・注文・決済は提供していません。ご質問は",
+  },
+  guidePizzaTitle: { ko: "매장·피자", en: "Store & pizza", zh: "门店与披萨", ja: "店舗・ピザ" },
+  guidePizzaBody: {
+    ko: "피자·매장 이용은 아래 Pizza 페이지와 인스타그램 공지를 참고해 주세요.",
+    en: "For pizza and store info, see the Pizza page below and Instagram updates.",
+    zh: "披萨与门店信息请参考下方 Pizza 页面与 Instagram 公告。",
+    ja: "ピザ・店舗のご利用は下記PizzaページとInstagramのお知らせをご覧ください。",
+  },
+  guideAccountTitle: { ko: "계정", en: "Account", zh: "账户", ja: "アカウント" },
+  guideAccountBody: {
+    ko: "카카오 로그인으로 계정을 만들 수 있으며, 삭제는",
+    en: "You can create an account with Kakao login. Request deletion on the",
+    zh: "可通过 Kakao 登录创建账户，删除请前往",
+    ja: "カカオログインでアカウントを作れます。削除は",
+  },
+
+  // —— privacy (short page) ——
+  privacyTitle: {
+    ko: "개인정보처리방침",
+    en: "Privacy policy",
+    zh: "隐私政策",
+    ja: "プライバシーポリシー",
+  },
+  privacyP1: {
+    ko: "크러스토리는 고객 문의·계정 처리를 위해 이름, 이메일, 연락처를 수집할 수 있습니다. 온라인 주문·PG 결제는 사용하지 않으며 카드 번호를 저장하지 않습니다. 앱 이용 시 안내 푸시를 위해 알림 토큰을 수집할 수 있습니다.",
+    en: "CRUSTORY may collect name, email, and contact details for inquiries and accounts. We don't run online orders or PG payments and don't store card numbers. The app may collect notification tokens for push alerts.",
+    zh: "CRUSTORY 可能为客户咨询与账户处理收集姓名、邮箱与联系方式。我们不使用在线订单或支付网关，也不存储卡号。使用应用时可能为推送通知收集通知令牌。",
+    ja: "CRUSTORYはお問い合わせ・アカウント処理のため、氏名・メール・連絡先を収集することがあります。オンライン注文・PG決済は使わず、カード番号は保存しません。アプリ利用時は案内プッシュのため通知トークンを収集することがあります。",
+  },
+  privacyP2: {
+    ko: "수집된 정보는 관련 법령에 따른 보관 기간 동안 유지되며, 목적 달성 후 파기합니다. 회원은",
+    en: "Collected data is kept for the periods required by law and deleted when the purpose is fulfilled. Members can request deletion on the",
+    zh: "所收集信息在相关法律规定的期限内保存，目的达成后销毁。会员可在",
+    ja: "収集した情報は関連法令の保管期間中保持し、目的達成後に破棄します。会員は",
+  },
+  privacyP2After: {
+    ko: "에서 계정 삭제를 요청할 수 있습니다. 자세한 운영 정책은 정식 오픈 전 확정본으로 교체됩니다.",
+    en: " page. Detailed operating policy will be replaced with a final version before official launch.",
+    zh: "申请删除账户。详细运营政策将在正式上线前以确定版替换。",
+    ja: "からアカウント削除を依頼できます。詳細な運用ポリシーは正式オープン前に確定版へ差し替えます。",
+  },
+
+  // —— terms titles (body stays KO for legal accuracy; UI chrome only) ——
+  termsTitle: { ko: "이용약관", en: "Terms of use", zh: "使用条款", ja: "利用規約" },
+  termsEffective: {
+    ko: "시행일: 2026년 11월 1일",
+    en: "Effective: November 1, 2026",
+    zh: "生效日期：2026年11月1日",
+    ja: "施行日: 2026年11月1日",
+  },
+  termsLegalNote: {
+    ko: "",
+    en: "The legally binding text is in Korean below.",
+    zh: "具有法律效力的正文如下（韩文）。",
+    ja: "法的に有効な本文は下記の韓国語です。",
+  },
+} as const satisfies Record<string, Record<Locale, string>>;
+
+export type MessageKey = keyof typeof dict;
+
+function pickLocale(locale: Locale): Record<MessageKey, string> {
+  const out = {} as Record<MessageKey, string>;
+  for (const key of Object.keys(dict) as MessageKey[]) {
+    out[key] = dict[key][locale];
+  }
+  return out;
+}
+
+export const messages: Record<Locale, Record<MessageKey, string>> = {
+  ko: pickLocale("ko"),
+  en: pickLocale("en"),
+  zh: pickLocale("zh"),
+  ja: pickLocale("ja"),
 };
 
-const ko: Messages = {
-  menu: "Menu",
-  openMenu: "메뉴 열기",
-  closeMenu: "메뉴 닫기",
-  mainNav: "주요 메뉴",
-  login: "로그인",
-  logout: "로그아웃",
-  contact: "문의",
-  contactUs: "문의하기",
-  account: "계정",
-  member: "회원",
-  kakaoLogin: "카카오 로그인",
-  guide: "이용안내",
-  language: "언어",
-  changeLanguage: "언어 변경",
-  navShop: "Shop",
-  navMeetRunie: "Meet Runie",
-  navOurStory: "Our Story",
-  navPizza: "Pizza",
-  navJejuGuide: "Jeju Guide",
-  noteShop: "러니 굿즈",
-  noteMeetRunie: "7연승 후 은퇴한 경주마",
-  noteOurStory: "혼행객 120명의 이야기에서",
-  notePizza: "8인치, 혼자 먹기 좋은 크기",
-  noteJejuGuide: "준비 중",
-  ftExplore: "둘러보기",
-  ftSupport: "고객 지원",
-  ftNews: "소식",
-  ftTagline: "혼자 온 여행을, 더 잘 즐길 수 있도록.",
-  terms: "이용약관",
-  privacy: "개인정보처리방침",
-};
-
-const en: Messages = {
-  menu: "Menu",
-  openMenu: "Open menu",
-  closeMenu: "Close menu",
-  mainNav: "Main navigation",
-  login: "Log in",
-  logout: "Log out",
-  contact: "Contact",
-  contactUs: "Contact us",
-  account: "Account",
-  member: "Member",
-  kakaoLogin: "Kakao login",
-  guide: "Guide",
-  language: "Language",
-  changeLanguage: "Change language",
-  navShop: "Shop",
-  navMeetRunie: "Meet Runie",
-  navOurStory: "Our Story",
-  navPizza: "Pizza",
-  navJejuGuide: "Jeju Guide",
-  noteShop: "Runie goods",
-  noteMeetRunie: "A retired racehorse after 7 straight wins",
-  noteOurStory: "From 120 solo travelers' stories",
-  notePizza: "8-inch, just right for one",
-  noteJejuGuide: "Coming soon",
-  ftExplore: "Explore",
-  ftSupport: "Support",
-  ftNews: "News",
-  ftTagline: "Helping solo travelers enjoy the trip more.",
-  terms: "Terms of use",
-  privacy: "Privacy policy",
-};
-
-const zh: Messages = {
-  menu: "Menu",
-  openMenu: "打开菜单",
-  closeMenu: "关闭菜单",
-  mainNav: "主导航",
-  login: "登录",
-  logout: "退出登录",
-  contact: "咨询",
-  contactUs: "联系我们",
-  account: "账户",
-  member: "会员",
-  kakaoLogin: "Kakao 登录",
-  guide: "使用指南",
-  language: "语言",
-  changeLanguage: "更改语言",
-  navShop: "Shop",
-  navMeetRunie: "Meet Runie",
-  navOurStory: "Our Story",
-  navPizza: "Pizza",
-  navJejuGuide: "Jeju Guide",
-  noteShop: "Runie 周边",
-  noteMeetRunie: "七连胜后退役的赛马",
-  noteOurStory: "源自120位独自旅行者的故事",
-  notePizza: "8寸，适合一人享用",
-  noteJejuGuide: "即将推出",
-  ftExplore: "浏览",
-  ftSupport: "客户支持",
-  ftNews: "动态",
-  ftTagline: "让独自旅行更加尽兴。",
-  terms: "使用条款",
-  privacy: "隐私政策",
-};
-
-const ja: Messages = {
-  menu: "Menu",
-  openMenu: "メニューを開く",
-  closeMenu: "メニューを閉じる",
-  mainNav: "メインメニュー",
-  login: "ログイン",
-  logout: "ログアウト",
-  contact: "お問い合わせ",
-  contactUs: "お問い合わせ",
-  account: "アカウント",
-  member: "会員",
-  kakaoLogin: "カカオログイン",
-  guide: "ご利用案内",
-  language: "言語",
-  changeLanguage: "言語を変更",
-  navShop: "Shop",
-  navMeetRunie: "Meet Runie",
-  navOurStory: "Our Story",
-  navPizza: "Pizza",
-  navJejuGuide: "Jeju Guide",
-  noteShop: "Runie グッズ",
-  noteMeetRunie: "7連勝後に引退した競走馬",
-  noteOurStory: "120人の一人旅の物語から",
-  notePizza: "8インチ、一人にちょうどいいサイズ",
-  noteJejuGuide: "準備中",
-  ftExplore: "探す",
-  ftSupport: "サポート",
-  ftNews: "ニュース",
-  ftTagline: "ひとり旅をもっと楽しめるように。",
-  terms: "利用規約",
-  privacy: "プライバシーポリシー",
-};
-
-export const messages: Record<Locale, Messages> = { ko, en, zh, ja };
-
-export type MessageKey = keyof Messages;
+export function interpolate(
+  template: string,
+  vars?: Record<string, string | number>,
+): string {
+  if (!vars) return template;
+  return template.replace(/\{(\w+)\}/g, (_, name: string) =>
+    vars[name] !== undefined ? String(vars[name]) : `{${name}}`,
+  );
+}

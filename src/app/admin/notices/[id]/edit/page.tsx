@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
+import { toFormLocalizedMap } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { NoticeForm } from "@/components/admin/NoticeForm";
 
@@ -30,6 +31,7 @@ export default async function AdminEditNoticePage({ params }: Props) {
         noticeId={notice.id}
         initial={{
           title: notice.title,
+          titleI18n: toFormLocalizedMap(notice.titleI18n),
           active: notice.active,
         }}
       />

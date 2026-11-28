@@ -1,3 +1,4 @@
+import { business } from "@/lib/business";
 import { prisma } from "@/lib/prisma";
 
 type PushPayload = {
@@ -88,7 +89,7 @@ async function sendFcm(token: string, payload: PushPayload, sa: ServiceAccount) 
             body: payload.body,
           },
           data: payload.orderId
-            ? { orderId: payload.orderId, url: `/contact` }
+            ? { orderId: payload.orderId, url: business.kakaoChannel }
             : undefined,
         },
       }),

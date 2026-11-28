@@ -7,6 +7,42 @@ export function sanitizeDetailHtml(html: string) {
 }
 
 /**
+ * 하나의 HTML 안에 `data-locale="ko|en|zh|ja"` 블록이 있으면
+ * 현재 언어 블록만 남긴다. 해당 언어가 없으면 ko, 그것도 없으면 원본.
+ * data-locale 이 전혀 없으면 그대로 반환(구형 단일 HTML 호환).
+ */
+export function filterDetailHtmlByLocale(html: string, locale: string) {
+  const input = html.trim();
+  if (!input || !/data-locale\s*=/i.test(input)) return input;
+  if (typeof DOMParser === "undefined") return input;
+
+  const doc = new DOMParser().parseFromString(
+    `<div id="__crustory_detail_root">${input}</div>`,
+    "text/html",
+  );
+  const root = doc.getElementById("__crustory_detail_root");
+  if (!root) return input;
+
+  const nodes = Array.from(root.querySelectorAll("[data-locale]"));
+  if (nodes.length === 0) return input;
+
+  const available = new Set(
+    nodes
+      .map((node) => node.getAttribute("data-locale")?.trim().toLowerCase() ?? "")
+      .filter(Boolean),
+  );
+  const wanted = available.has(locale) ? locale : available.has("ko") ? "ko" : [...available][0];
+
+  for (const node of nodes) {
+    const nodeLocale = node.getAttribute("data-locale")?.trim().toLowerCase();
+    if (nodeLocale !== wanted) node.remove();
+    else node.removeAttribute("data-locale");
+  }
+
+  return root.innerHTML.trim();
+}
+
+/**
  * 상세 CSS를 `.pdp-custom-detail` 안으로 스코프해 사이트 전체를 깨지 않게 한다.
  * @media / @keyframes 등은 블록 단위로 재귀 처리한다.
  */

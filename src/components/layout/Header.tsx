@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { RunieEyes } from "@/components/brand/Runie";
+import { Wordmark } from "@/components/brand/Wordmark";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { useT } from "@/components/i18n/LocaleProvider";
+import { business } from "@/lib/business";
 
 type HeaderProps = {
   initialLoggedIn?: boolean;
@@ -119,13 +120,21 @@ export function Header({
           aria-controls="site-menu"
           onClick={() => setOpen(true)}
         >
-          <RunieEyes />
-          <span>{t("menu")}</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hd__menu-face"
+            src="/images/runie/runie-menu.webp"
+            width={200}
+            height={150}
+            alt=""
+            decoding="async"
+          />
+          <span className="hd__menu-label">{t("menu")}</span>
           <em className="sr-only">{t("openMenu")}</em>
         </button>
 
-        <Link href="/" className="wordmark" aria-label="crustory 홈">
-          crustory
+        <Link href="/" className="wordmark" aria-label="CRUSTORY 홈">
+          <Wordmark />
         </Link>
 
         <div className="hd__util">
@@ -144,9 +153,14 @@ export function Header({
               {t("login")}
             </Link>
           )}
-          <Link href="/contact" className="hide-sm">
+          <a
+            href={business.kakaoChannel}
+            className="hide-sm"
+            target="_blank"
+            rel="noreferrer"
+          >
             {t("contact")}
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -163,62 +177,75 @@ export function Header({
       </nav>
 
       {open && (
-        <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label={t("menu")}>
-          <div className="menu__top">
-            <Link href="/" className="wordmark" onClick={() => setOpen(false)} aria-label="crustory 홈">
-              crustory
-            </Link>
-            <button
-              type="button"
-              className="menu__close"
-              aria-label={t("closeMenu")}
-              onClick={() => setOpen(false)}
-              autoFocus
-            >
-              ×
-            </button>
-          </div>
-          <ul className="menu__list">
-            {menu.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} onClick={() => setOpen(false)}>
-                  <strong>{item.label}</strong>
-                  <small>{item.note}</small>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="menu__foot">
-            {loggedIn ? (
-              <>
-                <Link href="/account" onClick={() => setOpen(false)}>
-                  {userName || t("member")} · {t("account")}
-                </Link>
-                <button
-                  type="button"
-                  className="menu__logout"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                >
-                  {loggingOut ? "…" : t("logout")}
-                </button>
-              </>
-            ) : (
-              <Link href="/login" onClick={() => setOpen(false)}>
-                {t("kakaoLogin")}
+        <>
+          <button
+            type="button"
+            className="menu__backdrop"
+            aria-label={t("closeMenu")}
+            onClick={() => setOpen(false)}
+          />
+          <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label={t("menu")}>
+            <div className="menu__top">
+              <Link href="/" className="wordmark" onClick={() => setOpen(false)} aria-label="CRUSTORY 홈">
+                <Wordmark />
               </Link>
-            )}
-            <Link href="/contact" onClick={() => setOpen(false)}>
-              {t("contactUs")}
-            </Link>
-            <Link href="/policies/guide" onClick={() => setOpen(false)}>
-              {t("guide")}
-            </Link>
-            <a href="https://www.instagram.com/crustory_jeju/" target="_blank" rel="noreferrer">
-              Instagram
-            </a>
+              <button
+                type="button"
+                className="menu__close"
+                aria-label={t("closeMenu")}
+                onClick={() => setOpen(false)}
+                autoFocus
+              >
+                ×
+              </button>
+            </div>
+            <ul className="menu__list">
+              {menu.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} onClick={() => setOpen(false)}>
+                    <strong>{item.label}</strong>
+                    <small>{item.note}</small>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="menu__foot">
+              {loggedIn ? (
+                <>
+                  <Link href="/account" onClick={() => setOpen(false)}>
+                    {userName || t("member")} · {t("account")}
+                  </Link>
+                  <button
+                    type="button"
+                    className="menu__logout"
+                    onClick={handleLogout}
+                    disabled={loggingOut}
+                  >
+                    {loggingOut ? "…" : t("logout")}
+                  </button>
+                </>
+              ) : (
+                <Link href="/login" onClick={() => setOpen(false)}>
+                  {t("kakaoLogin")}
+                </Link>
+              )}
+              <a
+                href={business.kakaoChannel}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+              >
+                {t("contactUs")}
+              </a>
+              <Link href="/policies/guide" onClick={() => setOpen(false)}>
+                {t("guide")}
+              </Link>
+              <a href="https://www.instagram.com/crustory_jeju/" target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

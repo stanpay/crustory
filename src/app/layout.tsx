@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Gowun_Batang } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { Analytics } from "@/components/Analytics";
 import { DevSiteBanner } from "@/components/layout/DevSiteBanner";
@@ -14,24 +13,21 @@ import {
   type Locale,
 } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { DEFAULT_OG_IMAGE, getMetadataBase } from "@/lib/seo";
 import "./globals.css";
 
-const gowun = Gowun_Batang({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  preload: false,
-  display: "swap",
-  variable: "--font-gowun",
-});
+const rootDescription =
+  "혼자 온 여행을, 더 잘 즐길 수 있도록. 제주 혼행객을 위한 1인 피자와 러니 굿즈 — F&B 라이프스타일 브랜드 크러스토리.";
 
 export const metadata: Metadata = {
+  metadataBase: getMetadataBase(),
   title: {
     default: "CRUSTORY | For solo travelers, from Jeju",
     template: "%s | CRUSTORY",
   },
-  description:
-    "혼자 온 여행을, 더 잘 즐길 수 있도록. 제주 혼행객을 위한 F&B 라이프스타일 브랜드 크러스토리.",
+  description: rootDescription,
   applicationName: "CRUSTORY",
+  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -41,15 +37,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "CRUSTORY",
-    description: "For solo travelers, from Jeju",
+    description: rootDescription,
     locale: "ko_KR",
     type: "website",
     siteName: "CRUSTORY",
+    url: "/",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "CRUSTORY" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "CRUSTORY",
-    description: "For solo travelers, from Jeju",
+    description: rootDescription,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -75,11 +74,11 @@ export default async function RootLayout({
   const activeNotice = await prisma.notice.findFirst({
     where: { active: true },
     orderBy: { updatedAt: "desc" },
-    select: { title: true },
+    select: { title: true, titleI18n: true },
   });
 
   return (
-    <html lang={initialLocale} className={gowun.variable}>
+    <html lang={initialLocale}>
       <head>
         <link
           rel="stylesheet"
