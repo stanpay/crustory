@@ -17,11 +17,9 @@ function isAdminNext(path: string) {
   return path === "/admin" || path.startsWith("/admin/");
 }
 
-function redirectWithError(siteBase: string, message: string, admin = false) {
+function redirectWithError(siteBase: string, code: string, admin = false) {
   const dest = admin ? "/admin/login" : "/login";
-  return NextResponse.redirect(
-    `${siteBase}${dest}?error=${encodeURIComponent(message)}`,
-  );
+  return NextResponse.redirect(`${siteBase}${dest}?error=${code}`);
 }
 
 function safeNextPath(raw: string) {
@@ -41,10 +39,10 @@ export async function GET(req: Request) {
     const error = url.searchParams.get("error");
 
     if (error) {
-      return redirectWithError(siteBase, "카카오 로그인이 취소되었습니다.");
+      return redirectWithError(siteBase, "cancelled");
     }
     if (!code || !state) {
-      return redirectWithError(siteBase, "잘못된 로그인 요청입니다.");
+      return redirectWithError(siteBase, "invalid");
     }
 
     const { ok, nextPath, fromApp } = await consumeKakaoOAuthState(state);
@@ -52,11 +50,7 @@ export async function GET(req: Request) {
     adminAttempt = isAdminNext(safeNext);
 
     if (!ok) {
-      return redirectWithError(
-        siteBase,
-        "로그인 세션이 만료되었습니다. 다시 시도해 주세요.",
-        adminAttempt,
-      );
+      return redirectWithError(siteBase, "expired", adminAttempt);
     }
 
     const token = await exchangeKakaoCode(code, siteBase);
@@ -65,11 +59,7 @@ export async function GET(req: Request) {
     if (adminAttempt) {
       const admin = await resolveAdminFromKakao(profile);
       if (!admin) {
-        return redirectWithError(
-          siteBase,
-          "관리자로 등록된 카카오 계정이 아닙니다.",
-          true,
-        );
+        return redirectWithError(siteBase, "not_admin", true);
       }
       const sessionToken = await createAdminSessionToken(admin);
       const res = NextResponse.redirect(`${siteBase}${safeNext}`);
@@ -130,10 +120,6 @@ export async function GET(req: Request) {
     return res;
   } catch (e) {
     console.error(e);
-    return redirectWithError(
-      siteBase,
-      "카카오 로그인에 실패했습니다.",
-      adminAttempt,
-    );
+    return redirectWithError(siteBase, "generic", adminAttempt);
   }
 }

@@ -48,7 +48,7 @@ export const DETAIL_CSS = `
 .pd {
   --pd-ink: #1e1b17;
   --pd-muted: #5f584e;
-  --pd-soft: #8f877b;
+  --pd-soft: #6a6358;
   --pd-line: #e4ddd2;
   --pd-paper: #f3f0e8;
   --pd-paper-2: #ebe6db;

@@ -14,7 +14,7 @@ export type ShopProduct = {
   price: number;
   images: string;
   saleType: SaleType;
-  stock: number;
+  soldOut: boolean;
 };
 
 export function ShopContent({
@@ -73,7 +73,7 @@ export function ShopContent({
               price={p.price}
               images={p.images}
               saleType={p.saleType}
-              stock={p.stock}
+              soldOut={p.soldOut}
             />
           ))}
         </div>

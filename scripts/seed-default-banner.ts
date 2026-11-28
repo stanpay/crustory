@@ -21,7 +21,7 @@ async function main() {
   const data = {
     slot: "home_intro",
     imageUrl,
-    alt: "러니 — 홈 intro",
+    alt: "러니",
     html: DEFAULT_HOME_BANNER_HTML,
     css: DEFAULT_HOME_BANNER_CSS,
     linkHref: null as string | null,

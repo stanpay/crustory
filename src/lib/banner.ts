@@ -5,7 +5,7 @@ export function extractFirstImageSrc(html: string): string {
   return (match[2] || match[3] || match[4] || "").trim();
 }
 
-export const DEFAULT_HOME_BANNER_HTML = `<img class="banner-fill" src="/images/banners/home-intro-default.webp" alt="러니 — 홈 intro" />`;
+export const DEFAULT_HOME_BANNER_HTML = `<img class="banner-fill" src="/images/banners/home-intro-default.webp" alt="러니" />`;
 
 export const DEFAULT_HOME_BANNER_CSS = `.banner-fill {
   width: 100%;

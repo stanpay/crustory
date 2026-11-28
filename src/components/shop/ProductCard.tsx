@@ -13,6 +13,8 @@ type Props = {
   price: number;
   images: string;
   saleType: "NORMAL" | "PREORDER";
+  soldOut?: boolean;
+  /** @deprecated prefer soldOut */
   stock?: number;
 };
 
@@ -23,15 +25,17 @@ export function ProductCard({
   price,
   images,
   saleType,
+  soldOut,
   stock,
 }: Props) {
   const { locale, t } = useLocale();
   const imageList = parseImages(images);
-  const soldOut = stock !== undefined && stock <= 0;
+  const isSoldOut =
+    soldOut !== undefined ? soldOut : stock !== undefined && stock <= 0;
   const displayName = pickLocalized(name, nameI18n, locale);
 
   return (
-    <Link href={`/shop/${slug}`} className="product-card">
+    <article className="product-card">
       <div className="product-card__image">
         <ImageCarousel
           images={imageList}
@@ -39,7 +43,7 @@ export function ProductCard({
           width={400}
           height={500}
         />
-        {soldOut ? (
+        {isSoldOut ? (
           <span className="product-card__tag" style={{ color: "var(--ink-2)" }}>
             {t("soldOut")}
           </span>
@@ -49,8 +53,10 @@ export function ProductCard({
           )
         )}
       </div>
-      <h3 className="product-card__name">{displayName}</h3>
-      <p className="product-card__price">{formatPrice(price, locale)}</p>
-    </Link>
+      <Link href={`/shop/${slug}`} className="product-card__link">
+        <h3 className="product-card__name">{displayName}</h3>
+        <p className="product-card__price">{formatPrice(price, locale)}</p>
+      </Link>
+    </article>
   );
 }

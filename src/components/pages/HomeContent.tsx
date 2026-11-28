@@ -17,7 +17,7 @@ export type HomeProduct = {
   price: number;
   images: string;
   saleType: "NORMAL" | "PREORDER";
-  stock: number;
+  soldOut: boolean;
 };
 
 export type HomeBanner = {
@@ -92,7 +92,7 @@ export function HomeContent({
               price={p.price}
               images={p.images}
               saleType={p.saleType}
-              stock={p.stock}
+              soldOut={p.soldOut}
             />
           ))}
         </div>

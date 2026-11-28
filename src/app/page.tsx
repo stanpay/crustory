@@ -1,14 +1,19 @@
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { HomeContent } from "@/components/pages/HomeContent";
+import {
+  productListSelect,
+  toPublicProductListItem,
+} from "@/lib/product-public";
 
 export default async function HomePage() {
   await connection();
-  const [products, banner] = await Promise.all([
+  const [productRows, banner] = await Promise.all([
     prisma.product.findMany({
       where: { published: true },
       orderBy: [{ featured: "desc" }, { createdAt: "asc" }],
       take: 4,
+      select: productListSelect,
     }),
     prisma.banner.findFirst({
       where: { slot: "home_intro", active: true },
@@ -18,7 +23,7 @@ export default async function HomePage() {
 
   return (
     <HomeContent
-      products={products}
+      products={productRows.map(toPublicProductListItem)}
       banner={
         banner
           ? {

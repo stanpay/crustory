@@ -46,6 +46,11 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
   );
 }
 
+function prefersReducedMotion() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function ImageCarousel({
   images,
   alt = "",
@@ -62,6 +67,7 @@ export function ImageCarousel({
   const [pos, setPos] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [timerKey, setTimerKey] = useState(0);
+  const [paused, setPaused] = useState(false);
   const pendingPrev = useRef(false);
 
   const realIndex = pos >= count ? 0 : pos;
@@ -79,13 +85,13 @@ export function ImageCarousel({
   }, [animate, pos, count]);
 
   useEffect(() => {
-    if (!multi) return;
+    if (!multi || paused || prefersReducedMotion()) return;
     const id = window.setInterval(() => {
       setAnimate(true);
       setPos((p) => (p >= count ? p : p + 1));
     }, AUTO_MS);
     return () => window.clearInterval(id);
-  }, [multi, count, timerKey]);
+  }, [multi, count, timerKey, paused]);
 
   useEffect(() => {
     if (pos <= count) return;
@@ -135,6 +141,14 @@ export function ImageCarousel({
       role="group"
       aria-roledescription="carousel"
       aria-label={alt || undefined}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setPaused(false);
+        }
+      }}
     >
       <div className="img-carousel__frame">
         <div

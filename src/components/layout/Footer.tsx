@@ -29,6 +29,7 @@ export function Footer() {
               <li><Link href="/shop">{t("navShop")}</Link></li>
               <li><Link href="/meet-runie">{t("navMeetRunie")}</Link></li>
               <li><Link href="/our-story">{t("navOurStory")}</Link></li>
+              <li><Link href="/jeju-guide">{t("navJejuGuide")}</Link></li>
               <li><Link href="/pizza">{t("navPizza")}</Link></li>
             </ul>
           </div>
