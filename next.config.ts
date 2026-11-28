@@ -47,16 +47,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    // www↔apex는 Vercel Domains Primary로만 정규화 (앱 리다이렉트와 겹치면 308 루프)
     return [
       {
         source: "/meet-runie/story",
         destination: "/meet-runie",
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.crustory.co.kr" }],
-        destination: "https://crustory.co.kr/:path*",
         permanent: true,
       },
     ];

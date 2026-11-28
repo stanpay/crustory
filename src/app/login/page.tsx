@@ -8,6 +8,7 @@ import {
   LOGIN_ERROR_MESSAGE_KEYS,
   resolveLoginErrorCode,
 } from "@/lib/login-errors";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 function LoginInner() {
   const t = useT();
@@ -16,7 +17,7 @@ function LoginInner() {
   const errorMessage = errorCode
     ? t(LOGIN_ERROR_MESSAGE_KEYS[errorCode])
     : null;
-  const next = params.get("next") || "/";
+  const next = safeNextPath(params.get("next"));
   const href = `/api/auth/kakao?next=${encodeURIComponent(next)}`;
 
   return (

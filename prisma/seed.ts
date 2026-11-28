@@ -1,4 +1,8 @@
 import { PizzaKind, PrismaClient, SaleType } from "@prisma/client";
+import {
+  DEFAULT_HOME_BANNER_CSS,
+  DEFAULT_HOME_BANNER_HTML,
+} from "../src/lib/banner";
 import { defaultPizzaPageSettingsData } from "../src/lib/pizza-defaults";
 import { getProductDetailFields } from "../src/lib/product-detail-content";
 
@@ -62,8 +66,12 @@ const pizzaItems = [
       "黑猪肉 + 胡萝卜各半",
       "黒豚＋にんじん ハーフ＆ハーフ",
     ),
-    meta: "Half & Half",
-    metaI18n: i18n("Half & Half", "Half & Half", "Half & Half"),
+    meta: "Signature · 12,900원",
+    metaI18n: i18n(
+      "Signature · ₩12,900",
+      "Signature · 12,900韩元",
+      "Signature · 12,900ウォン",
+    ),
     description: "두 시그니처를 한 판에 반씩. 팝업에서 가장 많이 고른 구성이에요.",
     descriptionI18n: i18n(
       "Both signatures on one pie. The popup's most-picked combo.",
@@ -170,8 +178,8 @@ const pizzaItems = [
     metaI18n: "{}",
     description: "흑돼지 + 당근",
     descriptionI18n: i18n("Black pork + carrot", "黑猪肉 + 胡萝卜", "黒豚＋にんじん"),
-    priceLabel: "",
-    priceLabelI18n: "{}",
+    priceLabel: "12,900원",
+    priceLabelI18n: i18n("₩12,900", "12,900韩元", "12,900ウォン"),
     imageUrl: "",
     published: true,
     sortOrder: 5,
@@ -827,9 +835,9 @@ async function main() {
     data: {
       slot: "home_intro",
       imageUrl: "/images/banners/home-intro-default.webp",
-      alt: "러니",
-      html: `<img class="banner-fill" src="/images/banners/home-intro-default.webp" alt="러니" />`,
-      css: `.banner-fill { width: 100%; height: 100%; object-fit: cover; display: block; }`,
+      alt: "러니 — 홈 intro",
+      html: DEFAULT_HOME_BANNER_HTML,
+      css: DEFAULT_HOME_BANNER_CSS,
       active: true,
       sortOrder: 0,
     },
