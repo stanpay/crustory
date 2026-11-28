@@ -26,10 +26,11 @@ encode() {
     "$TARGET_DIR/$name.mp4"
 
   "$FFMPEG" -v error -y -ss "$poster_time" -i "$source" \
-    -map 0:v:0 -frames:v 1 -vf "scale=1280:-2" -q:v 4 \
-    "$TARGET_DIR/$name.jpg"
+    -map 0:v:0 -frames:v 1 -vf "scale=1280:-2" \
+    -c:v libwebp -quality 95 -compression_level 6 \
+    "$TARGET_DIR/$name.webp"
 
-  echo "$name.mp4 $(du -h "$TARGET_DIR/$name.mp4" | cut -f1) / $name.jpg $(du -h "$TARGET_DIR/$name.jpg" | cut -f1)"
+  echo "$name.mp4 $(du -h "$TARGET_DIR/$name.mp4" | cut -f1) / $name.webp $(du -h "$TARGET_DIR/$name.webp" | cut -f1)"
 }
 
 encode "무제 프로젝트 - 4K.mov" "runie-no-finish-line" 5

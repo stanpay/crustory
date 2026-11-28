@@ -1460,8 +1460,18 @@ body:has(.dev-site-banner) .announce {
   margin-top: 16px;
 }
 
+.story-tile--comic {
+  text-align: center;
+}
+
+.story-tile--comic .story-tile__meta,
+.story-tile--comic h3,
+.story-tile--comic p {
+  margin-inline: auto;
+}
+
 .story-tile__comic {
-  margin: 16px 0 0;
+  margin: 16px auto 0;
 }
 
 .story-tile__comic img {

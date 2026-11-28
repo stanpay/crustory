@@ -271,9 +271,13 @@ def main() -> None:
         render_mark(shapes, size).save(OUT / name, optimize=True)
         print("wrote", (OUT / name).relative_to(ROOT))
 
-    # previews used by /brand
-    render(shapes["wordmark"], 512, 512, WHITE, BLACK, 0.72).save(BRAND / "logo-1x1.png", optimize=True)
-    render(shapes["wordmark"], 1600, 400, TRANSPARENT, BLACK, 0.88).save(BRAND / "wordmark.png", optimize=True)
+    # previews used by /brand (WebP; download pack below stays PNG)
+    render(shapes["wordmark"], 512, 512, WHITE, BLACK, 0.72).save(
+        BRAND / "logo-1x1.webp", format="WEBP", lossless=True, method=6
+    )
+    render(shapes["wordmark"], 1600, 400, TRANSPARENT, BLACK, 0.88).save(
+        BRAND / "wordmark.webp", format="WEBP", lossless=True, method=6
+    )
 
     # SVG companions of the masters
     mark_data = read_path_data(BRAND / "wordmark.svg", path_id="letter-u")
