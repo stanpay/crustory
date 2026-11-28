@@ -10,7 +10,7 @@ export default async function AdminMembersPage() {
   const members = await prisma.customer.findMany({
     orderBy: { createdAt: "desc" },
     include: {
-      _count: { select: { orders: true, pushDevices: true } },
+      _count: { select: { pushDevices: true } },
     },
   });
 
@@ -21,7 +21,7 @@ export default async function AdminMembersPage() {
           회원 관리
         </h1>
         <p className="section-text">
-          카카오 로그인한 고객 계정과 연결된 주문 수를 확인합니다.
+          카카오 로그인한 고객 계정을 확인합니다.
         </p>
       </div>
 
@@ -30,7 +30,6 @@ export default async function AdminMembersPage() {
           <tr>
             <th>회원</th>
             <th>이메일</th>
-            <th>주문</th>
             <th>푸시</th>
             <th>가입일</th>
             <th>상세</th>
@@ -71,7 +70,6 @@ export default async function AdminMembersPage() {
                 </div>
               </td>
               <td>{m.email || "—"}</td>
-              <td>{m._count.orders}</td>
               <td>{m._count.pushDevices}</td>
               <td>{m.createdAt.toLocaleString("ko-KR")}</td>
               <td>
@@ -83,7 +81,7 @@ export default async function AdminMembersPage() {
           ))}
           {members.length === 0 && (
             <tr>
-              <td colSpan={6}>등록된 회원이 없습니다.</td>
+              <td colSpan={5}>등록된 회원이 없습니다.</td>
             </tr>
           )}
         </tbody>

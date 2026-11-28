@@ -17,7 +17,7 @@ export function MemberDeleteButton({ memberId, memberName }: Props) {
     const label = memberName || "이 회원";
     if (
       !confirm(
-        `${label} 계정을 삭제할까요?\n주문 기록은 남고, 계정 연결만 해제됩니다.`,
+        `${label} 계정을 삭제할까요?\n연결된 계정 정보가 해제됩니다.`,
       )
     ) {
       return;

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { formatPrice } from "@/lib/format";
 import { MemberDeleteButton } from "@/components/admin/MemberDeleteButton";
 
 type Props = {
@@ -23,19 +22,6 @@ export default async function AdminMemberDetailPage({ params }: Props) {
   });
 
   if (!member) notFound();
-
-  const orders = await prisma.order.findMany({
-    where: {
-      OR: [
-        { userId: member.id },
-        ...(member.email
-          ? [{ customerEmail: { equals: member.email, mode: "insensitive" as const } }]
-          : []),
-      ],
-    },
-    include: { items: true },
-    orderBy: { createdAt: "desc" },
-  });
 
   return (
     <div>
@@ -90,12 +76,6 @@ export default async function AdminMemberDetailPage({ params }: Props) {
 
       <div className="values-grid" style={{ marginTop: "1.5rem" }}>
         <article className="value-card">
-          <h3>주문</h3>
-          <p style={{ fontSize: "1.75rem", fontWeight: 800, color: "#111" }}>
-            {orders.length}
-          </p>
-        </article>
-        <article className="value-card">
           <h3>푸시 기기</h3>
           <p style={{ fontSize: "1.75rem", fontWeight: 800, color: "#111" }}>
             {member._count.pushDevices}
@@ -126,57 +106,6 @@ export default async function AdminMemberDetailPage({ params }: Props) {
           <dd style={{ margin: 0, wordBreak: "break-all" }}>{member.kakaoId}</dd>
         </div>
       </dl>
-
-      <h2 style={{ marginTop: "2.5rem" }}>주문 이력</h2>
-      <p className="section-text" style={{ marginTop: "0.35rem" }}>
-        계정에 연결된 주문과 동일 이메일로 매칭된 주문을 포함합니다.
-      </p>
-      <table className="admin-table" style={{ marginTop: "0.75rem" }}>
-        <thead>
-          <tr>
-            <th>주문</th>
-            <th>상품</th>
-            <th>금액</th>
-            <th>상태</th>
-            <th>연결</th>
-          </tr>
-        </thead>
-        <tbody>
-          {orders.map((o) => (
-            <tr key={o.id}>
-              <td>
-                <div>{o.orderId}</div>
-                <div style={{ fontSize: "0.75rem", color: "#6b6560" }}>
-                  {o.createdAt.toLocaleString("ko-KR")}
-                </div>
-              </td>
-              <td>
-                {o.items.map((i) => (
-                  <div key={i.id}>
-                    {i.name} × {i.quantity}
-                  </div>
-                ))}
-              </td>
-              <td>{formatPrice(o.amount)}</td>
-              <td>
-                <span className={`status-pill ${o.status}`}>{o.status}</span>
-              </td>
-              <td style={{ fontSize: "0.8rem", color: "#6b6560" }}>
-                {o.userId === member.id
-                  ? "계정"
-                  : o.isGuest
-                    ? "이메일(게스트)"
-                    : "이메일"}
-              </td>
-            </tr>
-          ))}
-          {orders.length === 0 && (
-            <tr>
-              <td colSpan={5}>주문이 없습니다.</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
     </div>
   );
 }

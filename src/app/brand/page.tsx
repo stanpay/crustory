@@ -11,6 +11,7 @@ const packs = [
   {
     title: "로고 (투명)",
     items: [
+      { name: "공식 검정 PNG (원본)", href: "/brand/crustory_logo_black.png" },
       { name: "1600×400 PNG", href: "/brand/download/crustory-wordmark-transparent-1600x400.png" },
       { name: "2400×600 PNG", href: "/brand/download/crustory-wordmark-transparent-2400x600.png" },
       { name: "SVG", href: "/brand/wordmark.svg" },
@@ -75,9 +76,9 @@ export default function BrandPage() {
           CRUSTORY 로고
         </h1>
         <p className="muted" style={{ marginBottom: 40, maxWidth: "42em" }}>
-          브랜드 매뉴얼 v2.0 공식 로고입니다. 검정(#000000) 로고는 흰색·베이지(#E8D7C3) 바탕에,
-          검정 바탕에는 흰색 로고를 씁니다. 화면에서는 높이 20px 이상으로 쓰고, 작은 파비콘에는
-          말발굽 <b>U</b> 심볼을 사용합니다.
+          공식 검정(#000000) 로고입니다. 흰색·베이지(#E8D7C3) 바탕에 쓰고, 검정 바탕에는
+          흰색 로고를 씁니다. 화면에서는 높이 20px 이상으로 쓰고, 작은 파비콘에는 말발굽{" "}
+          <b>U</b> 심볼을 사용합니다.
         </p>
 
         <div

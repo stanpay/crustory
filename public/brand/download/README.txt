@@ -1,7 +1,7 @@
 CRUSTORY brand download pack
 ============================
 
-Source: CRUSTORY Brand Identity Guidelines v2.0 (2026-11-10)
+Source: official crustory_logo.pdf (black) — 2026-11-26
 Logo: CRUSTORY wordmark with the horseshoe "U" (outlines, do not retype or redraw)
 Colours: black #000000 on white #FFFFFF or beige #E8D7C3; white on black for the inverted lockup
 Minimum size: 20px high on screen, 3mm in print. Keep 0.3x (x = logo height) clear space.
@@ -21,4 +21,5 @@ Files:
 - crustory-pwa-*.png                   PWA icons ("U" symbol)
 
 SVG masters live one level up in /brand/ (wordmark.svg, lockup.svg, mark.svg, logo-1x1.svg)
+Also: /brand/crustory_logo_black.png (official raster master)
 Web download page: /brand

@@ -7,7 +7,7 @@ type WordmarkProps = {
 };
 
 /**
- * Official CRUSTORY logo (Brand Identity Guidelines v2.0) — outlines, not live text.
+ * Official CRUSTORY logo (crustory_logo.pdf black) — outlines, not live text.
  * Parent keeps `.wordmark` for sizing/color; the logo follows `currentColor`.
  */
 export function Wordmark({ className = "wordmark__svg", decorative = true }: WordmarkProps) {
@@ -21,7 +21,7 @@ export function Wordmark({ className = "wordmark__svg", decorative = true }: Wor
       focusable="false"
     >
       {!decorative && <title>CRUSTORY</title>}
-      <path d={WORDMARK_PATH} fill="currentColor" />
+      <path d={WORDMARK_PATH} fill="currentColor" fillRule="evenodd" />
     </svg>
   );
 }
