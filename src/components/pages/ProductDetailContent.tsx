@@ -144,7 +144,10 @@ export function ProductDetailContent({
         <section className="wrap block">
           <div className="sec-head">
             <h2>{t("pdpRelated")}</h2>
-            <Link href="/shop">{t("viewAll")}</Link>
+            <Link href="/shop">
+              {t("viewAll")}
+              <span className="sr-only"> — {t("shopTitle")}</span>
+            </Link>
           </div>
           <div className="product-grid">
             {related.map((p) => (

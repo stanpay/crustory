@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { ShopContent } from "@/components/pages/ShopContent";
+import { pageSocialMeta } from "@/lib/seo";
 import type { SaleType } from "@prisma/client";
 
+const title = "Shop";
+const description =
+  "제주 경주마 러니 굿즈와 크러스토리 온라인 샵. 혼자 떠나는 여행을 위한 기념품.";
+
 export const metadata: Metadata = {
-  title: "Shop",
-  description: "러니 굿즈 온라인 샵",
+  title,
+  ...pageSocialMeta({ title, description, path: "/shop" }),
 };
 
 type Props = {

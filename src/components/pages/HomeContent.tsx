@@ -77,7 +77,10 @@ export function HomeContent({
       <section className="wrap block">
         <div className="sec-head">
           <h2>{t("homeGoodsTitle")}</h2>
-          <Link href="/shop">{t("viewAll")}</Link>
+          <Link href="/shop">
+            {t("viewAll")}
+            <span className="sr-only"> — {t("shopTitle")}</span>
+          </Link>
         </div>
         <div className="product-grid">
           {products.map((p) => (
