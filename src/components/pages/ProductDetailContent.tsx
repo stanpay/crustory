@@ -69,6 +69,7 @@ export function ProductDetailContent({
               className="pdp__shot"
               width={800}
               height={800}
+              priority
             />
           </div>
 

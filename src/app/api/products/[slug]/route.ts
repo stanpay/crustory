@@ -5,6 +5,7 @@ import {
   productPublicDetailSelect,
   toPublicProductDetail,
 } from "@/lib/product-public";
+import { revalidateProductCaches } from "@/lib/revalidate-products";
 import { z } from "zod";
 
 type Ctx = { params: Promise<{ slug: string }> };
@@ -69,6 +70,10 @@ export async function PATCH(req: Request, ctx: Ctx) {
         ...(options ? { options: JSON.stringify(options) } : {}),
       },
     });
+    revalidateProductCaches(slug);
+    if (nextSlug && nextSlug !== slug) {
+      revalidateProductCaches(nextSlug);
+    }
     return NextResponse.json({ product });
   } catch (e) {
     if (e instanceof Error && e.message === "UNAUTHORIZED") {
@@ -108,6 +113,7 @@ export async function DELETE(_req: Request, ctx: Ctx) {
     }
 
     await prisma.product.delete({ where: { slug } });
+    revalidateProductCaches(slug);
     return NextResponse.json({ ok: true });
   } catch (e) {
     if (e instanceof Error && e.message === "UNAUTHORIZED") {

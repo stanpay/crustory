@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductDetailContent } from "@/components/pages/ProductDetailContent";
 import { parseImages, PRODUCT_IMAGE_FALLBACK } from "@/lib/format";
 import { messages, OG_LOCALE, pickLocalized } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
-import { prisma } from "@/lib/prisma";
+import { sanitizeDetailHtml } from "@/lib/product-detail";
 import {
-  productListSelect,
-  toPublicProductListItem,
-} from "@/lib/product-public";
+  getProductForPdp,
+  getRelatedProducts,
+} from "@/lib/product-queries";
+import { toPublicProductListItem } from "@/lib/product-public";
 import {
   buildProductJsonLd,
   DEFAULT_OG_IMAGE,
@@ -21,8 +21,8 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const product = await prisma.product.findUnique({ where: { slug } });
-  if (!product) return { title: "Product" };
+  const product = await getProductForPdp(slug);
+  if (!product || !product.published) return { title: "Product" };
 
   const locale = await getRequestLocale();
   const m = messages[locale];
@@ -47,18 +47,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetailPage({ params }: Props) {
-  await connection();
   const { slug } = await params;
-  const product = await prisma.product.findUnique({ where: { slug } });
+  const product = await getProductForPdp(slug);
   if (!product || !product.published) notFound();
 
-  const relatedRows = await prisma.product.findMany({
-    where: { published: true, NOT: { id: product.id } },
-    orderBy: { createdAt: "asc" },
-    take: 4,
-    select: productListSelect,
-  });
-
+  const relatedRows = await getRelatedProducts(product.id);
   const images = parseImages(product.images);
 
   return (
@@ -82,7 +75,7 @@ export default async function ProductDetailPage({ params }: Props) {
           descriptionI18n: product.descriptionI18n,
           images: product.images,
           saleType: product.saleType,
-          detailHtml: product.detailHtml,
+          detailHtml: sanitizeDetailHtml(product.detailHtml),
           detailCss: product.detailCss,
         }}
         related={relatedRows.map(toPublicProductListItem)}
