@@ -41,9 +41,6 @@ export function Footer() {
                   {t("contactUs")}
                 </a>
               </li>
-              <li>
-                <a href={`mailto:${business.email}`}>{business.email}</a>
-              </li>
               <li><Link href="/account">{t("account")}</Link></li>
               <li><Link href="/policies/guide">{t("guide")}</Link></li>
             </ul>

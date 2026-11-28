@@ -1066,10 +1066,10 @@ const dict = {
     ja: "3. 保有・利用期間",
   },
   privacyS3Body: {
-    ko: "원칙적으로 목적 달성 시 지체 없이 파기합니다. 항목별 보관 기간(초안)은 다음과 같습니다.\n• 회원(카카오 연동) 정보·푸시 토큰: 회원 탈퇴 시까지, 탈퇴 후 지체 없이 삭제\n• 고객 문의 내용: 문의 처리 완료 후 3년(관련 민원·분쟁 대응)\n• 접속 로그·기기·브라우저 정보: 수집일부터 3개월\n• 웹·앱 분석(행태) 정보: 분석 도구 설정 및 해당 사업자 정책에 따름\n관련 법령에서 별도 보관 기간을 정한 경우 그 기간 동안 보관 후 파기합니다.",
-    en: "We delete data without undue delay when the purpose is fulfilled. Draft retention periods:\n• Member (Kakao) data & push tokens: until account deletion, then deleted without delay\n• Inquiry records: 3 years after the inquiry is closed (complaints/disputes)\n• Access logs, device/browser info: 3 months from collection\n• Analytics/behavioral data: per analytics settings and provider policies\nWhere law sets a longer period, we keep data for that period then delete it.",
-    zh: "原则上在目的达成后及时销毁。各项目保存期限（草案）如下：\n• 会员（Kakao）信息与推送令牌：至注销为止，注销后及时删除\n• 客户咨询：处理完成后 3 年（投诉/纠纷）\n• 访问日志、设备/浏览器信息：自收集起 3 个月\n• 网站/应用分析（行为）信息：依分析设置及服务商政策\n法律另有规定的，按该期限保存后销毁。",
-    ja: "目的達成後は遅滞なく破棄します。項目別の保管期間（草案）は次のとおりです。\n• 会員（カカオ）情報・プッシュトークン：退会まで、退会後すみやかに削除\n• お問い合わせ：対応完了後3年（苦情・紛争対応）\n• アクセスログ・端末・ブラウザ情報：収集から3か月\n• Web・アプリ分析（行動）情報：分析設定および事業者ポリシーに従う\n法令で別期間が定められる場合はその期間保管後に破棄します。",
+    ko: "원칙적으로 목적 달성 시 지체 없이 파기합니다. 항목별 보관 기간은 다음과 같습니다.\n• 회원(카카오 연동) 정보·푸시 토큰: 회원 탈퇴 시까지, 탈퇴 후 지체 없이 삭제\n• 고객 문의 내용: 문의 처리 완료 후 3년(관련 민원·분쟁 대응)\n• 접속 로그·기기·브라우저 정보: 수집일부터 3개월\n• 웹·앱 분석(행태) 정보: 분석 도구 설정 및 해당 사업자 정책에 따름\n관련 법령에서 별도 보관 기간을 정한 경우 그 기간 동안 보관 후 파기합니다.",
+    en: "We delete data without undue delay when the purpose is fulfilled. Retention periods:\n• Member (Kakao) data & push tokens: until account deletion, then deleted without delay\n• Inquiry records: 3 years after the inquiry is closed (complaints/disputes)\n• Access logs, device/browser info: 3 months from collection\n• Analytics/behavioral data: per analytics settings and provider policies\nWhere law sets a longer period, we keep data for that period then delete it.",
+    zh: "原则上在目的达成后及时销毁。各项目保存期限如下：\n• 会员（Kakao）信息与推送令牌：至注销为止，注销后及时删除\n• 客户咨询：处理完成后 3 年（投诉/纠纷）\n• 访问日志、设备/浏览器信息：自收集起 3 个月\n• 网站/应用分析（行为）信息：依分析设置及服务商政策\n法律另有规定的，按该期限保存后销毁。",
+    ja: "目的達成後は遅滞なく破棄します。項目別の保管期間は次のとおりです。\n• 会員（カカオ）情報・プッシュトークン：退会まで、退会後すみやかに削除\n• お問い合わせ：対応完了後3年（苦情・紛争対応）\n• アクセスログ・端末・ブラウザ情報：収集から3か月\n• Web・アプリ分析（行動）情報：分析設定および事業者ポリシーに従う\n法令で別期間が定められる場合はその期間保管後に破棄します。",
   },
   privacyS4Title: {
     ko: "4. 제3자 제공 및 처리위탁",
