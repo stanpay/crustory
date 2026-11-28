@@ -835,7 +835,7 @@ async function main() {
     data: {
       slot: "home_intro",
       imageUrl: "/images/banners/home-intro-default.webp",
-      alt: "러니 — 홈 intro",
+      alt: "러니",
       html: DEFAULT_HOME_BANNER_HTML,
       css: DEFAULT_HOME_BANNER_CSS,
       active: true,

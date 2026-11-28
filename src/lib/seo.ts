@@ -2,7 +2,7 @@ import { business } from "@/lib/business";
 import { PRODUCT_IMAGE_FALLBACK } from "@/lib/format";
 
 export const DEFAULT_OG_IMAGE = "/brand/download/crustory-og-1200x630.png";
-export const PRODUCTION_SITE_URL = "https://crustory.co.kr";
+export const PRODUCTION_SITE_URL = "https://www.crustory.co.kr";
 
 /** Sync origin for Next Metadata `metadataBase`. */
 export function getMetadataBase(): URL {

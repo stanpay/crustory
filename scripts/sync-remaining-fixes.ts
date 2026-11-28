@@ -49,7 +49,7 @@ async function main() {
     data: {
       html: DEFAULT_HOME_BANNER_HTML,
       css: DEFAULT_HOME_BANNER_CSS,
-      alt: "러니 — 홈 intro",
+      alt: "러니",
       imageUrl: "/images/banners/home-intro-default.webp",
     },
   });
