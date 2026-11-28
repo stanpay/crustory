@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { PizzaContent } from "@/components/pages/PizzaContent";
+import { getPizzaPageSettings, getPublishedPizzaItems } from "@/lib/pizza";
 import { buildFoodEstablishmentJsonLd, pageSocialMeta } from "@/lib/seo";
 
 const title = "Pizza";
@@ -12,11 +13,18 @@ export const metadata: Metadata = {
   ...pageSocialMeta({ title, description, path: "/pizza" }),
 };
 
-export default function PizzaPage() {
+export default async function PizzaPage() {
+  const [items, settings] = await Promise.all([
+    getPublishedPizzaItems(),
+    getPizzaPageSettings(),
+  ]);
+  const signatures = items.filter((i) => i.kind === "SIGNATURE");
+  const menus = items.filter((i) => i.kind === "MENU");
+
   return (
     <>
       <JsonLd data={buildFoodEstablishmentJsonLd()} />
-      <PizzaContent />
+      <PizzaContent signatures={signatures} menus={menus} settings={settings} />
     </>
   );
 }

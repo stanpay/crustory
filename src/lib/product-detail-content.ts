@@ -73,7 +73,8 @@ export const DETAIL_CSS = `
 .pd-hero img {
   width: 100%;
   max-height: min(88vh, 920px);
-  object-fit: cover;
+  /* 세로형 상품컷이 cover로 잘리지 않도록 contain */
+  object-fit: contain;
   object-position: center;
 }
 
@@ -165,7 +166,8 @@ export const DETAIL_CSS = `
 }
 .pd-split__media img {
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 .pd-split__copy h3 {
   margin: 0 0 0.85rem;
@@ -217,7 +219,8 @@ export const DETAIL_CSS = `
 .pd-gallery__grid img {
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   background: var(--pd-paper-2);
 }
 .pd-gallery__grid--2 {
@@ -319,7 +322,12 @@ function buildDetailHtml(copy: DetailCopy, visual: ProductVisual, locale: Detail
     )
     .join("");
 
-  const galleryImages = [visual.secondary, visual.tertiary].filter(Boolean) as string[];
+  // hero와 같은 소스는 갤러리에서 제외 (동일 컷 반복·과도한 크롭 방지)
+  const galleryImages = [...new Set(
+    [visual.secondary, visual.tertiary].filter(
+      (src): src is string => Boolean(src) && src !== visual.hero,
+    ),
+  )];
   const galleryClass =
     galleryImages.length >= 2
       ? "pd-gallery__grid pd-gallery__grid--2"
@@ -342,7 +350,10 @@ function buildDetailHtml(copy: DetailCopy, visual: ProductVisual, locale: Detail
     </div>`
       : "";
 
-  const splitImage = visual.secondary || visual.hero;
+  const splitImage =
+    visual.secondary && visual.secondary !== visual.hero
+      ? visual.secondary
+      : visual.hero;
 
   return `<section class="pd" data-locale="${locale}">
   <div class="pd-hero">

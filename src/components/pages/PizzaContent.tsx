@@ -1,143 +1,147 @@
 "use client";
 
 import { BrandFilm } from "@/components/brand/BrandFilm";
-import { Photo, type PhotoName } from "@/components/brand/Photos";
-import { useT } from "@/components/i18n/LocaleProvider";
-import { business } from "@/lib/business";
-import type { MessageKey } from "@/lib/i18n";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { pickLocalized } from "@/lib/i18n";
+import type { PublicPizzaItem, PublicPizzaPageSettings } from "@/lib/pizza";
 
-type Sig = {
-  photo: PhotoName;
-  meta: MessageKey;
-  name: MessageKey;
-  desc: MessageKey;
+type Props = {
+  signatures: PublicPizzaItem[];
+  menus: PublicPizzaItem[];
+  settings: PublicPizzaPageSettings;
 };
 
-const signatures: Sig[] = [
-  {
-    photo: "pizzaHeukdwaeji",
-    meta: "pizzaSig1Meta",
-    name: "pizzaSig1Name",
-    desc: "pizzaSig1Desc",
-  },
-  {
-    photo: "pizzaDanggeun",
-    meta: "pizzaSig2Meta",
-    name: "pizzaSig2Name",
-    desc: "pizzaSig2Desc",
-  },
-  {
-    photo: "pizzaBanban",
-    meta: "pizzaSig3Meta",
-    name: "pizzaSig3Name",
-    desc: "pizzaSig3Desc",
-  },
-];
+export function PizzaContent({ signatures, menus, settings }: Props) {
+  const { locale } = useLocale();
 
-type MenuRow = {
-  name: MessageKey;
-  price?: MessageKey;
-  desc?: MessageKey;
-};
-
-const menus: MenuRow[] = [
-  { name: "pizzaMenu1Name", price: "pizzaMenu1Price", desc: "pizzaMenu1Desc" },
-  { name: "pizzaMenu2Name", price: "pizzaMenu2Price", desc: "pizzaMenu2Desc" },
-  { name: "pizzaMenu3Name", price: "pizzaMenu3Price" },
-  { name: "pizzaMenu4Name", price: "pizzaMenu4Price" },
-  { name: "pizzaMenu5Name", price: "pizzaMenu5Price" },
-  { name: "pizzaMenu6Name", desc: "pizzaMenu6Desc" },
-  { name: "pizzaMenu7Name", price: "pizzaMenu7Price", desc: "pizzaMenu7Desc" },
-];
-
-export function PizzaContent() {
-  const t = useT();
+  const title = pickLocalized(settings.title, settings.titleI18n, locale);
+  const lead = pickLocalized(settings.lead, settings.leadI18n, locale);
+  const menuTitle = pickLocalized(settings.menuTitle, settings.menuTitleI18n, locale);
+  const menuNote = pickLocalized(settings.menuNote, settings.menuNoteI18n, locale);
+  const sauceTitle = pickLocalized(settings.sauceTitle, settings.sauceTitleI18n, locale);
+  const sauceNote = pickLocalized(settings.sauceNote, settings.sauceNoteI18n, locale);
+  const teaserTitle = pickLocalized(settings.teaserTitle, settings.teaserTitleI18n, locale);
+  const pkgNo = pickLocalized(settings.pkgNo, settings.pkgNoI18n, locale);
+  const pkgBody = pickLocalized(settings.pkgBody, settings.pkgBodyI18n, locale);
+  const storeNo = pickLocalized(settings.storeNo, settings.storeNoI18n, locale);
+  const storeTitle = pickLocalized(settings.storeTitle, settings.storeTitleI18n, locale);
+  const storeBody = pickLocalized(settings.storeBody, settings.storeBodyI18n, locale);
+  const storeCta = pickLocalized(settings.storeCta, settings.storeCtaI18n, locale);
 
   return (
     <>
       <section className="wrap">
         <header className="page-head">
-          <h1>{t("pizzaTitle")}</h1>
-          <p>{t("pizzaLead")}</p>
+          <h1>{title}</h1>
+          <p>{lead}</p>
         </header>
-        <div className="stories stories--3">
-          {signatures.map((s) => (
-            <article className="story-tile" key={s.name}>
-              <div className="story-tile__art" style={{ background: "var(--tile)" }}>
-                <Photo name={s.photo} />
-              </div>
-              <p className="story-tile__meta">{t(s.meta)}</p>
-              <h3>{t(s.name)}</h3>
-              <p>{t(s.desc)}</p>
-            </article>
-          ))}
-        </div>
+        {signatures.length > 0 && (
+          <div className="stories stories--3">
+            {signatures.map((s) => {
+              const name = pickLocalized(s.name, s.nameI18n, locale);
+              const meta = pickLocalized(s.meta, s.metaI18n, locale);
+              const desc = pickLocalized(s.description, s.descriptionI18n, locale);
+              return (
+                <article className="story-tile" key={s.id}>
+                  <div className="story-tile__art" style={{ background: "var(--tile)" }}>
+                    {s.imageUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={s.imageUrl} alt={name} />
+                    ) : null}
+                  </div>
+                  {meta ? <p className="story-tile__meta">{meta}</p> : null}
+                  <h3>{name}</h3>
+                  {desc ? <p>{desc}</p> : null}
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       <section className="wrap block">
         <div className="stories" style={{ alignItems: "start" }}>
           <div>
             <div className="sec-head" style={{ marginBottom: 16 }}>
-              <h2>{t("pizzaMenuTitle")}</h2>
+              <h2>{menuTitle}</h2>
             </div>
             <ul className="menu-list">
-              {menus.map((m) => (
-                <li key={m.name}>
-                  <h3>{t(m.name)}</h3>
-                  {m.price && <span>{t(m.price)}</span>}
-                  {m.desc && <p>{t(m.desc)}</p>}
-                </li>
-              ))}
+              {menus.map((m) => {
+                const name = pickLocalized(m.name, m.nameI18n, locale);
+                const price = pickLocalized(m.priceLabel, m.priceLabelI18n, locale);
+                const desc = pickLocalized(m.description, m.descriptionI18n, locale);
+                return (
+                  <li key={m.id}>
+                    <h3>{name}</h3>
+                    {price ? <span>{price}</span> : null}
+                    {desc ? <p>{desc}</p> : null}
+                  </li>
+                );
+              })}
             </ul>
-            <p className="note">{t("pizzaMenuNote")}</p>
+            {menuNote ? <p className="note">{menuNote}</p> : null}
           </div>
           <div>
             <div className="sec-head" style={{ marginBottom: 16 }}>
-              <h2>{t("pizzaSauceTitle")}</h2>
+              <h2>{sauceTitle}</h2>
             </div>
             <div className="photo-pair">
-              <div className="photo-tile">
-                <Photo name="sauceDip" />
-              </div>
-              <div className="photo-tile photo-tile--dark">
-                <Photo name="sauceTube" />
-              </div>
+              {settings.sauceImage1 ? (
+                <div className="photo-tile">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={settings.sauceImage1} alt={sauceTitle} loading="lazy" decoding="async" />
+                </div>
+              ) : null}
+              {settings.sauceImage2 ? (
+                <div className="photo-tile photo-tile--dark">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={settings.sauceImage2} alt={sauceTitle} loading="lazy" decoding="async" />
+                </div>
+              ) : null}
             </div>
-            <p className="note">{t("pizzaSauceNote")}</p>
+            {sauceNote ? <p className="note">{sauceNote}</p> : null}
           </div>
         </div>
       </section>
 
-      <section className="wrap block">
-        <div className="sec-head">
-          <h2>{t("pizzaTeaserTitle")}</h2>
-        </div>
-        <BrandFilm name="theSecretIsServed" />
-      </section>
+      {settings.teaserVideoUrl ? (
+        <section className="wrap block">
+          <div className="sec-head">
+            <h2>{teaserTitle}</h2>
+          </div>
+          <BrandFilm
+            src={settings.teaserVideoUrl}
+            poster={settings.teaserPosterUrl || undefined}
+            title={settings.teaserCaption || undefined}
+          />
+        </section>
+      ) : null}
 
       <section className="wrap block">
         <div className="chapter">
-          <p className="chapter__no">{t("pizzaPkgNo")}</p>
-          <h2>RUNIE FOLD</h2>
+          <p className="chapter__no">{pkgNo}</p>
+          <h2>{settings.pkgTitle}</h2>
           <div>
-            <p>{t("pizzaPkgBody")}</p>
+            <p>{pkgBody}</p>
           </div>
         </div>
         <div className="chapter">
-          <p className="chapter__no">{t("pizzaStoreNo")}</p>
-          <h2>{t("pizzaStoreTitle")}</h2>
+          <p className="chapter__no">{storeNo}</p>
+          <h2>{storeTitle}</h2>
           <div>
-            <p>{t("pizzaStoreBody")}</p>
-            <p style={{ marginTop: 20 }}>
-              <a
-                href={business.kakaoChannel}
-                className="arrow-link"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {t("pizzaStoreCta")}
-              </a>
-            </p>
+            <p>{storeBody}</p>
+            {storeCta && settings.storeCtaHref ? (
+              <p style={{ marginTop: 20 }}>
+                <a
+                  href={settings.storeCtaHref}
+                  className="arrow-link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {storeCta}
+                </a>
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
