@@ -1,0 +1,228 @@
+2faf179bcdfea8b9aa1023c494afd38f6d0be300
+2026-11-28 22:43:05 +0900
+Merge branch 'dev' into main
+
+---
+8640da511a3f82c30eea2d27e1e32856db0dd509
+2026-11-28 22:43:03 +0900
+네이버 www 소유확인용 HTML 인증 파일을 추가한다.
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+818d7718f94e149ff13510273190e677662b5c38
+2026-11-28 22:26:21 +0900
+Merge branch 'dev' into main
+
+---
+ea5708006ae7ead95db8a975e789659257fa1848
+2026-11-28 22:26:16 +0900
+검색엔진용 메타·사이트맵·JSON-LD와 네이버 소유확인 파일을 추가한다.
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+b5f8d4d8e2d5340defdbcc21b7d3aea9dc8548c1
+2026-11-28 22:13:21 +0900
+헤드라인 세리프(Gowun Batang)를 Pretendard로 통일한다.
+요청에 따라 사이트 전역 글꼴을 Pretendard만 쓰도록 맞추며, 이 커밋만 revert하면 세리프를 되돌릴 수 있다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+7bef7895aa87e70117f1400c015c15d7dd423dc3
+2026-11-28 22:10:40 +0900
+상품 상세·홈 배너·알림톡 관리를 확장하고, PDP를 실제 판매 수준 다국어 HTML로 채운다.
+상품 상세
+- Product에 detailHtmlI18n 컬럼을 추가하되, 관리자 UX는 HTML/CSS 각 1칸으로 단순화한다.
+- 다국어는 단일 HTML 안의 data-locale="ko|en|zh|ja" 블록으로 넣고, 스토어프론트에서 현재 언어만 렌더한다.
+- ProductDetailEditor에 이미지 업로드·AI 프롬프트 복사·붙여넣기 적용을 넣어 비개발자도 작성할 수 있게 한다.
+- 전 상품 상세 HTML/CSS를 히어로·인용·스토리·포인트·갤러리·스펙·구매안내 구조의 판매용 PDP로 재작성하고 시드/DB에 반영한다.
+
+홈 배너
+- Banner 모델과 관리자 CRUD(/admin/banners)를 추가한다. 본문은 상품 상세와 같이 HTML/CSS이며, 활성 home_intro 배너가 메인 intro에 표시된다.
+- 기본 배너 에셋·시드 스크립트를 포함한다.
+
+알림톡/카카오
+- AlimtalkLog 모델과 관리자 알림톡·카카오 템플릿 화면/API를 추가한다.
+- 카카오 로그인 콜백 처리를 보강한다.
+
+기타
+- 업로드 API에 banners 폴더를 허용하고, 관리자 셸/대시보드 네비·글로벌 스타일을 함께 정리한다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+ca3c3188d07a24996ecf95205cc8f301e6c9edb2
+2026-11-28 21:35:25 +0900
+브랜드 매뉴얼 반영·실사 에셋·상품/공지 i18n·페이지 콘텐츠 분리로 사이트 완성도를 올린다.
+브랜드/비주얼
+- 워드마크·마크·lockup을 브랜드 매뉴얼 기준으로 교체하고 favicon/OG/PWA/다운로드 에셋을 재생성한다.
+- Wordmark를 path 기반 SVG로 정리하고, Runie·Photos·BrandFilm 컴포넌트로 실사/영상 연동을 추가한다.
+- public/images(러니·피자·스토리·굿즈), public/videos(브랜드 필름 3편), public/products(webp)를 추가한다.
+- generate-brand-assets.py를 강화하고 generate-site-images.py / generate-site-videos.sh를 추가한다.
+
+상품·데이터
+- 임시 SVG 상품 이미지를 실사 webp로 교체하는 데이터 마이그레이션을 추가한다.
+- 러니 티셔츠(차콜/화이트)·머그컵 예약판매 상품을 seed·마이그레이션으로 등록한다.
+- Product(nameI18n, descriptionI18n)·Notice(titleI18n) 필드를 추가하고 관리자 LocalizedFields로 EN/ZH/JA를 편집한다.
+- 상점/PDP/공지 노출에 pickLocalized를 적용한다.
+
+i18n·페이지 구조
+- messages.ts를 대폭 확장하고 Multiline·페이지별 *Content 컴포넌트로 UI 문구/본문을 locale에 맞게 분리한다.
+- 홈·스토리·피자·러니·샵·정책 등 주요 페이지를 콘텐츠 컴포넌트 기반으로 재구성한다.
+
+레이아웃·사업자 정보
+- 헤더를 3열 그리드·반쪽 드로어 메뉴로 개편하고 푸터에 사업자 정보(business.ts)를 표시한다.
+- /contact는 카카오 채널로 리다이렉트한다.
+- 참고용 디자인 원본(참고/디자인)을 저장한다. 사업자등록증 PDF는 민감 정보라 커밋에서 제외한다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+40772686cc0aed924eb78c0af75e4f38770744bf
+2026-11-25 22:51:53 +0900
+Merge branch 'dev' into main
+카카오 로그인 Host 기반 리다이렉트 수정과 관리자 GA4 방문객 페이지를 main에 반영한다.
+
+---
+6ed8407858d32320ba5c7b0a7c814fdb4a5b3f43
+2026-11-25 22:51:48 +0900
+카카오 로그인 리다이렉트를 요청 Host 기준으로 맞추고, 관리자 GA4 방문객 페이지를 추가한다.
+문제
+- Production(crustory.co.kr)과 Preview(dev) 모두 NEXT_PUBLIC_SITE_URL에
+  묶인 vercel.app으로 카카오 redirect_uri / 로그인 후 리다이렉트가 나가
+  커스텀 도메인·Preview에서 로그인이 튕겼다.
+
+수정
+- getSiteUrl(req)를 추가해 x-forwarded-host/host를 우선 사용하고,
+  없을 때만 NEXT_PUBLIC_SITE_URL → Vercel 시스템 URL → localhost 순으로 폴백한다.
+- 카카오 authorize·token exchange·callback·app-session 리다이렉트가
+  동일 origin을 쓰도록 siteUrl을 요청에서 주입한다.
+- README/.env.example에 Production=crustory.co.kr, Preview/로컬 Redirect URI
+  등록 안내를 문서화한다.
+
+추가
+- /admin/visitors: GA4 Data API 기반 방문 지표·차트·랭킹 UI
+- AdminShell/대시보드 바로가기와 관련 CSS, ga-analytics 헬퍼,
+  GA4_PROPERTY_ID 등 env 예시
+
+배포 전 확인
+- Vercel Production NEXT_PUBLIC_SITE_URL=https://crustory.co.kr
+- 카카오 콘솔에 crustory.co.kr / Preview / localhost callback URI 등록
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+7a64915f955097fc6546c81a9225f153cde744e5
+2026-11-25 16:54:05 +0900
+각종 md파일 추가
+
+---
+44c324817bbd838946a4e7f9dc4c3918e998964b
+2026-11-25 16:46:42 +0900
+Microsoft Clarity를 Analytics에 추가해 사용자 행동을 수집한다.
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+5d990053a0119b726bfe82b17e612f4ba1b290d6
+2026-11-25 16:41:27 +0900
+요청하지 않은 todo.md를 제거한다.
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+d68c6d0062b4866e87e1a64a973815cadc140ebe
+2026-11-25 16:39:49 +0900
+다국어(i18n) 1차와 관리자 회원 관리를 추가한다.
+브라우저 언어(ko/en/zh/ja, 그 외 en)로 자동 적용되는 헤더 언어 전환과
+헤더·푸터 번역, 관리자 회원 목록·상세·삭제를 포함한다. 작업 범위는 todo.md에 정리한다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+07b6005682da768407a6555f502f17e8e268c27b
+2026-11-25 16:38:24 +0900
+GTM(GA4) 연동을 gtag 직접 호출에서 컨테이너 로드로 전환한다.
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+aa253e42e8c9cb8927a75b511f5e4dd6ff5c81e6
+2026-11-24 01:02:02 +0900
+관리자 상품 UX를 대폭 개선하고, PDP 커스텀 상세(HTML/CSS)와 목록 인라인 편집을 추가한다.
+상품 수정/등록 폼
+- 옵션 입력을 이미지 영역 위로 재배치하고, 플로팅 저장 푸터(우측 정렬)를 추가한다.
+- 슬러그 편집을 허용하되 형식 검증·필드별 빨간 에러·첫 오류 필드로 스크롤한다.
+- 이미지는 다중 업로드·드래그앤드롭 정렬·정렬 모드를 지원하고, 크롭은 전체 이미지 기본·비율 프리셋·비율 표시로 다듬는다.
+- 크롭 취소는 현재 장만 건너뛰기 / 남은 업로드 취소 / 전체 취소로 구분한다.
+
+상품 목록 카드
+- 대표 이미지·판매유형(판매중/예약) 드롭다운·공개/추천 토글을 두고, 카드 클릭 시 수정 페이지로 이동한다.
+- 가격은 목록에서 제거하고, 재고는 숫자 입력 후 확인 버튼으로만 저장한다.
+- 판매유형·공개·추천은 변경 즉시 PATCH로 반영한다.
+
+상품 상세(PDP) 커스텀 콘텐츠
+- Product에 detailHtml/detailCss(및 legacy runieNote) 컬럼·마이그레이션을 추가한다.
+- 관리자 ProductDetailEditor와 샵 ProductCustomDetail로 편집·렌더하고, 기존 runie-notes 하드코딩을 제거한다.
+
+개발 환경
+- Tailwind/turbopack을 4.3.5로 올리고 turbopackFileSystemCacheForDev를 끄며, CSS HMR 지연 이슈를 완화한다.
+- dev:clean 스크립트를 추가한다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+1c085cfdf9e13812b96a095851ff2c0bd401fc5a
+2026-11-23 23:35:53 +0900
+공지 상단바를 마크다운 기반으로 단순화하고, 관리자 미리보기·dev 배너 표현을 다듬는다.
+- react-markdown을 추가하고 MarkdownInline 컴포넌트로 인라인 렌더링을 처리한다. 내부 경로는 Next Link, 외부 URL은 새 탭으로 연다.
+- 공지 입력은 title 한 필드만 사용하도록 관리자 폼·목록·생성/수정 API를 정리한다. body·linkHref·linkLabel 입력 UI를 제거하고 저장 시 빈 값/null로 맞춘다.
+- AnnouncementBar와 관리자 미리보기가 같은 마크다운 문구를 렌더하도록 맞춘다. 시드 공지도 [보러 가기](/shop?type=PREORDER) 형식으로 바꾼다.
+- 상단 공지 스타일에 strong/em/code 규칙을 보강하고, 루트 레이아웃은 title만 조회한다.
+- DevSiteBanner 문구 띄어쓰기를 ‘변경 사항’으로 고치고, 배너 색을 호박색 배경(#b45309)·크림 글자(#fff7ed)로 되돌린다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+37b80bbe0bebbcf1fb7fad8bda411cdb2a9993b1
+2026-11-23 23:09:32 +0900
+관리자 카카오 로그인·공지 관리·dev 배너를 추가하고 로컬/Preview DB를 분리한다.
+운영(postgres)과 개발(crustory_dev) 데이터베이스를 환경변수로만 구분하도록 정리하고, 관리자 인증을 이메일/비밀번호에서 AdminUser.kakaoId 기반 카카오 로그인으로 전환한다. 로컬에서는 AUTH_BYPASS로 관리자·고객 세션을 자동 주입해 개발을 쉽게 한다.
+
+사이트 상단 공지에 링크 URL/문구를 지원하고 관리자 공지 CRUD·모바일 AdminShell을 추가한다. 로컬·Vercel Preview에서는 ‘dev 사이트’ 배너를 항상 표시하며, form-field 체크박스가 텍스트 입력 스타일로 늘어나던 모바일 깨짐을 수정한다. 헤더 로그아웃·회원탈퇴 문구도 함께 정리한다.
+
+Co-authored-by: Cursor <cursoragent@cursor.com>
+
+---
+a8a2f07f6581ab01b3e9137e426f365f59f9abdb
+2026-11-23 21:52:56 +0900
+Update environment configuration by removing Toss Payments keys, adding Firebase service account JSON, and enhancing .gitignore for Android build files. Remove outdated development environment documentation and update README to reflect changes in app structure and features.
+
+---
+02eff228eb79292bacddbae85ccddc35bc572c8e
+2026-11-15 08:21:50 +0900
+Refactor admin dashboard data fetching to use a single raw SQL query for improved performance. Update admin session handling to include user details and adjust password hashing strength in seed script.
+
+---
+3757b19d20c595dcfc7f60a729002629212c8f44
+2026-11-15 08:15:16 +0900
+Update admin login page to set default password for easier access during development.
+
+---
+0ec4ac09f84e91a728cee18c49b957e485a81863
+2026-11-15 08:03:32 +0900
+Update favicon, enhance wordmark styling in CSS, and improve layout metadata for better branding. Adjust footer and header components for consistent wordmark presentation.
+
+---
+7c0664c0364cb0d3771aeee6063dce8a2363d0c6
+2026-11-15 07:50:35 +0900
+Update environment configuration to use Supabase Postgres, add Kakao login support, and enhance product management features. Modify database schema and update README for new setup instructions. Include styling for admin image upload and crop functionality.
+
+---
+fbec8123c6626b230d6e4d89b68fed5ee639b4cc
+2026-11-15 07:11:32 +0900
+first commit
+
+---
+1f6fb8cccd84fcaaf6bfe27668600eb691928697
+2026-11-14 22:47:52 +0900
+Initial commit from Create Next App
+
+---

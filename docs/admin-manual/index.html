@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crustory 관리자 페이지 사용 설명서</title>
+  <style>
+    :root {
+      --ink: #1a1816;
+      --muted: #5c564f;
+      --line: #ddd6cc;
+      --paper: #faf8f5;
+      --card: #ffffff;
+      --accent: #e53935;
+      --brand: #2c2825;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    .cover {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+    .cover .eyebrow {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 0.75rem;
+    }
+    .cover h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .cover .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 1.5rem;
+    }
+    .cover .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    h2.section-title {
+      font-size: 1.45rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1.25rem;
+    }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+    .toc ol { margin: 0; padding-left: 1.25rem; }
+    .toc li { margin: 0.35rem 0; }
+    .toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+    .toc a:hover { border-bottom-color: var(--ink); }
+
+    .howto {
+      display: grid;
+      gap: 0.65rem;
+      background: #fff7f6;
+      border: 1px solid #f0c7c4;
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 2.75rem;
+    }
+    .howto strong { color: var(--accent); }
+
+    .chapter {
+      margin-bottom: 3.25rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .shot {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 0 0 1.1rem;
+      box-shadow: 0 8px 24px rgba(40, 30, 20, 0.06);
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .legend {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .legend-head {
+      padding: 0.7rem 1rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      background: #f3efe9;
+      font-size: 0.9rem;
+    }
+    .legend dl {
+      margin: 0;
+      display: grid;
+    }
+    .legend .row {
+      display: grid;
+      grid-template-columns: 2.4rem 1fr;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .legend .row:last-child { border-bottom: 0; }
+    .num {
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .legend dt {
+      font-weight: 700;
+      margin: 0 0 0.15rem;
+      font-size: 0.95rem;
+    }
+    .legend dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .note {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer.doc-foot {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; }
+      .page { max-width: none; padding: 0.5in; }
+      .shot { box-shadow: none; }
+      .chapter { break-after: page; page-break-after: always; }
+      .chapter:last-of-type { break-after: auto; }
+      .cover { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="cover">
+      <p class="eyebrow">Crustory Admin Manual</p>
+      <h1>관리자 페이지<br />사용 설명서</h1>
+      <p class="lead">
+        화면 캡처에 빨간 숫자 동그라미를 붙이고, 같은 번호의 설명 칸으로 UI 요소를 안내합니다.
+      </p>
+      <p class="meta">
+        기준: localhost 관리자 실제 화면 · 모드: 상품·회원·배너·공지·카카오톡 운영
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#s00">로그인</a></li>
+        <li><a href="#s01">사이드바 · 대시보드</a></li>
+        <li><a href="#s02">방문객</a></li>
+        <li><a href="#s03">상품 관리</a></li>
+        <li><a href="#s04">상품 수정</a></li>
+        <li><a href="#s05">회원 관리</a></li>
+        <li><a href="#s06">배너</a></li>
+        <li><a href="#s07">공지사항</a></li>
+        <li><a href="#s08">카카오톡 · 알림톡</a></li>
+      </ol>
+    </nav>
+
+    <section class="howto" aria-label="읽는 방법">
+      <div><strong>①</strong> 화면 위 빨간 숫자 동그라미 = UI의 해당 버튼/컨트롤</div>
+      <div><strong>②</strong> 아래 설명 칸의 같은 숫자 = 그 버튼의 역할</div>
+      <div><strong>③</strong> 사이드바 현재 메뉴는 강조 표시됩니다. 모바일에서는 햄버거 메뉴로 같은 목록을 엽니다.</div>
+    </section>
+
+    <!-- 00 login -->
+    <section class="chapter" id="s00">
+      <h2 class="section-title">0. 로그인</h2>
+      <p class="section-sub">/admin/login — 허용된 카카오 계정만 관리자 접속</p>
+      <figure class="shot">
+        <img src="screenshots/00-login.png" alt="관리자 로그인 화면" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>로그인 제목</dt><dd>관리자 전용 로그인 화면입니다. 일반 고객 로그인(/login)과 분리되어 있습니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>카카오로 로그인</dt><dd>허용 목록에 등록된 카카오 계정으로만 진입합니다. 성공 시 /admin 대시보드로 이동합니다.</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 01 nav -->
+    <section class="chapter" id="s01">
+      <h2 class="section-title">1. 사이드바 · 대시보드</h2>
+      <p class="section-sub">화면 좌측 네비게이션과 요약 지표 · 바로가기</p>
+      <figure class="shot">
+        <img src="screenshots/01-nav-dashboard.png" alt="사이드바와 대시보드" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>crustory admin</dt><dd>관리자 브랜드/영역 표시.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>로그인 계정</dt><dd>현재 접속 중인 관리자 이메일.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>대시보드</dt><dd>요약 지표를 보는 홈.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>방문객</dt><dd>GA4 기준 방문·세션·인기 페이지 통계.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>상품</dt><dd>상품 목록, 재고·공개·추천 빠른 수정.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>회원</dt><dd>카카오 로그인 고객 목록·상세.</dd></div></div>
+        <div class="row"><span class="num">7</span><div><dt>배너</dt><dd>홈 intro HTML/CSS 배너 관리.</dd></div></div>
+        <div class="row"><span class="num">8</span><div><dt>공지</dt><dd>상단 바 공지(마크다운) 관리.</dd></div></div>
+        <div class="row"><span class="num">9</span><div><dt>카카오톡</dt><dd>알림톡 발송 로그·수동 기록.</dd></div></div>
+        <div class="row"><span class="num">10</span><div><dt>사이트로</dt><dd>스토어프론트(공개 사이트)로 이동합니다.</dd></div></div>
+        <div class="row"><span class="num">11</span><div><dt>로그아웃</dt><dd>관리자 세션을 종료합니다.</dd></div></div>
+        <div class="row"><span class="num">12</span><div><dt>요약 카드</dt><dd>상품·회원·배너·공지 수.</dd></div></div>
+        <div class="row"><span class="num">13</span><div><dt>바로가기 버튼</dt><dd>각 관리 화면으로 빠르게 이동.</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 02 visitors -->
+    <section class="chapter" id="s02">
+      <h2 class="section-title">2. 방문객</h2>
+      <p class="section-sub">/admin/visitors — Google Analytics(GA4) 방문 현황</p>
+      <figure class="shot">
+        <img src="screenshots/02-visitors.png" alt="방문객 통계 화면" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>페이지 제목</dt><dd>최근 기간(기본 28일) GA4 리포트 화면.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>핵심 지표</dt><dd>실시간 접속, 활성 사용자, 세션, 페이지뷰, 참여율, 평균 세션 시간. 이전 기간 대비 %가 함께 표시됩니다.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>일별 차트·표</dt><dd>일별 활성 사용자 막대와 상세 표. GA 미연동 시 설정 안내가 대신 보입니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>순위 패널</dt><dd>인기 페이지 · 유입 채널 · 기기 · 국가.</dd></div></div>
+      </div>
+      <p class="note">연동 필요 시: <code>GA4_PROPERTY_ID</code>, <code>GA_SERVICE_ACCOUNT_JSON</code>(또는 Firebase 서비스 계정 재사용).</p>
+    </section>
+
+    <!-- 03 products -->
+    <section class="chapter" id="s03">
+      <h2 class="section-title">3. 상품 관리</h2>
+      <p class="section-sub">/admin/products — 카드에서 바로 판매유형·공개·재고 조정</p>
+      <figure class="shot">
+        <img src="screenshots/03-products.png" alt="상품 관리 목록" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>상품 추가</dt><dd>새 상품 등록 화면으로 이동합니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>상품 카드</dt><dd>카드(이미지·제목 영역)를 누르면 수정 페이지로 이동합니다.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>판매 유형</dt><dd>판매중(NORMAL) / 예약(PREORDER). 변경 즉시 저장됩니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>공개 · 추천</dt><dd>스토어 노출·메인 추천 여부. 체크 즉시 반영됩니다.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>재고</dt><dd>숫자를 바꾼 뒤 반드시 확인을 눌러야 저장됩니다.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>확인</dt><dd>재고 변경분을 서버에 저장합니다. (Enter로도 가능)</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 04 product edit -->
+    <section class="chapter" id="s04">
+      <h2 class="section-title">4. 상품 수정</h2>
+      <p class="section-sub">/admin/products/[slug]/edit — 상세 정보·이미지·HTML 상세</p>
+      <figure class="shot">
+        <img src="screenshots/04-product-edit.png" alt="상품 수정 화면" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 상품 목록</dt><dd>저장하지 않고 목록으로 돌아갈 때 사용.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>상품명</dt><dd>한국어 기본 상품명. 하단에 영·중·일 다국어 필드가 이어집니다.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>슬러그 (URL)</dt><dd>상세 URL 경로. 변경 시 기존 링크는 더 이상 열리지 않습니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>가격</dt><dd>원화 판매가.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>재고</dt><dd>상세 편집에서도 재고를 설정할 수 있습니다.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>판매 유형</dt><dd>NORMAL(일반) / PREORDER(예약)와 카테고리.</dd></div></div>
+        <div class="row"><span class="num">7</span><div><dt>이미지·상세 HTML</dt><dd>상품 이미지 업로드와 상세 페이지 HTML/CSS 편집기.</dd></div></div>
+        <div class="row"><span class="num">8</span><div><dt>수정 저장</dt><dd>하단 고정 바의 저장 버튼. 목록으로 돌아가려면 옆의 「목록」을 사용합니다.</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 05 members -->
+    <section class="chapter" id="s05">
+      <h2 class="section-title">5. 회원 관리</h2>
+      <p class="section-sub">/admin/members — 카카오 로그인 고객</p>
+      <figure class="shot">
+        <img src="screenshots/06-members.png" alt="회원 목록" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>회원 관리</dt><dd>카카오 로그인 고객 계정 목록.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>회원 표</dt><dd>프로필·이름, 이메일, 푸시 기기 수, 가입일.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>보기</dt><dd>회원 상세(프로필·삭제)로 이동합니다.</dd></div></div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">5-1. 회원 상세</h2>
+      <p class="section-sub">/admin/members/[id]</p>
+      <figure class="shot">
+        <img src="screenshots/06b-member-detail.png" alt="회원 상세" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 회원 목록</dt><dd>목록으로 돌아갑니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>회원 정보</dt><dd>이름·이메일·프로필.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>요약</dt><dd>푸시 기기 수·가입일.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>회원 삭제</dt><dd>계정을 삭제합니다. 되돌릴 수 없으니 확인 후 진행하세요.</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 06 banners -->
+    <section class="chapter" id="s06">
+      <h2 class="section-title">6. 배너</h2>
+      <p class="section-sub">/admin/banners — 홈 intro HTML/CSS</p>
+      <figure class="shot">
+        <img src="screenshots/07-banners.png" alt="배너 목록" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>배너 추가</dt><dd>새 홈 intro 배너를 만듭니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>배너 카드</dt><dd>미리보기 이미지 또는 HTML/CSS 표시.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>노출 / 숨김</dt><dd>홈에 실제로 보이는 배너인지 표시. 활성은 슬롯당 하나만 유지됩니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>수정</dt><dd>HTML/CSS·링크·노출 여부를 편집합니다.</dd></div></div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">6-1. 배너 편집</h2>
+      <figure class="shot">
+        <img src="screenshots/07b-banner-edit.png" alt="배너 편집" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 배너</dt><dd>목록으로 이동.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>배너 이름</dt><dd>관리용 이름(선택). 예: 홈 intro.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>전체 클릭 링크</dt><dd>영역 전체를 감싸는 이동 URL(선택). 내부 링크는 HTML에 넣는 편이 낫습니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>홈에 노출</dt><dd>켜서 저장하면 같은 슬롯의 다른 배너 노출은 해제됩니다.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>저장</dt><dd>변경 사항 저장. 편집 모드에서는 삭제도 가능합니다.</dd></div></div>
+      </div>
+      <p class="note">상단 HTML/CSS 편집기에서 이미지를 올리고 레이아웃을 구성합니다. 다국어는 <code>data-locale="ko|en|zh|ja"</code> 블록으로 구분합니다.</p>
+    </section>
+
+    <!-- 08 notices -->
+    <section class="chapter" id="s07">
+      <h2 class="section-title">7. 공지사항</h2>
+      <p class="section-sub">/admin/notices — 상단 바 공지 (노출은 한 건만)</p>
+      <figure class="shot">
+        <img src="screenshots/08-notices.png" alt="공지 목록" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>공지 추가</dt><dd>새 상단 공지를 작성합니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>공지 목록</dt><dd>문구 · 노출 여부 · 수정일.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>노출 / 숨김</dt><dd>사이트 상단에 보이는 공지. 노출은 하나만 유지됩니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>수정</dt><dd>문구·다국어·노출을 편집합니다.</dd></div></div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">7-1. 공지 편집</h2>
+      <figure class="shot">
+        <img src="screenshots/08b-notice-edit.png" alt="공지 편집" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 공지</dt><dd>목록으로 이동.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>상단 공지 문구</dt><dd>마크다운 지원. 예: <code>**굵게**</code>, <code>[링크](/shop)</code></dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>상단에 노출</dt><dd>켜서 저장하면 다른 공지 노출은 자동 해제.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>저장</dt><dd>변경 사항 저장.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>삭제</dt><dd>이 공지를 삭제합니다.</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 08 kakao -->
+    <section class="chapter" id="s08">
+      <h2 class="section-title">8. 카카오톡 · 알림톡</h2>
+      <p class="section-sub">/admin/kakao — 회원가입 알림톡 로그 (API 연동 전은 로그만 기록)</p>
+      <figure class="shot">
+        <img src="screenshots/09-kakao.png" alt="카카오톡 알림톡 화면" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>수동 발송</dt><dd>회원가입 템플릿 로그를 수동으로 남깁니다. (연동 전이면 실제 발송은 되지 않음)</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>템플릿 보기</dt><dd>알림톡 템플릿 문구·변수를 확인합니다.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>실패만 보기</dt><dd>실패한 로그만 필터합니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>휴대폰 번호</dt><dd>수동 발송 모달의 수신 번호 입력.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>기록하기</dt><dd>수동 발송 로그를 저장합니다. 각 로그 카드의 「재전송」으로 다시 기록할 수 있습니다.</dd></div></div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">8-1. 알림톡 템플릿</h2>
+      <figure class="shot">
+        <img src="screenshots/09b-kakao-templates.png" alt="알림톡 템플릿" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 카카오톡</dt><dd>발송 로그 화면으로 복귀.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>알림톡 템플릿</dt><dd>현재는 회원가입 템플릿만 준비되어 있습니다.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>템플릿 카드</dt><dd>코드·이름·변수·샘플 본문. 비즈메시지 검수·연동은 이후 단계에서 연결합니다.</dd></div></div>
+      </div>
+    </section>
+
+    <footer class="doc-foot">
+      Crustory 관리자 페이지 사용 설명서 · 화면 캡처 주석 ·
+      참고 형식: PortWatch 사용법 설명서
+    </footer>
+  </div>
+</body>
+</html>
