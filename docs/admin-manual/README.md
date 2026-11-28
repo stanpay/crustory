@@ -21,9 +21,10 @@
 | 2 | 방문객 | `/admin/visitors` |
 | 3 | 상품 관리 | `/admin/products` |
 | 4 | 상품 수정 | `/admin/products/[slug]/edit` |
-| 5 | 회원 관리 | `/admin/members` |
-| 6 | 배너 | `/admin/banners` |
-| 7 | 공지사항 | `/admin/notices` |
-| 8 | 카카오톡 · 알림톡 | `/admin/kakao` |
+| 5 | 피자 관리 · 설정 | `/admin/pizza` · `/admin/pizza/settings` |
+| 6 | 회원 관리 | `/admin/members` |
+| 7 | 배너 | `/admin/banners` |
+| 8 | 공지사항 | `/admin/notices` |
+| 9 | 카카오톡 · 알림톡 | `/admin/kakao` |
 
-관리자 주문 관리 기능은 제거되었습니다. (고객용 주문 API·조회는 별도)
+피자 관리는 공개 `/pizza` 페이지의 시그니처·메뉴와 페이지 문구·소스·티저·매장 안내를 다룹니다.
