@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductDetailContent } from "@/components/pages/ProductDetailContent";
 import { parseImages, PRODUCT_IMAGE_FALLBACK } from "@/lib/format";
+import { messages, OG_LOCALE, pickLocalized } from "@/lib/i18n";
+import { getRequestLocale } from "@/lib/i18n/request-locale";
 import { prisma } from "@/lib/prisma";
 import {
   productListSelect,
@@ -22,19 +24,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await prisma.product.findUnique({ where: { slug } });
   if (!product) return { title: "Product" };
 
+  const locale = await getRequestLocale();
+  const m = messages[locale];
+  const displayName = pickLocalized(product.name, product.nameI18n, locale);
+  const displayDescription =
+    pickLocalized(product.description, product.descriptionI18n, locale).trim() ||
+    m.pdpMetaFallback.replace("{name}", displayName);
+
   const images = parseImages(product.images);
   const ogImage = images[0] || PRODUCT_IMAGE_FALLBACK || DEFAULT_OG_IMAGE;
-  const description =
-    product.description?.trim() ||
-    `${product.name} — 크러스토리 온라인 샵`;
 
   return {
-    title: product.name,
+    title: displayName,
     ...pageSocialMeta({
-      title: product.name,
-      description,
+      title: displayName,
+      description: displayDescription,
       path: `/shop/${slug}`,
       image: ogImage,
+      locale: OG_LOCALE[locale],
     }),
   };
 }

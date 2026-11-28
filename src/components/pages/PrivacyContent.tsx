@@ -57,12 +57,21 @@ export function PrivacyContent() {
 
         <section style={{ marginTop: "1.5rem" }}>
           <h2>{t("privacyS3Title")}</h2>
-          <p>{t("privacyS3Body")}</p>
+          <p>
+            <Multiline text={t("privacyS3Body")} />
+          </p>
         </section>
 
         <section style={{ marginTop: "1.5rem" }}>
           <h2>{t("privacyS4Title")}</h2>
           <p>{t("privacyS4Body")}</p>
+        </section>
+
+        <section style={{ marginTop: "1.5rem" }}>
+          <h2>{t("privacyOverseasTitle")}</h2>
+          <p>
+            <Multiline text={t("privacyOverseasBody")} />
+          </p>
         </section>
 
         <section style={{ marginTop: "1.5rem" }}>

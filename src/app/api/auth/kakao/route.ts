@@ -3,12 +3,7 @@ import { randomBytes } from "crypto";
 import { attachKakaoOAuthState } from "@/lib/customer-auth";
 import { getSiteUrl } from "@/lib/env";
 import { buildKakaoAuthorizeUrl } from "@/lib/kakao";
-
-function safeNextPath(raw: string | null) {
-  if (!raw) return "/";
-  if (!raw.startsWith("/") || raw.startsWith("//")) return "/";
-  return raw;
-}
+import { safeNextPath } from "@/lib/safe-next-path";
 
 export async function GET(req: Request) {
   const siteUrl = getSiteUrl(req);

@@ -147,7 +147,7 @@ export function Header({
           <em className="sr-only">{t("openMenu")}</em>
         </button>
 
-        <Link href="/" className="wordmark" aria-label="CRUSTORY 홈">
+        <Link href="/" className="wordmark" aria-label={t("homeAria")}>
           <Wordmark />
         </Link>
 
@@ -200,7 +200,7 @@ export function Header({
           />
           <div className="menu" id="site-menu" role="dialog" aria-modal="true" aria-label={t("menu")}>
             <div className="menu__top">
-              <Link href="/" className="wordmark" onClick={closeMenu} aria-label="CRUSTORY 홈">
+              <Link href="/" className="wordmark" onClick={closeMenu} aria-label={t("homeAria")}>
                 <Wordmark />
               </Link>
               <button

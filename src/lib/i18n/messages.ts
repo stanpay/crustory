@@ -576,10 +576,10 @@ const dict = {
     ja: "旧左のにんじんラペとホットチキンのシグネチャー。",
   },
   pizzaSig3Meta: {
-    ko: "Half & Half",
-    en: "Half & Half",
-    zh: "Half & Half",
-    ja: "Half & Half",
+    ko: "Signature · 12,900원",
+    en: "Signature · ₩12,900",
+    zh: "Signature · 12,900韩元",
+    ja: "Signature · 12,900ウォン",
   },
   pizzaSig3Name: {
     ko: "흑돼지 + 당근 반반",
@@ -657,11 +657,29 @@ const dict = {
     ja: "8,900ウォン",
   },
   pizzaMenu6Name: { ko: "반반", en: "Half & half", zh: "各半", ja: "ハーフ＆ハーフ" },
+  pizzaMenu6Price: {
+    ko: "12,900원",
+    en: "₩12,900",
+    zh: "12,900韩元",
+    ja: "12,900ウォン",
+  },
   pizzaMenu6Desc: {
     ko: "흑돼지 + 당근",
     en: "Black pork + carrot",
     zh: "黑猪肉 + 胡萝卜",
     ja: "黒豚＋にんじん",
+  },
+  homeAria: {
+    ko: "CRUSTORY 홈",
+    en: "CRUSTORY home",
+    zh: "CRUSTORY 首页",
+    ja: "CRUSTORYホーム",
+  },
+  pdpMetaFallback: {
+    ko: "{name} — 크러스토리 온라인 샵",
+    en: "{name} — CRUSTORY online shop",
+    zh: "{name} — CRUSTORY 在线商店",
+    ja: "{name} — CRUSTORYオンラインショップ",
   },
   pizzaMenu7Name: {
     ko: "멜젓 갈릭 디핑소스",
@@ -1048,10 +1066,10 @@ const dict = {
     ja: "3. 保有・利用期間",
   },
   privacyS3Body: {
-    ko: "원칙적으로 목적 달성 시 지체 없이 파기합니다. 다만 관련 법령에 따라 일정 기간 보관이 필요한 경우에는 해당 기간 동안 보관 후 파기합니다. 회원 탈퇴 시 카카오 연동 회원 정보와 푸시 토큰은 삭제합니다.",
-    en: "We delete data without undue delay when the purpose is fulfilled, unless law requires a retention period. On account deletion, Kakao-linked member data and push tokens are removed.",
-    zh: "原则上在目的达成后及时销毁；法律要求保留的，在相应期限届满后销毁。注销时删除 Kakao 关联会员信息与推送令牌。",
-    ja: "目的達成後は遅滞なく破棄します。法令で保管が必要な場合はその期間保管後に破棄します。退会時はカカオ連携の会員情報とプッシュトークンを削除します。",
+    ko: "원칙적으로 목적 달성 시 지체 없이 파기합니다. 항목별 보관 기간(초안)은 다음과 같습니다.\n• 회원(카카오 연동) 정보·푸시 토큰: 회원 탈퇴 시까지, 탈퇴 후 지체 없이 삭제\n• 고객 문의 내용: 문의 처리 완료 후 3년(관련 민원·분쟁 대응)\n• 접속 로그·기기·브라우저 정보: 수집일부터 3개월\n• 웹·앱 분석(행태) 정보: 분석 도구 설정 및 해당 사업자 정책에 따름\n관련 법령에서 별도 보관 기간을 정한 경우 그 기간 동안 보관 후 파기합니다.",
+    en: "We delete data without undue delay when the purpose is fulfilled. Draft retention periods:\n• Member (Kakao) data & push tokens: until account deletion, then deleted without delay\n• Inquiry records: 3 years after the inquiry is closed (complaints/disputes)\n• Access logs, device/browser info: 3 months from collection\n• Analytics/behavioral data: per analytics settings and provider policies\nWhere law sets a longer period, we keep data for that period then delete it.",
+    zh: "原则上在目的达成后及时销毁。各项目保存期限（草案）如下：\n• 会员（Kakao）信息与推送令牌：至注销为止，注销后及时删除\n• 客户咨询：处理完成后 3 年（投诉/纠纷）\n• 访问日志、设备/浏览器信息：自收集起 3 个月\n• 网站/应用分析（行为）信息：依分析设置及服务商政策\n法律另有规定的，按该期限保存后销毁。",
+    ja: "目的達成後は遅滞なく破棄します。項目別の保管期間（草案）は次のとおりです。\n• 会員（カカオ）情報・プッシュトークン：退会まで、退会後すみやかに削除\n• お問い合わせ：対応完了後3年（苦情・紛争対応）\n• アクセスログ・端末・ブラウザ情報：収集から3か月\n• Web・アプリ分析（行動）情報：分析設定および事業者ポリシーに従う\n法令で別期間が定められる場合はその期間保管後に破棄します。",
   },
   privacyS4Title: {
     ko: "4. 제3자 제공 및 처리위탁",
@@ -1065,11 +1083,23 @@ const dict = {
     zh: "未经同意，我们不向外部提供个人信息。但在 Kakao 登录、网站/应用分析（Google Analytics/GTM、Microsoft Clarity）及托管基础设施等运营所需范围内可能发生处理。相关方适用其各自隐私政策。",
     ja: "同意なく個人情報を外部提供しません。ただしカカオログイン、Web・アプリ分析（Google Analytics/GTM、Microsoft Clarity）、ホスティング等の運営に必要な範囲で処理されることがあります。各事業者のポリシーに従います。",
   },
+  privacyOverseasTitle: {
+    ko: "5. 개인정보의 국외 이전",
+    en: "5. International transfers",
+    zh: "5. 个人信息出境",
+    ja: "5. 個人情報の国外移転",
+  },
+  privacyOverseasBody: {
+    ko: "서비스 이용 과정에서 아래와 같이 개인정보가 국외로 이전될 수 있습니다.\n• 이전 받는 자: Google LLC(Google Analytics / Google Tag Manager), Microsoft(Clarity)\n• 이전되는 국가: 미국 등 해당 사업자가 서비스를 운영하는 국가\n• 이전 항목: 접속 로그, 기기·브라우저 정보, 쿠키 및 유사 기술로 수집된 이용 행태 정보\n• 이전 시점·방법: 웹·앱 이용 시 암호화된 통신 등으로 실시간 또는 배치 전송\n• 이용 목적: 서비스 이용 통계·품질 개선·오류 분석\n• 보유·이용 기간: 각 사업자 정책 및 분석 도구 설정에 따름\n이용자는 국외 이전에 대한 거부를 회사에 요청할 수 있으나, 분석 기능 이용이 제한될 수 있습니다.",
+    en: "Personal data may be transferred overseas as follows:\n• Recipients: Google LLC (Analytics / Tag Manager), Microsoft (Clarity)\n• Countries: the United States and other countries where those providers operate\n• Data: access logs, device/browser info, cookies and similar tech, usage analytics\n• Timing/method: during web/app use, via encrypted channels in real time or batches\n• Purpose: usage statistics, quality improvement, error analysis\n• Retention: per each provider’s policy and analytics settings\nYou may request to refuse overseas transfer; some analytics features may then be limited.",
+    zh: "服务使用过程中，个人信息可能按如下方式出境：\n• 接收方：Google LLC（Analytics / Tag Manager）、Microsoft（Clarity）\n• 国家：美国等上述服务商运营所在地\n• 项目：访问日志、设备/浏览器信息、Cookie 及类似技术收集的使用行为信息\n• 时间与方式：使用网站/应用时，通过加密通信实时或批量传输\n• 目的：使用统计、质量改进、错误分析\n• 保存期限：依各服务商政策及分析工具设置\n您可向公司请求拒绝出境，但分析功能可能受限。",
+    ja: "サービス利用に伴い、個人情報が国外へ移転されることがあります。\n• 移転先：Google LLC（Analytics / Tag Manager）、Microsoft（Clarity）\n• 国：米国など当該事業者がサービスを運営する国\n• 項目：アクセスログ、端末・ブラウザ情報、Cookie等で収集した利用行動情報\n• 時期・方法：Web・アプリ利用時、暗号化通信等によりリアルタイムまたはバッチで送信\n• 目的：利用統計・品質改善・障害分析\n• 保有期間：各事業者のポリシーおよび分析設定に従う\n国外移転の拒否を当社へ請求できますが、分析機能が制限される場合があります。",
+  },
   privacyS5Title: {
-    ko: "5. 이용자의 권리",
-    en: "5. Your rights",
-    zh: "5. 用户权利",
-    ja: "5. 利用者の権利",
+    ko: "6. 이용자의 권리",
+    en: "6. Your rights",
+    zh: "6. 用户权利",
+    ja: "6. 利用者の権利",
   },
   privacyS5BodyBefore: {
     ko: "이용자는 언제든지 개인정보 열람·정정·삭제·처리정지 등을 요청할 수 있습니다. 회원은",
@@ -1084,10 +1114,10 @@ const dict = {
     ja: "からアカウント削除を依頼でき、下記窓口でも請求できます。",
   },
   privacyS6Title: {
-    ko: "6. 개인정보 보호책임자 및 문의",
-    en: "6. Privacy contact",
-    zh: "6. 个人信息保护负责人与咨询",
-    ja: "6. 個人情報保護責任者・お問い合わせ",
+    ko: "7. 개인정보 보호책임자 및 문의",
+    en: "7. Privacy contact",
+    zh: "7. 个人信息保护负责人与咨询",
+    ja: "7. 個人情報保護責任者・お問い合わせ",
   },
   privacyS6Body: {
     ko: "개인정보 관련 문의·권리 행사는 아래로 연락해 주세요.\n• 책임자: 대표 {ceo}\n• 이메일: {email}\n• 카카오 채널: 문의하기\n• 인스타그램: {instagram}",
@@ -1096,10 +1126,10 @@ const dict = {
     ja: "個人情報に関するお問い合わせ・権利行使は下記へ。\n• 責任者：代表 {ceo}\n• メール：{email}\n• カカオチャネル：お問い合わせ\n• Instagram：{instagram}",
   },
   privacyS7Title: {
-    ko: "7. 방침의 변경",
-    en: "7. Changes",
-    zh: "7. 政策变更",
-    ja: "7. ポリシーの変更",
+    ko: "8. 방침의 변경",
+    en: "8. Changes",
+    zh: "8. 政策变更",
+    ja: "8. ポリシーの変更",
   },
   privacyS7Body: {
     ko: "본 방침이 변경되는 경우 웹사이트 공지 등을 통해 안내합니다.",

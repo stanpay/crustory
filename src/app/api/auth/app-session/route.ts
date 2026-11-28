@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { attachCustomerSession } from "@/lib/customer-auth";
 import { getSiteUrl } from "@/lib/env";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 function getSecret() {
   const secret =
@@ -9,11 +10,6 @@ function getSecret() {
     process.env.ADMIN_SESSION_SECRET ||
     "dev-customer-secret";
   return new TextEncoder().encode(secret);
-}
-
-function safeNextPath(raw: string | null) {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/";
-  return raw;
 }
 
 /**

@@ -12,6 +12,7 @@ import {
 } from "@/lib/customer-auth";
 import { getSiteUrl } from "@/lib/env";
 import { exchangeKakaoCode, fetchKakaoProfile } from "@/lib/kakao";
+import { safeNextPath } from "@/lib/safe-next-path";
 
 function isAdminNext(path: string) {
   return path === "/admin" || path.startsWith("/admin/");
@@ -20,13 +21,6 @@ function isAdminNext(path: string) {
 function redirectWithError(siteBase: string, code: string, admin = false) {
   const dest = admin ? "/admin/login" : "/login";
   return NextResponse.redirect(`${siteBase}${dest}?error=${code}`);
-}
-
-function safeNextPath(raw: string) {
-  if (!raw.startsWith("/") || raw.startsWith("//")) return "/";
-  // 로그인 기본 랜딩은 메인
-  if (raw === "/login" || raw.startsWith("/login?")) return "/";
-  return raw;
 }
 
 export async function GET(req: Request) {
