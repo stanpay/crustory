@@ -124,6 +124,8 @@ const dict = {
   viewAll: { ko: "전체 보기", en: "View all", zh: "查看全部", ja: "すべて見る" },
   loading: { ko: "로딩 중…", en: "Loading…", zh: "加载中…", ja: "読み込み中…" },
   soldOut: { ko: "품절", en: "Sold out", zh: "售罄", ja: "売り切れ" },
+  imagePrev: { ko: "이전 이미지", en: "Previous image", zh: "上一张图片", ja: "前の画像" },
+  imageNext: { ko: "다음 이미지", en: "Next image", zh: "下一张图片", ja: "次の画像" },
   preorder: { ko: "예약판매", en: "Pre-order", zh: "预售", ja: "予約販売" },
   currencyWon: { ko: "원", en: "", zh: "韩元", ja: "ウォン" },
 

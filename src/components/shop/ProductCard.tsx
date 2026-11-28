@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { PRODUCT_IMAGE_FALLBACK, formatPrice, parseImages } from "@/lib/format";
+import { ImageCarousel } from "@/components/shop/ImageCarousel";
+import { formatPrice, parseImages } from "@/lib/format";
 import { pickLocalized } from "@/lib/i18n";
 
 type Props = {
@@ -25,15 +26,19 @@ export function ProductCard({
   stock,
 }: Props) {
   const { locale, t } = useLocale();
-  const image = parseImages(images)[0] || PRODUCT_IMAGE_FALLBACK;
+  const imageList = parseImages(images);
   const soldOut = stock !== undefined && stock <= 0;
   const displayName = pickLocalized(name, nameI18n, locale);
 
   return (
     <Link href={`/shop/${slug}`} className="product-card">
       <div className="product-card__image">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt="" width={400} height={500} loading="lazy" />
+        <ImageCarousel
+          images={imageList}
+          alt={displayName}
+          width={400}
+          height={500}
+        />
         {soldOut ? (
           <span className="product-card__tag" style={{ color: "var(--ink-2)" }}>
             {t("soldOut")}
