@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ImageCarousel } from "@/components/shop/ImageCarousel";
 import { formatPrice, parseImages } from "@/lib/format";
@@ -29,19 +30,30 @@ export function ProductCard({
   stock,
 }: Props) {
   const { locale, t } = useLocale();
+  const [hovered, setHovered] = useState(false);
   const imageList = parseImages(images);
   const isSoldOut =
     soldOut !== undefined ? soldOut : stock !== undefined && stock <= 0;
   const displayName = pickLocalized(name, nameI18n, locale);
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       <div className="product-card__image">
         <ImageCarousel
           images={imageList}
           alt={displayName}
           width={400}
           height={500}
+          paused={hovered}
+        />
+        <Link
+          href={`/shop/${slug}`}
+          className="product-card__image-link"
+          aria-label={displayName}
         />
         {isSoldOut ? (
           <span className="product-card__tag" style={{ color: "var(--ink-2)" }}>

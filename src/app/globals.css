@@ -833,6 +833,12 @@ body:has(.dev-site-banner) .announce {
   overflow: hidden;
 }
 
+.product-card__image-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .product-card__image .img-carousel,
 .product-card__image .img-carousel__frame {
   position: absolute;
@@ -850,6 +856,7 @@ body:has(.dev-site-banner) .announce {
 }
 
 .product-card__image .img-carousel__nav {
+  z-index: 2;
   width: 44px;
   height: 44px;
 }

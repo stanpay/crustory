@@ -20,6 +20,8 @@ type Props = {
   className?: string;
   width?: number;
   height?: number;
+  /** When set, overrides hover/focus pause (e.g. parent card hover). */
+  paused?: boolean;
 };
 
 function Chevron({ dir }: { dir: "left" | "right" }) {
@@ -57,6 +59,7 @@ export function ImageCarousel({
   className = "",
   width = 800,
   height = 800,
+  paused: pausedProp,
 }: Props) {
   const { t } = useLocale();
   const slides = images.length > 0 ? images : [PRODUCT_IMAGE_FALLBACK];
@@ -67,8 +70,9 @@ export function ImageCarousel({
   const [pos, setPos] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [timerKey, setTimerKey] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [pausedLocal, setPausedLocal] = useState(false);
   const pendingPrev = useRef(false);
+  const paused = pausedProp ?? pausedLocal;
 
   const realIndex = pos >= count ? 0 : pos;
 
@@ -141,12 +145,19 @@ export function ImageCarousel({
       role="group"
       aria-roledescription="carousel"
       aria-label={alt || undefined}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      onMouseEnter={() => {
+        if (pausedProp === undefined) setPausedLocal(true);
+      }}
+      onMouseLeave={() => {
+        if (pausedProp === undefined) setPausedLocal(false);
+      }}
+      onFocusCapture={() => {
+        if (pausedProp === undefined) setPausedLocal(true);
+      }}
       onBlurCapture={(e) => {
+        if (pausedProp !== undefined) return;
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setPaused(false);
+          setPausedLocal(false);
         }
       }}
     >
