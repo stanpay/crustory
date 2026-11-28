@@ -40,6 +40,9 @@ export function Footer() {
                   {t("contactUs")}
                 </a>
               </li>
+              <li>
+                <a href={`mailto:${business.email}`}>{business.email}</a>
+              </li>
               <li><Link href="/account">{t("account")}</Link></li>
               <li><Link href="/policies/guide">{t("guide")}</Link></li>
             </ul>
@@ -64,6 +67,9 @@ export function Footer() {
               {t("ftBizNo")} {business.registrationNumber}
             </span>
             <span>{business.address}</span>
+            <span>
+              <a href={`mailto:${business.email}`}>{business.email}</a>
+            </span>
           </div>
           <div className="ft__legal-links">
             <span>© {new Date().getFullYear()} {business.brandEn}</span>

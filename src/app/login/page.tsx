@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useT } from "@/components/i18n/LocaleProvider";
 import { business } from "@/lib/business";
@@ -32,8 +31,8 @@ function LoginInner() {
           </a>
           {t("loginContactAfter")}
         </p>
-        <p style={{ marginTop: "0.5rem", fontSize: "0.875rem" }}>
-          <Link href="/account">{t("loginWithdrawLink")}</Link>
+        <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "var(--muted, #666)" }}>
+          {t("loginWithdrawHint")}
         </p>
       </div>
     </div>

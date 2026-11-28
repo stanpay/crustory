@@ -193,12 +193,14 @@ export function TermsContent() {
         <section>
           <h2>제10조 (문의)</h2>
           <p>
-            약관에 관한 문의는{" "}
+            약관에 관한 문의는 이메일(
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+            ),{" "}
             <a href={business.kakaoChannel} target="_blank" rel="noreferrer">
-              문의하기
-            </a>{" "}
-            또는 공식 인스타그램(@crustory_jeju)을 통해 접수해 주세요. 관련 안내는{" "}
-            <Link href="/policies/guide">이용안내</Link> 및{" "}
+              카카오 채널 문의하기
+            </a>
+            , 또는 공식 인스타그램({business.instagramHandle})을 통해 접수해
+            주세요. 관련 안내는 <Link href="/policies/guide">이용안내</Link> 및{" "}
             <Link href="/policies/privacy">개인정보처리방침</Link>을 함께 참고해
             주세요.
           </p>

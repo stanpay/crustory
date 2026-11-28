@@ -82,6 +82,7 @@ export function pageSocialMeta(opts: {
   description: string;
   path: string;
   image?: string;
+  locale?: string;
 }) {
   const image = opts.image || DEFAULT_OG_IMAGE;
   return {
@@ -92,6 +93,7 @@ export function pageSocialMeta(opts: {
       description: opts.description,
       url: opts.path,
       images: [{ url: image }],
+      ...(opts.locale ? { locale: opts.locale } : {}),
     },
     twitter: {
       card: "summary_large_image" as const,

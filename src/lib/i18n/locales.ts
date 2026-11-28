@@ -83,3 +83,25 @@ export function detectBrowserLocale(): Locale {
 
   return DEFAULT_LOCALE;
 }
+
+/** Open Graph locale tags */
+export const OG_LOCALE: Record<Locale, string> = {
+  ko: "ko_KR",
+  en: "en_US",
+  zh: "zh_CN",
+  ja: "ja_JP",
+};
+
+/**
+ * Cookie → (search bot → DEFAULT) → Accept-Language.
+ * For server components / generateMetadata.
+ */
+export async function resolveRequestLocale(opts: {
+  cookieValue?: string | null;
+  acceptLanguage?: string | null;
+  userAgent?: string | null;
+}): Promise<Locale> {
+  if (isLocale(opts.cookieValue)) return opts.cookieValue;
+  if (isSearchBot(opts.userAgent)) return DEFAULT_LOCALE;
+  return parseAcceptLanguage(opts.acceptLanguage);
+}
