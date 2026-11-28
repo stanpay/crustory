@@ -60,11 +60,11 @@ export function defaultPizzaPageSettingsData() {
     storeTitle: "1호점 안내",
     storeTitleI18n: i18n("First store", "1号店信息", "1号店のご案内"),
     storeBody:
-      "위치, 운영 시간, 방문 안내는 오픈 일정에 맞춰 이곳에 알려드릴게요. 이후 픽업 주문도 연결할 예정이에요.",
+      "위치, 운영 시간, 방문 안내는 오픈 일정에 맞춰 이곳에 알려드릴게요.",
     storeBodyI18n: i18n(
-      "Location, hours, and visit info will appear here as we open. Pickup orders will follow.",
-      "位置、营业时间与到访说明会随开业进度在此公布。之后也将接入取餐订单。",
-      "場所・営業時間・来店案内はオープンに合わせてここに掲載します。その後ピックアップ注文もつなぐ予定です。",
+      "Location, hours, and visit info will appear here as we open.",
+      "位置、营业时间与到访说明会随开业进度在此公布。",
+      "場所・営業時間・来店案内はオープンに合わせてここに掲載します。",
     ),
     storeCta: "오픈 소식 문의하기",
     storeCtaI18n: i18n(
