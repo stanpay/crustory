@@ -318,6 +318,7 @@ const products = [
     saleType: SaleType.PREORDER,
     category: "goods",
     featured: true,
+    published: false,
     options: JSON.stringify([{ name: "커버", values: ["레드", "차콜"] }]),
   },
   {
@@ -808,15 +809,15 @@ async function main() {
 
   await prisma.notice.create({
     data: {
-      title: "러니 여행노트 예약판매 중 · [보러 가기](/shop?type=PREORDER)",
+      title: "굿즈 샵 열어두었어요 · [보러 가기](/shop)",
       titleI18n: JSON.stringify({
-        en: "Runie travel notebook preorder now · [Shop](/shop?type=PREORDER)",
-        zh: "Runie 旅行笔记本预售中 · [去看看](/shop?type=PREORDER)",
-        ja: "Runieトラベルノート予約販売中 · [見る](/shop?type=PREORDER)",
+        en: "Goods shop is open · [Shop](/shop)",
+        zh: "好物商店已开放 · [去看看](/shop)",
+        ja: "グッズショップオープン中 · [見る](/shop)",
       }),
       body: "",
-      linkHref: null,
-      linkLabel: null,
+      linkHref: "/shop",
+      linkLabel: "보러 가기",
       active: true,
     },
   });

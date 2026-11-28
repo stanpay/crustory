@@ -7,8 +7,10 @@ import { NativeAppBootstrap } from "@/components/native/NativeAppBootstrap";
 import { getCustomerSession } from "@/lib/customer-auth";
 import { isDevSite } from "@/lib/env";
 import {
+  DEFAULT_LOCALE,
   LOCALE_COOKIE,
   isLocale,
+  isSearchBot,
   parseAcceptLanguage,
   type Locale,
 } from "@/lib/i18n";
@@ -22,7 +24,7 @@ const rootDescription =
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: {
-    default: "CRUSTORY | For solo travelers, from Jeju",
+    default: "크러스토리 | 제주 혼행객을 위한 1인 피자와 러니 굿즈",
     template: "%s | CRUSTORY",
   },
   description: rootDescription,
@@ -58,6 +60,7 @@ async function resolveInitialLocale(): Promise<Locale> {
   if (isLocale(fromCookie)) return fromCookie;
 
   const headerStore = await headers();
+  if (isSearchBot(headerStore.get("user-agent"))) return DEFAULT_LOCALE;
   return parseAcceptLanguage(headerStore.get("accept-language"));
 }
 

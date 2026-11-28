@@ -14,7 +14,7 @@ export function SiteChrome({
   children,
   initialLoggedIn = false,
   initialUserName = null,
-  initialLocale = "en",
+  initialLocale = "ko",
   announcement = null,
 }: {
   children: React.ReactNode;

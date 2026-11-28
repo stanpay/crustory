@@ -62,24 +62,28 @@ export function PizzaContent({ signatures, menus, settings }: Props) {
       <section className="wrap block">
         <div className="stories" style={{ alignItems: "start" }}>
           <div>
-            <div className="sec-head" style={{ marginBottom: 16 }}>
-              <h2>{menuTitle}</h2>
-            </div>
-            <ul className="menu-list">
-              {menus.map((m) => {
-                const name = pickLocalized(m.name, m.nameI18n, locale);
-                const price = pickLocalized(m.priceLabel, m.priceLabelI18n, locale);
-                const desc = pickLocalized(m.description, m.descriptionI18n, locale);
-                return (
-                  <li key={m.id}>
-                    <h3>{name}</h3>
-                    {price ? <span>{price}</span> : null}
-                    {desc ? <p>{desc}</p> : null}
-                  </li>
-                );
-              })}
-            </ul>
-            {menuNote ? <p className="note">{menuNote}</p> : null}
+            {menus.length > 0 ? (
+              <>
+                <div className="sec-head" style={{ marginBottom: 16 }}>
+                  <h2>{menuTitle}</h2>
+                </div>
+                <ul className="menu-list">
+                  {menus.map((m) => {
+                    const name = pickLocalized(m.name, m.nameI18n, locale);
+                    const price = pickLocalized(m.priceLabel, m.priceLabelI18n, locale);
+                    const desc = pickLocalized(m.description, m.descriptionI18n, locale);
+                    return (
+                      <li key={m.id}>
+                        <h3>{name}</h3>
+                        {price ? <span>{price}</span> : null}
+                        {desc ? <p>{desc}</p> : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {menuNote ? <p className="note">{menuNote}</p> : null}
+              </>
+            ) : null}
           </div>
           <div>
             <div className="sec-head" style={{ marginBottom: 16 }}>

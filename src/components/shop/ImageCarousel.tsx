@@ -64,7 +64,7 @@ export function ImageCarousel({
   const [timerKey, setTimerKey] = useState(0);
   const pendingPrev = useRef(false);
 
-  const realIndex = pos === count ? 0 : pos;
+  const realIndex = pos >= count ? 0 : pos;
 
   useLayoutEffect(() => {
     if (animate) return;
@@ -87,6 +87,12 @@ export function ImageCarousel({
     return () => window.clearInterval(id);
   }, [multi, count, timerKey]);
 
+  useEffect(() => {
+    if (pos <= count) return;
+    setAnimate(false);
+    setPos(0);
+  }, [pos, count]);
+
   const onTrackTransitionEnd = useCallback(
     (e: TransitionEvent<HTMLDivElement>) => {
       if (e.propertyName !== "transform") return;
@@ -106,7 +112,7 @@ export function ImageCarousel({
 
       if (dir === 1) {
         setAnimate(true);
-        setPos((p) => p + 1);
+        setPos((p) => (p >= count ? p : p + 1));
         return;
       }
 

@@ -1,21 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
+  DEFAULT_LOCALE,
   LOCALE_COOKIE,
   isLocale,
+  isSearchBot,
   parseAcceptLanguage,
 } from "@/lib/i18n/locales";
 
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
+  response.headers.set("Vary", "Accept-Language, Cookie");
+
   const existing = request.cookies.get(LOCALE_COOKIE)?.value;
 
   if (isLocale(existing)) {
     return response;
   }
 
-  const locale = parseAcceptLanguage(
-    request.headers.get("accept-language"),
-  );
+  const ua = request.headers.get("user-agent");
+  const locale = isSearchBot(ua)
+    ? DEFAULT_LOCALE
+    : parseAcceptLanguage(request.headers.get("accept-language"));
 
   response.cookies.set(LOCALE_COOKIE, locale, {
     path: "/",
