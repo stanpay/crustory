@@ -180,8 +180,8 @@ export function ImageCarousel({
                 alt={i === realIndex ? alt : ""}
                 width={width}
                 height={height}
-                loading={isLcp || i === 0 ? "eager" : "lazy"}
-                fetchPriority={isLcp ? "high" : i === 0 ? "auto" : "low"}
+                loading={isLcp ? "eager" : "lazy"}
+                fetchPriority={isLcp ? "high" : "low"}
                 decoding={isLcp ? "sync" : "async"}
                 draggable={false}
                 aria-hidden={i !== realIndex}
