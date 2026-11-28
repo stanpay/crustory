@@ -6,40 +6,61 @@ export function sanitizeDetailHtml(html: string) {
   return html.replace(SCRIPT_RE, "").replace(EVENT_ATTR_RE, "").trim();
 }
 
+const DETAIL_LOCALES = ["ko", "en", "zh", "ja"] as const;
+
 /**
  * 하나의 HTML 안에 `data-locale="ko|en|zh|ja"` 블록이 있으면
  * 현재 언어 블록만 남긴다. 해당 언어가 없으면 ko, 그것도 없으면 원본.
  * data-locale 이 전혀 없으면 그대로 반환(구형 단일 HTML 호환).
+ *
+ * SSR(Node)·브라우저 모두 동일하게 동작하도록 DOMParser 없이 문자열만 사용한다.
+ * (서버에서 미필터 → 클라이언트만 필터하면 hydration 불일치로 4개 언어가 그대로 남을 수 있음)
  */
 export function filterDetailHtmlByLocale(html: string, locale: string) {
   const input = html.trim();
   if (!input || !/data-locale\s*=/i.test(input)) return input;
-  if (typeof DOMParser === "undefined") return input;
 
-  const doc = new DOMParser().parseFromString(
-    `<div id="__crustory_detail_root">${input}</div>`,
-    "text/html",
-  );
-  const root = doc.getElementById("__crustory_detail_root");
-  if (!root) return input;
-
-  const nodes = Array.from(root.querySelectorAll("[data-locale]"));
-  if (nodes.length === 0) return input;
-
-  const available = new Set(
-    nodes
-      .map((node) => node.getAttribute("data-locale")?.trim().toLowerCase() ?? "")
-      .filter(Boolean),
-  );
-  const wanted = available.has(locale) ? locale : available.has("ko") ? "ko" : [...available][0];
-
-  for (const node of nodes) {
-    const nodeLocale = node.getAttribute("data-locale")?.trim().toLowerCase();
-    if (nodeLocale !== wanted) node.remove();
-    else node.removeAttribute("data-locale");
+  const sectionRe =
+    /<([a-z0-9]+)\b([^>]*\bdata-locale\s*=\s*(["'])(ko|en|zh|ja)\3[^>]*)>([\s\S]*?)<\/\1>/gi;
+  const available = new Set<string>();
+  const sections: { locale: string; html: string }[] = [];
+  let match: RegExpExecArray | null;
+  while ((match = sectionRe.exec(input)) !== null) {
+    const loc = match[4]!.toLowerCase();
+    available.add(loc);
+    sections.push({ locale: loc, html: match[0] });
   }
+  if (sections.length === 0) return input;
 
-  return root.innerHTML.trim();
+  const normalized = locale.trim().toLowerCase();
+  const wanted = available.has(normalized)
+    ? normalized
+    : available.has("ko")
+      ? "ko"
+      : sections[0]!.locale;
+
+  return sections
+    .filter((s) => s.locale === wanted)
+    .map((s) =>
+      s.html.replace(/\sdata-locale\s*=\s*(["'])(?:ko|en|zh|ja)\1/i, ""),
+    )
+    .join("\n")
+    .trim();
+}
+
+/** 현재 UI 언어 외 data-locale 블록을 숨기는 안전망 CSS */
+export function localeVisibilityCss(locale: string) {
+  const normalized = DETAIL_LOCALES.includes(
+    locale as (typeof DETAIL_LOCALES)[number],
+  )
+    ? locale
+    : "ko";
+  return DETAIL_LOCALES.filter((code) => code !== normalized)
+    .map(
+      (code) =>
+        `.pdp-custom-detail [data-locale="${code}"]{display:none!important}`,
+    )
+    .join("");
 }
 
 /**

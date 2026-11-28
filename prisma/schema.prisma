@@ -21,6 +21,11 @@ enum OrderStatus {
   SHIPPED
 }
 
+enum PizzaKind {
+  SIGNATURE
+  MENU
+}
+
 model Product {
   id              String   @id @default(cuid())
   name            String
@@ -149,6 +154,69 @@ model Banner {
   updatedAt DateTime @updatedAt
 
   @@index([slot, active])
+}
+
+/// 피자 페이지 상단·소스·티저·패키지·매장 문구 (싱글톤 id=default).
+model PizzaPageSettings {
+  id               String   @id @default("default")
+  title            String   @default("")
+  titleI18n        String   @default("{}")
+  lead             String   @default("")
+  leadI18n         String   @default("{}")
+  menuTitle        String   @default("")
+  menuTitleI18n    String   @default("{}")
+  menuNote         String   @default("")
+  menuNoteI18n     String   @default("{}")
+  sauceTitle       String   @default("")
+  sauceTitleI18n   String   @default("{}")
+  sauceNote        String   @default("")
+  sauceNoteI18n    String   @default("{}")
+  sauceImage1      String   @default("")
+  sauceImage2      String   @default("")
+  teaserTitle      String   @default("")
+  teaserTitleI18n  String   @default("{}")
+  teaserVideoUrl   String   @default("")
+  teaserPosterUrl  String   @default("")
+  teaserCaption    String   @default("")
+  pkgNo            String   @default("")
+  pkgNoI18n        String   @default("{}")
+  pkgTitle         String   @default("")
+  pkgBody          String   @default("")
+  pkgBodyI18n      String   @default("{}")
+  storeNo          String   @default("")
+  storeNoI18n      String   @default("{}")
+  storeTitle       String   @default("")
+  storeTitleI18n   String   @default("{}")
+  storeBody        String   @default("")
+  storeBodyI18n    String   @default("{}")
+  storeCta         String   @default("")
+  storeCtaI18n     String   @default("{}")
+  storeCtaHref     String   @default("")
+  updatedAt        DateTime @updatedAt
+}
+
+/// 피자 페이지 시그니처·메뉴 항목. 주문/재고 없음.
+model PizzaItem {
+  id              String    @id @default(cuid())
+  kind            PizzaKind
+  name            String
+  /// JSON: { "en"?: string, "zh"?: string, "ja"?: string } — KO는 name 필드
+  nameI18n        String    @default("{}")
+  /// 시그니처 상단 라벨 (예: Signature · 12,900원)
+  meta            String    @default("")
+  metaI18n        String    @default("{}")
+  description     String    @default("")
+  descriptionI18n String    @default("{}")
+  /// 메뉴 가격 표기 (예: 12,900원). 숫자 가격이 아님.
+  priceLabel      String    @default("")
+  priceLabelI18n  String    @default("{}")
+  imageUrl        String    @default("")
+  published       Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([kind, published, sortOrder])
 }
 
 /// 알림톡 발송 로그. 현재는 회원가입(SIGNUP)만. 실제 PG/알림톡 API 연동 전.

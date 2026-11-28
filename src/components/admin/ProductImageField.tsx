@@ -3,9 +3,17 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { ImageCropModal } from "@/components/admin/ImageCropModal";
 
+type UploadFolder = "products" | "banners" | "pizza";
+
 type Props = {
   images: string[];
   onChange: (images: string[]) => void;
+  /** 업로드 저장 폴더. 기본 products */
+  folder?: UploadFolder;
+  /** 필드 제목. 기본 "상품 이미지" */
+  title?: string;
+  /** 최대 장수. 1이면 교체 업로드 */
+  maxImages?: number;
 };
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif)$/i;
@@ -23,7 +31,13 @@ function isAcceptableImageFile(file: File) {
   return { ok: false as const, reason: "이미지 파일만 선택할 수 있습니다. (jpg, png, webp, gif)" };
 }
 
-export function ProductImageField({ images, onChange }: Props) {
+export function ProductImageField({
+  images,
+  onChange,
+  folder = "products",
+  title = "상품 이미지",
+  maxImages,
+}: Props) {
   const imagesRef = useRef(images);
   imagesRef.current = images;
 
@@ -187,8 +201,9 @@ export function ProductImageField({ images, onChange }: Props) {
     try {
       const formData = new FormData();
       const type = blob.type && blob.type.startsWith("image/") ? blob.type : "image/jpeg";
-      const file = new File([blob], `product-${Date.now()}.jpg`, { type });
+      const file = new File([blob], `${folder}-${Date.now()}.jpg`, { type });
       formData.append("file", file);
+      formData.append("folder", folder);
 
       const res = await fetch("/api/admin/upload", { method: "POST", body: formData });
       let data: { url?: string; error?: string } = {};
@@ -201,7 +216,8 @@ export function ProductImageField({ images, onChange }: Props) {
       if (!data.url) throw new Error("업로드 응답에 URL이 없습니다.");
 
       sessionUploadedRef.current = [...sessionUploadedRef.current, data.url];
-      const nextImages = [...imagesRef.current, data.url];
+      const nextImages =
+        maxImages === 1 ? [data.url] : [...imagesRef.current, data.url].slice(0, maxImages ?? undefined);
       imagesRef.current = nextImages;
       onChange(nextImages);
 
@@ -266,7 +282,7 @@ export function ProductImageField({ images, onChange }: Props) {
   return (
     <div className="form-field">
       <div className="admin-image-field__head">
-        <span className="admin-image-field__title">상품 이미지</span>
+        <span className="admin-image-field__title">{title}</span>
         <button
           type="button"
           className={`btn admin-image-field__reorder ${reorderMode ? "btn-dark" : "btn-ghost"}`}
@@ -325,7 +341,7 @@ export function ProductImageField({ images, onChange }: Props) {
           </div>
         ))}
 
-        {!reorderMode && (
+        {!reorderMode && (maxImages === undefined || images.length < maxImages) && (
           <button
             type="button"
             className={`admin-image-add${fileDragging ? " is-dragging" : ""}`}
@@ -343,8 +359,12 @@ export function ProductImageField({ images, onChange }: Props) {
               if (!uploading && e.dataTransfer.files?.length) enqueueFiles(e.dataTransfer.files);
             }}
           >
-            <span>{uploading ? "업로드 중…" : "사진 업로드"}</span>
-            <small>여러 장 선택 · 끌어다 놓기 · 자르기 · 회전</small>
+            <span>{uploading ? "업로드 중…" : maxImages === 1 ? "사진 업로드 / 교체" : "사진 업로드"}</span>
+            <small>
+              {maxImages === 1
+                ? "끌어다 놓기 · 자르기 · 회전"
+                : "여러 장 선택 · 끌어다 놓기 · 자르기 · 회전"}
+            </small>
           </button>
         )}
       </div>

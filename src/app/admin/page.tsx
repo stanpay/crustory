@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 type DashboardRow = {
   productCount: number;
+  pizzaCount: number;
   memberCount: number;
   bannerCount: number;
   noticeCount: number;
@@ -17,12 +18,14 @@ export default async function AdminDashboardPage() {
   const [row] = await prisma.$queryRaw<DashboardRow[]>`
     SELECT
       (SELECT COUNT(*)::int FROM "Product") AS "productCount",
+      (SELECT COUNT(*)::int FROM "PizzaItem") AS "pizzaCount",
       (SELECT COUNT(*)::int FROM "Customer") AS "memberCount",
       (SELECT COUNT(*)::int FROM "Banner") AS "bannerCount",
       (SELECT COUNT(*)::int FROM "Notice") AS "noticeCount"
   `;
 
   const productCount = row?.productCount ?? 0;
+  const pizzaCount = row?.pizzaCount ?? 0;
   const memberCount = row?.memberCount ?? 0;
   const bannerCount = row?.bannerCount ?? 0;
   const noticeCount = row?.noticeCount ?? 0;
@@ -34,6 +37,10 @@ export default async function AdminDashboardPage() {
         <article className="value-card">
           <h3>상품</h3>
           <p style={{ fontSize: "1.75rem", fontWeight: 800, color: "#111" }}>{productCount}</p>
+        </article>
+        <article className="value-card">
+          <h3>피자</h3>
+          <p style={{ fontSize: "1.75rem", fontWeight: 800, color: "#111" }}>{pizzaCount}</p>
         </article>
         <article className="value-card">
           <h3>회원</h3>
@@ -52,6 +59,7 @@ export default async function AdminDashboardPage() {
       <div style={{ marginTop: "2rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
         <Link href="/admin/visitors" className="btn btn-dark">방문객</Link>
         <Link href="/admin/products" className="btn btn-primary">상품 관리</Link>
+        <Link href="/admin/pizza" className="btn btn-ghost">피자 관리</Link>
         <Link href="/admin/members" className="btn btn-ghost">회원 관리</Link>
         <Link href="/admin/banners" className="btn btn-ghost">배너 관리</Link>
         <Link href="/admin/notices" className="btn btn-ghost">공지 관리</Link>

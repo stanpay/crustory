@@ -26,13 +26,26 @@ const FILMS = {
 
 export type FilmName = keyof typeof FILMS;
 
-type Props = {
-  name: FilmName;
-};
+type Props =
+  | { name: FilmName; src?: never; poster?: never; title?: never }
+  | {
+      name?: never;
+      src: string;
+      poster?: string;
+      title?: string;
+    };
 
-export function BrandFilm({ name }: Props) {
+export function BrandFilm(props: Props) {
   const t = useT();
-  const { title, src, poster } = FILMS[name];
+  const film =
+    props.name != null
+      ? FILMS[props.name]
+      : {
+          title: props.title || "",
+          src: props.src,
+          poster: props.poster || "",
+        };
+  const { title, src, poster } = film;
 
   return (
     <figure className="film">
@@ -41,15 +54,15 @@ export function BrandFilm({ name }: Props) {
         controls
         playsInline
         preload="none"
-        poster={poster}
+        poster={poster || undefined}
         width={1920}
         height={1080}
-        aria-label={t("filmAria", { title })}
+        aria-label={t("filmAria", { title: title || "film" })}
       >
         <source src={src} type="video/mp4" />
         {t("filmUnsupported")}
       </video>
-      <figcaption>{title}</figcaption>
+      {title ? <figcaption>{title}</figcaption> : null}
     </figure>
   );
 }

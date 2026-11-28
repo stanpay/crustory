@@ -86,6 +86,7 @@ export function AdminShell({
         <Link href="/admin">대시보드</Link>
         <Link href="/admin/visitors">방문객</Link>
         <Link href="/admin/products">상품</Link>
+        <Link href="/admin/pizza">피자</Link>
         <Link href="/admin/members">회원</Link>
         <Link href="/admin/banners">배너</Link>
         <Link href="/admin/notices">공지</Link>
