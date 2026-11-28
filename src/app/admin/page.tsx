@@ -78,7 +78,9 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/products" className="btn btn-primary">상품 관리</Link>
         <Link href="/admin/orders" className="btn btn-ghost">주문 관리</Link>
         <Link href="/admin/members" className="btn btn-ghost">회원 관리</Link>
+        <Link href="/admin/banners" className="btn btn-ghost">배너 관리</Link>
         <Link href="/admin/notices" className="btn btn-ghost">공지 관리</Link>
+        <Link href="/admin/kakao" className="btn btn-ghost">카카오톡</Link>
       </div>
 
       <h2 style={{ marginTop: "2.5rem" }}>최근 주문</h2>

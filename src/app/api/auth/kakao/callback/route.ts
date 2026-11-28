@@ -77,20 +77,43 @@ export async function GET(req: Request) {
       return res;
     }
 
-    const customer = await prisma.customer.upsert({
+    const existingCustomer = await prisma.customer.findUnique({
       where: { kakaoId: profile.kakaoId },
-      create: {
-        kakaoId: profile.kakaoId,
-        email: profile.email,
-        name: profile.name,
-        profileImage: profile.profileImage,
-      },
-      update: {
-        email: profile.email ?? undefined,
-        name: profile.name ?? undefined,
-        profileImage: profile.profileImage ?? undefined,
-      },
     });
+
+    const customer = existingCustomer
+      ? await prisma.customer.update({
+          where: { id: existingCustomer.id },
+          data: {
+            email: profile.email ?? undefined,
+            name: profile.name ?? undefined,
+            profileImage: profile.profileImage ?? undefined,
+          },
+        })
+      : await prisma.customer.create({
+          data: {
+            kakaoId: profile.kakaoId,
+            email: profile.email,
+            name: profile.name,
+            profileImage: profile.profileImage,
+          },
+        });
+
+    // 신규 가입: 알림톡 연동 전이라 PENDING 로그만 남김
+    if (!existingCustomer) {
+      await prisma.alimtalkLog.create({
+        data: {
+          kind: "SIGNUP",
+          status: "PENDING",
+          phone: "",
+          customerId: customer.id,
+          customerName: customer.name,
+          manual: false,
+          errorMessage: "알림톡 연동 전 — 실제 발송되지 않았습니다.",
+          payload: JSON.stringify({ template: "signup", note: "auto_signup" }),
+        },
+      });
+    }
 
     const sessionToken = await createCustomerSessionToken(customer.id);
 

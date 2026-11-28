@@ -1217,9 +1217,42 @@ body:has(.dev-site-banner) .announce {
 
 .intro__art {
   position: relative;
+  display: block;
   background: var(--red);
   aspect-ratio: 5 / 4;
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.intro__art--banner {
+  background: #1a1a1a;
+}
+
+.intro__banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro__banner-html {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.intro__banner-html__body {
+  width: 100%;
+  height: 100%;
+}
+
+.intro__banner-html__body > * {
+  max-width: 100%;
 }
 
 /* Runie 캐릭터 이미지 — 너비만 정하고 높이는 비율대로 */
@@ -1237,6 +1270,7 @@ body:has(.dev-site-banner) .announce {
 
 .intro__bubble {
   position: absolute;
+  z-index: 1;
   top: 12%;
   right: 7%;
   background: var(--paper);
@@ -2333,6 +2367,118 @@ body:has(.dev-site-banner) .announce {
   line-height: 1.5;
 }
 
+.admin-detail-editor__images {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.admin-detail-editor__image-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.65rem;
+}
+
+.admin-detail-editor__image-item {
+  border: 1px solid var(--line);
+  background: #faf9f7;
+  padding: 0.4rem;
+}
+
+.admin-detail-editor__image-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #eee;
+}
+
+.admin-detail-editor__image-actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 0.35rem;
+}
+
+.admin-detail-editor__image-actions .btn {
+  width: 100%;
+  min-height: 32px;
+  height: auto;
+  padding: 4px 6px;
+  font-size: 0.72rem;
+}
+
+.admin-detail-editor__locale-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  color: #6b6560;
+  line-height: 1.45;
+}
+
+.admin-detail-editor__ai {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  background: #f6f2ea;
+  border: 1px solid #e6e1d8;
+}
+
+.admin-detail-editor__ai-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.admin-detail-editor__ai-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.admin-detail-editor__ai-steps {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #4a453f;
+}
+
+.admin-detail-editor__linkish {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #1e1b17;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.admin-detail-editor__paste {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.admin-detail-editor__paste-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.admin-detail-editor__paste-msg {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2f6b3a;
+}
+
 .admin-detail-editor__grid {
   display: grid;
   gap: 1rem;
@@ -3129,6 +3275,228 @@ body:has(.dev-site-banner) .announce {
   background: #f0ebe4;
   padding: 0.1em 0.35em;
   border-radius: 3px;
+}
+
+/* ── Admin banners ───────────────────────────────────────── */
+.admin-banner-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.admin-banner-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.admin-banner-card__art {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  background: var(--red);
+}
+
+.admin-banner-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-banner-card__html-preview {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: #f3f0ea;
+  color: #6b6560;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.admin-banner-card__meta {
+  padding: 12px 14px 14px;
+}
+
+/* ── Admin alimtalk (kakao) ──────────────────────────────── */
+.alimtalk-admin__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.alimtalk-admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.alimtalk-admin__banner {
+  margin-top: 1rem;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff8e8;
+  border: 1px solid #f0e0b8;
+  font-size: 0.85rem;
+  color: #5c5346;
+  line-height: 1.45;
+}
+
+.alimtalk-admin__tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.alimtalk-admin__tab {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: #6b6560;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.alimtalk-admin__tab.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+
+.alimtalk-admin__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.alimtalk-admin__toast {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: #6b6560;
+}
+
+.alimtalk-log-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+}
+
+.alimtalk-log-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 14px 12px;
+  background: #fff;
+}
+
+.alimtalk-log-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.alimtalk-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+  background: #8a847c;
+}
+
+.alimtalk-status.is-ok {
+  background: #2e7d32;
+}
+
+.alimtalk-status.is-fail {
+  background: #c62828;
+}
+
+.alimtalk-status.is-pending {
+  background: #6d6a63;
+}
+
+.alimtalk-manual {
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eeeae3;
+  color: #5c574f;
+}
+
+.alimtalk-log-card__title {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+}
+
+.alimtalk-log-card__sub {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b6560;
+}
+
+.alimtalk-log-card__meta {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #6b6560;
+}
+
+.alimtalk-log-card__foot {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #6b6560;
+}
+
+.alimtalk-resend {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #2e7d32;
+  cursor: pointer;
+}
+
+.alimtalk-resend:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.alimtalk-log-card__err {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: #8a6a3a;
+}
+
+.alimtalk-log-empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: #6b6560;
+  font-size: 0.9rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

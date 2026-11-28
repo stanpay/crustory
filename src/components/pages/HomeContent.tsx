@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BrandFilm } from "@/components/brand/BrandFilm";
 import { Photo } from "@/components/brand/Photos";
 import { Runie } from "@/components/brand/Runie";
+import { IntroBannerHtml } from "@/components/home/IntroBannerHtml";
 import { Multiline } from "@/components/i18n/Multiline";
 import { useT } from "@/components/i18n/LocaleProvider";
 import { ProductCard } from "@/components/shop/ProductCard";
@@ -19,16 +20,43 @@ export type HomeProduct = {
   stock: number;
 };
 
-export function HomeContent({ products }: { products: HomeProduct[] }) {
+export type HomeBanner = {
+  html: string;
+  css: string;
+  linkHref: string | null;
+};
+
+export function HomeContent({
+  products,
+  banner,
+}: {
+  products: HomeProduct[];
+  banner: HomeBanner | null;
+}) {
   const t = useT();
+
+  const hasBanner = Boolean(banner?.html?.trim());
+  const artInner = hasBanner ? (
+    <IntroBannerHtml html={banner!.html} css={banner!.css} />
+  ) : (
+    <>
+      <span className="intro__bubble">{t("homeBubble")}</span>
+      <Runie eager />
+    </>
+  );
 
   return (
     <>
       <section className="intro">
-        <div className="intro__art">
-          <span className="intro__bubble">{t("homeBubble")}</span>
-          <Runie eager />
-        </div>
+        {hasBanner && banner?.linkHref ? (
+          <Link href={banner.linkHref} className="intro__art intro__art--banner">
+            {artInner}
+          </Link>
+        ) : (
+          <div className={`intro__art${hasBanner ? " intro__art--banner" : ""}`}>
+            {artInner}
+          </div>
+        )}
         <div className="intro__text">
           <p className="intro__kicker">{t("homeKicker")}</p>
           <h1 className="intro__title">

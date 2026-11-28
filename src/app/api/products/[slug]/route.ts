@@ -25,6 +25,7 @@ const patchSchema = z.object({
   description: z.string().min(1).optional(),
   descriptionI18n: z.string().optional(),
   detailHtml: z.string().optional(),
+  detailHtmlI18n: z.string().optional(),
   detailCss: z.string().optional(),
   price: z.number().int().nonnegative().optional(),
   stock: z.number().int().nonnegative().optional(),

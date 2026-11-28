@@ -78,6 +78,7 @@ function toPayload(values: ProductFormValues) {
     description: values.description.trim(),
     descriptionI18n: stringifyLocalizedMap(values.descriptionI18n),
     detailHtml: values.detailHtml,
+    detailHtmlI18n: "{}",
     detailCss: values.detailCss,
     price: Number(values.price),
     stock: Number(values.stock),
@@ -253,6 +254,7 @@ export function ProductForm({ mode, initial }: Props) {
                 description: payload.description,
                 descriptionI18n: payload.descriptionI18n,
                 detailHtml: payload.detailHtml,
+                detailHtmlI18n: payload.detailHtmlI18n,
                 detailCss: payload.detailCss,
                 price: payload.price,
                 stock: payload.stock,
@@ -502,6 +504,7 @@ export function ProductForm({ mode, initial }: Props) {
       <ProductDetailEditor
         html={values.detailHtml}
         css={values.detailCss}
+        productName={values.name}
         onHtmlChange={(detailHtml) => setField("detailHtml", detailHtml)}
         onCssChange={(detailCss) => setField("detailCss", detailCss)}
       />

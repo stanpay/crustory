@@ -50,7 +50,6 @@ export function ProductDetailContent({
     product.descriptionI18n,
     locale,
   );
-
   return (
     <div className="pdp-page">
       <div className="wrap">
@@ -135,7 +134,11 @@ export function ProductDetailContent({
         </div>
       </div>
 
-      <ProductCustomDetail html={product.detailHtml} css={product.detailCss} />
+      <ProductCustomDetail
+        key={locale}
+        html={product.detailHtml}
+        css={product.detailCss}
+      />
 
       {related.length > 0 && (
         <section className="wrap block">

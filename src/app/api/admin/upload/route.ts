@@ -50,14 +50,18 @@ export async function POST(req: Request) {
             ? "gif"
             : "jpg";
 
+    const folderRaw = formData.get("folder");
+    const folder =
+      typeof folderRaw === "string" && folderRaw === "banners" ? "banners" : "products";
+
     const savedName = `${Date.now()}-${randomUUID().slice(0, 8)}.${ext}`;
-    const dir = path.join(process.cwd(), "public", "uploads", "products");
+    const dir = path.join(process.cwd(), "public", "uploads", folder);
     await mkdir(dir, { recursive: true });
 
     const buffer = Buffer.from(await file.arrayBuffer());
     await writeFile(path.join(dir, savedName), buffer);
 
-    return NextResponse.json({ url: `/uploads/products/${savedName}` });
+    return NextResponse.json({ url: `/uploads/${folder}/${savedName}` });
   } catch (e) {
     if (e instanceof Error && e.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -30,6 +30,7 @@ const createSchema = z.object({
   description: z.string().min(1),
   descriptionI18n: z.string().default("{}"),
   detailHtml: z.string().default(""),
+  detailHtmlI18n: z.string().default("{}"),
   detailCss: z.string().default(""),
   price: z.number().int().nonnegative(),
   stock: z.number().int().nonnegative(),

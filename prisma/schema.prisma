@@ -31,8 +31,10 @@ model Product {
   /// JSON: { "en"?: string, "zh"?: string, "ja"?: string } — KO는 description 필드
   descriptionI18n String   @default("{}")
   runieNote       String   @default("") // legacy; prefer detailHtml
-  detailHtml      String   @default("") // PDP 커스텀 상세 HTML
-  detailCss       String   @default("") // PDP 커스텀 상세 CSS
+  detailHtml      String   @default("") // PDP 커스텀 상세 HTML (KO)
+  /// JSON: { "en"?: string, "zh"?: string, "ja"?: string } — KO는 detailHtml
+  detailHtmlI18n  String   @default("{}")
+  detailCss       String   @default("") // PDP 커스텀 상세 CSS (공용)
   price           Int
   stock           Int      @default(0)
   images          String // JSON array of image paths
@@ -127,4 +129,46 @@ model ContactMessage {
   email     String
   message   String
   createdAt DateTime @default(now())
+}
+
+/// 홈 intro__art 등 배너 슬롯. slot 당 active 1개 권장.
+/// 상품 상세와 같이 HTML/CSS로 구성하고, 이미지는 HTML 안에 넣는다.
+model Banner {
+  id        String   @id @default(cuid())
+  /// home_intro | (향후 확장)
+  slot      String   @default("home_intro")
+  /// 목록 썸네일용(HTML 첫 이미지 등). 본문은 html/css.
+  imageUrl  String   @default("")
+  alt       String   @default("")
+  html      String   @default("")
+  css       String   @default("")
+  linkHref  String?
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([slot, active])
+}
+
+/// 알림톡 발송 로그. 현재는 회원가입(SIGNUP)만. 실제 PG/알림톡 API 연동 전.
+model AlimtalkLog {
+  id            String   @id @default(cuid())
+  /// SIGNUP (향후 ORDER 등)
+  kind          String   @default("SIGNUP")
+  /// PENDING | DELIVERED | FAILED | SKIPPED
+  status        String   @default("PENDING")
+  phone         String   @default("")
+  customerId    String?
+  customerName  String?
+  providerMsgId String?
+  manual        Boolean  @default(false)
+  errorMessage  String?
+  /// JSON 템플릿 변수 등
+  payload       String   @default("{}")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([kind, createdAt])
+  @@index([status])
 }
