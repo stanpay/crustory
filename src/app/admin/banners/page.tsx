@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AdminDeleteButton } from "@/components/admin/AdminDeleteButton";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -66,13 +67,27 @@ export default async function AdminBannersPage() {
               <p style={{ margin: "6px 0 0", fontSize: "0.8rem", color: "#6b6560" }}>
                 {b.updatedAt.toLocaleString("ko-KR")}
               </p>
-              <Link
-                href={`/admin/banners/${b.id}/edit`}
-                className="btn btn-ghost"
-                style={{ marginTop: 10, display: "inline-flex" }}
+              <div
+                style={{
+                  marginTop: 10,
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  alignItems: "center",
+                }}
               >
-                수정
-              </Link>
+                <Link
+                  href={`/admin/banners/${b.id}/edit`}
+                  className="btn btn-ghost"
+                  style={{ display: "inline-flex" }}
+                >
+                  수정
+                </Link>
+                <AdminDeleteButton
+                  endpoint={`/api/admin/banners/${b.id}`}
+                  confirmMessage={`「${b.alt || SLOT_LABEL[b.slot] || "배너"}」를 삭제할까요?`}
+                />
+              </div>
             </div>
           </article>
         ))}

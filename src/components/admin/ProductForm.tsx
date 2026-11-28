@@ -296,6 +296,31 @@ export function ProductForm({ mode, initial }: Props) {
     }
   }
 
+  async function onDelete() {
+    if (mode !== "edit") return;
+    if (!window.confirm(`「${initial.name}」 상품을 삭제할까요?`)) return;
+    setSaving(true);
+    setMsg("");
+    setMsgTone("ok");
+    try {
+      const res = await fetch(`/api/products/${initial.slug}`, { method: "DELETE" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const message = (data as { error?: string }).error || "삭제 실패";
+        setMsg(message);
+        setMsgTone("error");
+        return;
+      }
+      router.push("/admin/products");
+      router.refresh();
+    } catch (err) {
+      setMsg(err instanceof Error ? err.message : "삭제 실패");
+      setMsgTone("error");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <form onSubmit={onSubmit} className="admin-product-form" noValidate>
       <div
@@ -585,6 +610,23 @@ export function ProductForm({ mode, initial }: Props) {
           >
             목록
           </Link>
+          {mode === "edit" && (
+            <button
+              type="button"
+              className="btn btn-ghost admin-product-form__footer-btn"
+              style={{
+                minHeight: 44,
+                height: 44,
+                padding: "0 18px",
+                fontSize: "0.9rem",
+                color: "#c62828",
+              }}
+              disabled={saving}
+              onClick={onDelete}
+            >
+              삭제
+            </button>
+          )}
         </div>
       </div>
     </form>
