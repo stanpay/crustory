@@ -64,3 +64,6 @@ android/.gradle/
 
 # Local debug APK copies (rebuild with npm run android:debug)
 /dist/
+
+# Sensitive business documents
+참고/사업자등록증*.pdf

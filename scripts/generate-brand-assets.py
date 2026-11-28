@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Regenerate logo / favicon / OG image / download pack from the official logo outlines.
 
-Masters (vector outlines taken from "CRUSTORY Brand Identity Guidelines v2.0"):
-  public/brand/wordmark.svg  CRUSTORY logo, one <path> per letter (p.3 Logo)
-  public/brand/lockup.svg    logo + "• We bake stories •" tagline (p.11 Logo + Character Variation)
+Masters (vector from official `crustory_logo.pdf` black):
+  public/brand/wordmark.svg  CRUSTORY logo, one <path> per letter
+  public/brand/lockup.svg    logo + "• We bake stories •" tagline
 
-Colour pairs follow p.9 "Logo Color Usage": black logo on white / beige, white logo on black.
-The standalone horseshoe "U" is the small-size symbol (envelope, note, mug in the guidelines);
-below 64px its nail holes are dropped, as the guidelines allow when they cannot be reproduced.
+Colour: black #000000 on white / beige #E8D7C3; white on black for inverted.
+The standalone horseshoe "U" is the small-size symbol; below 64px nail holes are dropped.
 
 Usage: python3 scripts/generate-brand-assets.py
 Requires: Pillow
@@ -210,7 +209,7 @@ def wordmark_module(path_data: list[str]) -> str:
 README = """CRUSTORY brand download pack
 ============================
 
-Source: CRUSTORY Brand Identity Guidelines v2.0 (2026-11-10)
+Source: official crustory_logo.pdf (black) — 2026-11-26
 Logo: CRUSTORY wordmark with the horseshoe "U" (outlines, do not retype or redraw)
 Colours: black #000000 on white #FFFFFF or beige #E8D7C3; white on black for the inverted lockup
 Minimum size: 20px high on screen, 3mm in print. Keep 0.3x (x = logo height) clear space.
@@ -230,6 +229,7 @@ Files:
 - crustory-pwa-*.png                   PWA icons ("U" symbol)
 
 SVG masters live one level up in /brand/ (wordmark.svg, lockup.svg, mark.svg, logo-1x1.svg)
+Also: /brand/crustory_logo_black.png (official raster master)
 Web download page: /brand
 """
 
