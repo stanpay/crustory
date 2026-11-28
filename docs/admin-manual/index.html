@@ -195,7 +195,7 @@
         화면 캡처에 빨간 숫자 동그라미를 붙이고, 같은 번호의 설명 칸으로 UI 요소를 안내합니다.
       </p>
       <p class="meta">
-        기준: localhost 관리자 실제 화면 · 모드: 상품·회원·배너·공지·카카오톡 운영
+        기준: localhost 관리자 실제 화면 · 모드: 상품·피자·회원·배너·공지·카카오톡 운영
       </p>
     </header>
 
@@ -207,10 +207,11 @@
         <li><a href="#s02">방문객</a></li>
         <li><a href="#s03">상품 관리</a></li>
         <li><a href="#s04">상품 수정</a></li>
-        <li><a href="#s05">회원 관리</a></li>
-        <li><a href="#s06">배너</a></li>
-        <li><a href="#s07">공지사항</a></li>
-        <li><a href="#s08">카카오톡 · 알림톡</a></li>
+        <li><a href="#s05">피자 관리</a></li>
+        <li><a href="#s06">회원 관리</a></li>
+        <li><a href="#s07">배너</a></li>
+        <li><a href="#s08">공지사항</a></li>
+        <li><a href="#s09">카카오톡 · 알림톡</a></li>
       </ol>
     </nav>
 
@@ -248,14 +249,15 @@
         <div class="row"><span class="num">3</span><div><dt>대시보드</dt><dd>요약 지표를 보는 홈.</dd></div></div>
         <div class="row"><span class="num">4</span><div><dt>방문객</dt><dd>GA4 기준 방문·세션·인기 페이지 통계.</dd></div></div>
         <div class="row"><span class="num">5</span><div><dt>상품</dt><dd>상품 목록, 재고·공개·추천 빠른 수정.</dd></div></div>
-        <div class="row"><span class="num">6</span><div><dt>회원</dt><dd>카카오 로그인 고객 목록·상세.</dd></div></div>
-        <div class="row"><span class="num">7</span><div><dt>배너</dt><dd>홈 intro HTML/CSS 배너 관리.</dd></div></div>
-        <div class="row"><span class="num">8</span><div><dt>공지</dt><dd>상단 바 공지(마크다운) 관리.</dd></div></div>
-        <div class="row"><span class="num">9</span><div><dt>카카오톡</dt><dd>알림톡 발송 로그·수동 기록.</dd></div></div>
-        <div class="row"><span class="num">10</span><div><dt>사이트로</dt><dd>스토어프론트(공개 사이트)로 이동합니다.</dd></div></div>
-        <div class="row"><span class="num">11</span><div><dt>로그아웃</dt><dd>관리자 세션을 종료합니다.</dd></div></div>
-        <div class="row"><span class="num">12</span><div><dt>요약 카드</dt><dd>상품·회원·배너·공지 수.</dd></div></div>
-        <div class="row"><span class="num">13</span><div><dt>바로가기 버튼</dt><dd>각 관리 화면으로 빠르게 이동.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>피자</dt><dd>`/pizza` 시그니처·메뉴·페이지 설정 관리.</dd></div></div>
+        <div class="row"><span class="num">7</span><div><dt>회원</dt><dd>카카오 로그인 고객 목록·상세.</dd></div></div>
+        <div class="row"><span class="num">8</span><div><dt>배너</dt><dd>홈 intro HTML/CSS 배너 관리.</dd></div></div>
+        <div class="row"><span class="num">9</span><div><dt>공지</dt><dd>상단 바 공지(마크다운) 관리.</dd></div></div>
+        <div class="row"><span class="num">10</span><div><dt>카카오톡</dt><dd>알림톡 발송 로그·수동 기록.</dd></div></div>
+        <div class="row"><span class="num">11</span><div><dt>사이트로</dt><dd>스토어프론트(공개 사이트)로 이동합니다.</dd></div></div>
+        <div class="row"><span class="num">12</span><div><dt>로그아웃</dt><dd>관리자 세션을 종료합니다.</dd></div></div>
+        <div class="row"><span class="num">13</span><div><dt>요약 카드</dt><dd>상품·피자·회원·배너·공지 수.</dd></div></div>
+        <div class="row"><span class="num">14</span><div><dt>바로가기 · 피자 관리</dt><dd>피자 목록으로 빠르게 이동합니다. (옆 버튼들로 다른 화면도 이동)</dd></div></div>
       </div>
     </section>
 
@@ -314,9 +316,61 @@
       </div>
     </section>
 
-    <!-- 05 members -->
+    <!-- 05 pizza -->
     <section class="chapter" id="s05">
-      <h2 class="section-title">5. 회원 관리</h2>
+      <h2 class="section-title">5. 피자 관리</h2>
+      <p class="section-sub">/admin/pizza — `/pizza` 시그니처·메뉴 목록</p>
+      <figure class="shot">
+        <img src="screenshots/10-pizza.png" alt="피자 관리 목록" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>페이지 설정</dt><dd>`/pizza` 상단 문구·메뉴 안내·소스·티저·매장 안내 등 페이지 공통 설정을 엽니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>피자 추가</dt><dd>시그니처 또는 메뉴 항목을 새로 등록합니다.</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>시그니처 / 메뉴 구역</dt><dd>시그니처(상단 타일)와 메뉴(가격 목록)를 나눠 보여 줍니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>피자 카드</dt><dd>이미지·이름·가격(또는 라벨)·수정일 미리보기.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>노출 / 숨김</dt><dd>피자 페이지에 실제로 보이는지 표시합니다.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>수정</dt><dd>이름·가격·이미지·정렬·노출을 편집합니다.</dd></div></div>
+        <div class="row"><span class="num">7</span><div><dt>삭제</dt><dd>항목을 삭제합니다. 확인 창이 뜹니다.</dd></div></div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">5-1. 피자 추가·수정</h2>
+      <p class="section-sub">/admin/pizza/new · /admin/pizza/[id]/edit</p>
+      <figure class="shot">
+        <img src="screenshots/10b-pizza-edit.png" alt="피자 수정 화면" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 피자 목록</dt><dd>목록으로 돌아갑니다.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>구분</dt><dd>시그니처(이미지 필수·상단 타일) / 메뉴(가격 목록).</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>이름</dt><dd>한국어 이름. 아래 다국어 필드(영·중·일)가 이어집니다.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>상단 라벨 / 가격 표기</dt><dd>시그니처는 상단 라벨(예: Signature · 12,900원), 메뉴는 가격 표기.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>설명</dt><dd>재료·특징 설명.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>이미지</dt><dd>시그니처는 필수. 메뉴는 선택.</dd></div></div>
+        <div class="row"><span class="num">7</span><div><dt>정렬 순서</dt><dd>숫자가 작을수록 앞에 표시됩니다.</dd></div></div>
+        <div class="row"><span class="num">8</span><div><dt>피자 페이지에 노출</dt><dd>체크해야 `/pizza`에 보입니다.</dd></div></div>
+        <div class="row"><span class="num">9</span><div><dt>저장</dt><dd>변경 사항 저장. 편집 모드에서는 삭제도 가능합니다.</dd></div></div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:2rem">5-2. 피자 페이지 설정</h2>
+      <p class="section-sub">/admin/pizza/settings — `/pizza` 공통 문구·미디어</p>
+      <figure class="shot">
+        <img src="screenshots/10c-pizza-settings.png" alt="피자 페이지 설정" />
+      </figure>
+      <div class="legend">
+        <div class="legend-head">설명</div>
+        <div class="row"><span class="num">1</span><div><dt>← 피자 목록</dt><dd>목록으로 복귀.</dd></div></div>
+        <div class="row"><span class="num">2</span><div><dt>제목</dt><dd>페이지 상단 제목(한국어 + 다국어).</dd></div></div>
+        <div class="row"><span class="num">3</span><div><dt>리드</dt><dd>제목 아래 소개 문장.</dd></div></div>
+        <div class="row"><span class="num">4</span><div><dt>메뉴 제목</dt><dd>메뉴 섹션 헤딩.</dd></div></div>
+        <div class="row"><span class="num">5</span><div><dt>섹션 블록</dt><dd>메뉴 안내 · 소스 이미지 · 티저 영상 · 패키지/매장 안내·CTA 등 구역별로 편집합니다.</dd></div></div>
+        <div class="row"><span class="num">6</span><div><dt>저장</dt><dd>페이지 설정 전체를 저장합니다.</dd></div></div>
+      </div>
+    </section>
+
+    <!-- 06 members -->
+    <section class="chapter" id="s06">
+      <h2 class="section-title">6. 회원 관리</h2>
       <p class="section-sub">/admin/members — 카카오 로그인 고객</p>
       <figure class="shot">
         <img src="screenshots/06-members.png" alt="회원 목록" />
@@ -328,7 +382,7 @@
         <div class="row"><span class="num">3</span><div><dt>보기</dt><dd>회원 상세(프로필·삭제)로 이동합니다.</dd></div></div>
       </div>
 
-      <h2 class="section-title" style="margin-top:2rem">5-1. 회원 상세</h2>
+      <h2 class="section-title" style="margin-top:2rem">6-1. 회원 상세</h2>
       <p class="section-sub">/admin/members/[id]</p>
       <figure class="shot">
         <img src="screenshots/06b-member-detail.png" alt="회원 상세" />
@@ -342,9 +396,9 @@
       </div>
     </section>
 
-    <!-- 06 banners -->
-    <section class="chapter" id="s06">
-      <h2 class="section-title">6. 배너</h2>
+    <!-- 07 banners -->
+    <section class="chapter" id="s07">
+      <h2 class="section-title">7. 배너</h2>
       <p class="section-sub">/admin/banners — 홈 intro HTML/CSS</p>
       <figure class="shot">
         <img src="screenshots/07-banners.png" alt="배너 목록" />
@@ -357,7 +411,7 @@
         <div class="row"><span class="num">4</span><div><dt>수정</dt><dd>HTML/CSS·링크·노출 여부를 편집합니다.</dd></div></div>
       </div>
 
-      <h2 class="section-title" style="margin-top:2rem">6-1. 배너 편집</h2>
+      <h2 class="section-title" style="margin-top:2rem">7-1. 배너 편집</h2>
       <figure class="shot">
         <img src="screenshots/07b-banner-edit.png" alt="배너 편집" />
       </figure>
@@ -373,8 +427,8 @@
     </section>
 
     <!-- 08 notices -->
-    <section class="chapter" id="s07">
-      <h2 class="section-title">7. 공지사항</h2>
+    <section class="chapter" id="s08">
+      <h2 class="section-title">8. 공지사항</h2>
       <p class="section-sub">/admin/notices — 상단 바 공지 (노출은 한 건만)</p>
       <figure class="shot">
         <img src="screenshots/08-notices.png" alt="공지 목록" />
@@ -387,7 +441,7 @@
         <div class="row"><span class="num">4</span><div><dt>수정</dt><dd>문구·다국어·노출을 편집합니다.</dd></div></div>
       </div>
 
-      <h2 class="section-title" style="margin-top:2rem">7-1. 공지 편집</h2>
+      <h2 class="section-title" style="margin-top:2rem">8-1. 공지 편집</h2>
       <figure class="shot">
         <img src="screenshots/08b-notice-edit.png" alt="공지 편집" />
       </figure>
@@ -401,9 +455,9 @@
       </div>
     </section>
 
-    <!-- 08 kakao -->
-    <section class="chapter" id="s08">
-      <h2 class="section-title">8. 카카오톡 · 알림톡</h2>
+    <!-- 09 kakao -->
+    <section class="chapter" id="s09">
+      <h2 class="section-title">9. 카카오톡 · 알림톡</h2>
       <p class="section-sub">/admin/kakao — 회원가입 알림톡 로그 (API 연동 전은 로그만 기록)</p>
       <figure class="shot">
         <img src="screenshots/09-kakao.png" alt="카카오톡 알림톡 화면" />
@@ -417,7 +471,7 @@
         <div class="row"><span class="num">5</span><div><dt>기록하기</dt><dd>수동 발송 로그를 저장합니다. 각 로그 카드의 「재전송」으로 다시 기록할 수 있습니다.</dd></div></div>
       </div>
 
-      <h2 class="section-title" style="margin-top:2rem">8-1. 알림톡 템플릿</h2>
+      <h2 class="section-title" style="margin-top:2rem">9-1. 알림톡 템플릿</h2>
       <figure class="shot">
         <img src="screenshots/09b-kakao-templates.png" alt="알림톡 템플릿" />
       </figure>
