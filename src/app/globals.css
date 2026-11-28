@@ -441,6 +441,16 @@ body:has(.dev-site-banner) .announce {
   border-bottom-color: var(--ink);
 }
 
+@media (max-width: 899px) {
+  .hd__top > a.wordmark {
+    font-size: 14px;
+  }
+
+  .hd__util {
+    gap: 2px;
+  }
+}
+
 @media (min-width: 900px) {
   .hd__nav {
     display: flex;
