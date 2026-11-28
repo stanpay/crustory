@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductDetailContent } from "@/components/pages/ProductDetailContent";
 import { parseImages, PRODUCT_IMAGE_FALLBACK } from "@/lib/format";
 import { messages, OG_LOCALE, pickLocalized } from "@/lib/i18n";
 import { getRequestLocale } from "@/lib/i18n/request-locale";
-import { sanitizeDetailHtml } from "@/lib/product-detail";
+import {
+  deprioritizeDetailImages,
+  sanitizeDetailHtml,
+} from "@/lib/product-detail";
 import {
   getProductForPdp,
   getRelatedProducts,
@@ -51,8 +55,12 @@ export default async function ProductDetailPage({ params }: Props) {
   const product = await getProductForPdp(slug);
   if (!product || !product.published) notFound();
 
-  const relatedRows = await getRelatedProducts(product.id);
   const images = parseImages(product.images);
+  const heroSrc = images[0] || PRODUCT_IMAGE_FALLBACK;
+  // 관련 상품 조회보다 먼저 preload 힌트를 보내 갤러리 LCP를 앞당긴다.
+  preload(heroSrc, { as: "image", fetchPriority: "high" });
+
+  const relatedRows = await getRelatedProducts(product.id);
 
   return (
     <>
@@ -75,7 +83,9 @@ export default async function ProductDetailPage({ params }: Props) {
           descriptionI18n: product.descriptionI18n,
           images: product.images,
           saleType: product.saleType,
-          detailHtml: sanitizeDetailHtml(product.detailHtml),
+          detailHtml: deprioritizeDetailImages(
+            sanitizeDetailHtml(product.detailHtml),
+          ),
           detailCss: product.detailCss,
         }}
         related={relatedRows.map(toPublicProductListItem)}

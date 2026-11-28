@@ -154,3 +154,20 @@ export function scopeDetailCss(css: string, scope = ".pdp-custom-detail") {
 export function hasDetailContent(html: string) {
   return sanitizeDetailHtml(html).length > 0;
 }
+
+/**
+ * 커스텀 상세 HTML 이미지는 갤러리 LCP보다 아래로 둔다.
+ * loading/fetchpriority가 없는 img에 lazy + low를 붙여 대역폭 경쟁을 줄인다.
+ */
+export function deprioritizeDetailImages(html: string) {
+  return html.replace(/<img\b([^>]*)>/gi, (full, rawAttrs: string) => {
+    let attrs = rawAttrs;
+    if (!/\bloading\s*=/i.test(attrs)) {
+      attrs += ' loading="lazy"';
+    }
+    if (!/\bfetchpriority\s*=/i.test(attrs)) {
+      attrs += ' fetchpriority="low"';
+    }
+    return `<img${attrs}>`;
+  });
+}
