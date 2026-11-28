@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Gowun_Batang } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { Analytics } from "@/components/Analytics";
 import { DevSiteBanner } from "@/components/layout/DevSiteBanner";
@@ -15,14 +14,6 @@ import {
 } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import "./globals.css";
-
-const gowun = Gowun_Batang({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  preload: false,
-  display: "swap",
-  variable: "--font-gowun",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -79,7 +70,7 @@ export default async function RootLayout({
   });
 
   return (
-    <html lang={initialLocale} className={gowun.variable}>
+    <html lang={initialLocale}>
       <head>
         <link
           rel="stylesheet"

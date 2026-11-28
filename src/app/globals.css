@@ -30,7 +30,7 @@
 
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo",
     "Noto Sans KR", sans-serif;
-  --font-serif: var(--font-gowun), "Gowun Batang", "AppleMyungjo", serif;
+  --font-serif: var(--font-sans);
 
   --wrap: 1360px;
   --gutter: clamp(16px, 4vw, 40px);
