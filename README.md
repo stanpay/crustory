@@ -55,16 +55,16 @@ URL의 경로만 `/postgres` ↔ `/crustory_dev`로 바꾸면 됩니다.
 ### 카카오 로그인
 
 1. [카카오 개발자](https://developers.kakao.com)에서 앱 생성
-2. **플랫폼**에 사이트 도메인 등록 (`crustory.co.kr`, Preview/로컬 도메인)
+2. **플랫폼**에 사이트 도메인 등록 (`www.crustory.co.kr`, Preview/로컬 도메인)
 3. **Redirect URI** (환경별로 모두 등록):
-   - Production: `https://crustory.co.kr/api/auth/kakao/callback`
+   - Production: `https://www.crustory.co.kr/api/auth/kakao/callback`
    - Preview(dev): `https://<dev-branch-url>/api/auth/kakao/callback`
    - Local: `http://localhost:3000/api/auth/kakao/callback`
 4. Android 앱 복귀는 `crustory://auth/callback` 딥링크
 5. REST API 키를 `.env`의 `KAKAO_REST_API_KEY`에 넣기
 
 Vercel 환경변수:
-- **Production** `NEXT_PUBLIC_SITE_URL` = `https://crustory.co.kr`
+- **Production** `NEXT_PUBLIC_SITE_URL` = `https://www.crustory.co.kr`
 - **Preview** `NEXT_PUBLIC_SITE_URL` = Preview(dev) 고정 URL (또는 비우고 요청 Host 사용)
 
 시크릿 키에 `NEXT_PUBLIC_` 접두어를 붙이지 마세요.

@@ -9,10 +9,10 @@ const HOME_INTRO_SRC = "/images/banners/home-intro-default.webp";
 
 /** Locale-scoped intro banner (alt per language). */
 export const DEFAULT_HOME_BANNER_HTML = [
-  `<section data-locale="ko"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="러니 — 홈 intro" /></section>`,
-  `<section data-locale="en"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie — home intro" /></section>`,
-  `<section data-locale="zh"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie — 首页介绍" /></section>`,
-  `<section data-locale="ja"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie — ホーム紹介" /></section>`,
+  `<section data-locale="ko"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="러니" /></section>`,
+  `<section data-locale="en"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie" /></section>`,
+  `<section data-locale="zh"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie" /></section>`,
+  `<section data-locale="ja"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie" /></section>`,
 ].join("");
 
 export const DEFAULT_HOME_BANNER_CSS = `.banner-fill {
