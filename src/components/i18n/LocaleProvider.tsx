@@ -11,6 +11,7 @@ import {
 import {
   LOCALE_COOKIE,
   detectBrowserLocale,
+  interpolate,
   isLocale,
   messages,
   type Locale,
@@ -20,7 +21,7 @@ import {
 type LocaleContextValue = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  t: (key: MessageKey) => string;
+  t: (key: MessageKey, vars?: Record<string, string | number>) => string;
 };
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -69,7 +70,10 @@ export function LocaleProvider({
   }, []);
 
   const t = useCallback(
-    (key: MessageKey) => messages[locale][key] ?? messages.en[key] ?? key,
+    (key: MessageKey, vars?: Record<string, string | number>) => {
+      const raw = messages[locale][key] ?? messages.en[key] ?? key;
+      return interpolate(raw, vars);
+    },
     [locale],
   );
 

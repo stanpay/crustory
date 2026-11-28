@@ -3,17 +3,18 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Brand assets",
-  description: "crustory 로고·파비콘·비율별 다운로드 자산",
+  description: "CRUSTORY 로고·파비콘·비율별 다운로드 자산",
   robots: { index: false, follow: false },
 };
 
 const packs = [
   {
-    title: "워드마크 (투명)",
+    title: "로고 (투명)",
     items: [
       { name: "1600×400 PNG", href: "/brand/download/crustory-wordmark-transparent-1600x400.png" },
       { name: "2400×600 PNG", href: "/brand/download/crustory-wordmark-transparent-2400x600.png" },
       { name: "SVG", href: "/brand/wordmark.svg" },
+      { name: "로고 + We bake stories SVG", href: "/brand/lockup.svg" },
     ],
   },
   {
@@ -27,7 +28,7 @@ const packs = [
     ],
   },
   {
-    title: "모노그램 c (파비콘용)",
+    title: "말발굽 U 심볼 (파비콘용)",
     items: [
       { name: "512×512", href: "/brand/download/crustory-mark-1x1-512.png" },
       { name: "1024×1024", href: "/brand/download/crustory-mark-1x1-1024.png" },
@@ -71,11 +72,12 @@ export default function BrandPage() {
           Brand
         </p>
         <h1 className="serif" style={{ margin: "8px 0 12px", fontSize: "clamp(32px, 5vw, 48px)" }}>
-          crustory 로고
+          CRUSTORY 로고
         </h1>
         <p className="muted" style={{ marginBottom: 40, maxWidth: "42em" }}>
-          Pretendard ExtraBold, letter-spacing -0.055em. 잉크(#1e1b17) on 페이퍼(#f3f0e8).
-          가로·세로 가운데 정렬. 작은 파비콘은 가독성을 위해 <b>c</b> 모노그램을 사용합니다.
+          브랜드 매뉴얼 v2.0 공식 로고입니다. 검정(#000000) 로고는 흰색·베이지(#E8D7C3) 바탕에,
+          검정 바탕에는 흰색 로고를 씁니다. 화면에서는 높이 20px 이상으로 쓰고, 작은 파비콘에는
+          말발굽 <b>U</b> 심볼을 사용합니다.
         </p>
 
         <div
@@ -89,13 +91,13 @@ export default function BrandPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/logo-1x1.png"
-            alt="crustory 1:1 로고"
+            alt="CRUSTORY 1:1 로고"
             style={{ width: "100%", borderRadius: 4, border: "1px solid var(--line)" }}
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/wordmark.png"
-            alt="crustory 워드마크"
+            alt="CRUSTORY 로고"
             style={{
               width: "100%",
               background: "var(--paper-2)",

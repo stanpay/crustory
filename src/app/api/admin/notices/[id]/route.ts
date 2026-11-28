@@ -7,6 +7,7 @@ type Ctx = { params: Promise<{ id: string }> };
 
 const patchSchema = z.object({
   title: z.string().trim().min(1).optional(),
+  titleI18n: z.string().optional(),
   active: z.boolean().optional(),
 });
 
@@ -39,6 +40,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
                 linkLabel: null,
               }
             : {}),
+          ...(body.titleI18n !== undefined ? { titleI18n: body.titleI18n } : {}),
           ...(body.active !== undefined ? { active: body.active } : {}),
         },
       });

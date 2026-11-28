@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getAdminSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { parseImages, parseOptions } from "@/lib/format";
+import { toFormLocalizedMap } from "@/lib/i18n";
 import { ProductForm } from "@/components/admin/ProductForm";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,8 +34,10 @@ export default async function AdminEditProductPage({ params }: Props) {
         mode="edit"
         initial={{
           name: product.name,
+          nameI18n: toFormLocalizedMap(product.nameI18n),
           slug: product.slug,
           description: product.description,
+          descriptionI18n: toFormLocalizedMap(product.descriptionI18n),
           detailHtml: product.detailHtml,
           detailCss: product.detailCss,
           price: product.price,

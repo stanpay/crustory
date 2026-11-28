@@ -22,8 +22,10 @@ export default async function AdminNewProductPage() {
         mode="create"
         initial={{
           name: "",
+          nameI18n: { en: "", zh: "", ja: "" },
           slug: "",
           description: "",
+          descriptionI18n: { en: "", zh: "", ja: "" },
           detailHtml: "",
           detailCss: "",
           price: 0,

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 const createSchema = z.object({
   title: z.string().trim().min(1),
+  titleI18n: z.string().default("{}"),
   active: z.boolean().optional(),
 });
 
@@ -40,6 +41,7 @@ export async function POST(req: Request) {
       return tx.notice.create({
         data: {
           title: body.title,
+          titleI18n: body.titleI18n || "{}",
           body: "",
           linkHref: null,
           linkLabel: null,

@@ -16,12 +16,14 @@ export async function GET(_req: Request, ctx: Ctx) {
 
 const patchSchema = z.object({
   name: z.string().min(1).optional(),
+  nameI18n: z.string().optional(),
   slug: z
     .string()
     .min(1)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "슬러그 형식이 올바르지 않습니다.")
     .optional(),
   description: z.string().min(1).optional(),
+  descriptionI18n: z.string().optional(),
   detailHtml: z.string().optional(),
   detailCss: z.string().optional(),
   price: z.number().int().nonnegative().optional(),

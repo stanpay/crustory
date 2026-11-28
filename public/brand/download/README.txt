@@ -1,25 +1,24 @@
 CRUSTORY brand download pack
 ============================
 
-Typography: Pretendard ExtraBold, letter-spacing -0.055em
-Ink: #1e1b17
-Paper: #f3f0e8
+Source: CRUSTORY Brand Identity Guidelines v2.0 (2026-11-10)
+Logo: CRUSTORY wordmark with the horseshoe "U" (outlines, do not retype or redraw)
+Colours: black #000000 on white #FFFFFF or beige #E8D7C3; white on black for the inverted lockup
+Minimum size: 20px high on screen, 3mm in print. Keep 0.3x (x = logo height) clear space.
 
-Wordmark assets center "crustory" horizontally and vertically.
-Small favicons (16/32/48) use the "c" monogram for legibility.
-Apple / PWA icons use the full centered wordmark.
+Small favicons (16/32/48) use the solid "U"; larger icons keep the horseshoe nail holes.
 
 Files:
-- crustory-wordmark-transparent-*.png  transparent wordmark
-- crustory-1x1-*.png                   square lockup on paper
-- crustory-1x1-*-inverted.png          paper on ink
-- crustory-mark-1x1-*.png              "c" monogram
+- crustory-wordmark-transparent-*.png  transparent logo
+- crustory-1x1-*.png                   square lockup on white
+- crustory-1x1-*-inverted.png          white on black
+- crustory-mark-1x1-*.png              horseshoe "U" symbol
 - crustory-4x3-*.png / crustory-3x4-*  photo / post ratios
 - crustory-16x9-*.png                  widescreen
-- crustory-og-1200x630.png             Open Graph
-- crustory-favicon-*.png               browser icons (monogram)
-- crustory-apple-180.png               apple touch icon (wordmark)
-- crustory-pwa-*.png                   PWA icons (wordmark)
+- crustory-og-1200x630.png             Open Graph (logo + "We bake stories" on beige)
+- crustory-favicon-*.png               browser icons ("U" symbol)
+- crustory-apple-180.png               apple touch icon ("U" symbol)
+- crustory-pwa-*.png                   PWA icons ("U" symbol)
 
-SVG masters live one level up in /brand/
+SVG masters live one level up in /brand/ (wordmark.svg, lockup.svg, mark.svg, logo-1x1.svg)
 Web download page: /brand

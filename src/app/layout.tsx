@@ -75,7 +75,7 @@ export default async function RootLayout({
   const activeNotice = await prisma.notice.findFirst({
     where: { active: true },
     orderBy: { updatedAt: "desc" },
-    select: { title: true },
+    select: { title: true, titleI18n: true },
   });
 
   return (

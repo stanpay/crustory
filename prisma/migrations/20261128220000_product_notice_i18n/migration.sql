@@ -1,0 +1,6 @@
+-- AlterTable
+ALTER TABLE "Product" ADD COLUMN "nameI18n" TEXT NOT NULL DEFAULT '{}';
+ALTER TABLE "Product" ADD COLUMN "descriptionI18n" TEXT NOT NULL DEFAULT '{}';
+
+-- AlterTable
+ALTER TABLE "Notice" ADD COLUMN "titleI18n" TEXT NOT NULL DEFAULT '{}';
