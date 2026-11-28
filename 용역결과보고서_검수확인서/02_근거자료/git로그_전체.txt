@@ -1,0 +1,24 @@
+2026-11-28 | 2faf179 | jpark | Merge branch 'dev' into main
+2026-11-28 | 8640da5 | jpark | 네이버 www 소유확인용 HTML 인증 파일을 추가한다.
+2026-11-28 | 818d771 | jpark | Merge branch 'dev' into main
+2026-11-28 | ea57080 | jpark | 검색엔진용 메타·사이트맵·JSON-LD와 네이버 소유확인 파일을 추가한다.
+2026-11-28 | b5f8d4d | jpark | 헤드라인 세리프(Gowun Batang)를 Pretendard로 통일한다.
+2026-11-28 | 7bef789 | jpark | 상품 상세·홈 배너·알림톡 관리를 확장하고, PDP를 실제 판매 수준 다국어 HTML로 채운다.
+2026-11-28 | ca3c318 | jpark | 브랜드 매뉴얼 반영·실사 에셋·상품/공지 i18n·페이지 콘텐츠 분리로 사이트 완성도를 올린다.
+2026-11-25 | 4077268 | jpark | Merge branch 'dev' into main
+2026-11-25 | 6ed8407 | jpark | 카카오 로그인 리다이렉트를 요청 Host 기준으로 맞추고, 관리자 GA4 방문객 페이지를 추가한다.
+2026-11-25 | 7a64915 | jpark | 각종 md파일 추가
+2026-11-25 | 44c3248 | jpark | Microsoft Clarity를 Analytics에 추가해 사용자 행동을 수집한다.
+2026-11-25 | 5d99005 | jpark | 요청하지 않은 todo.md를 제거한다.
+2026-11-25 | d68c6d0 | jpark | 다국어(i18n) 1차와 관리자 회원 관리를 추가한다.
+2026-11-25 | 07b6005 | jpark | GTM(GA4) 연동을 gtag 직접 호출에서 컨테이너 로드로 전환한다.
+2026-11-24 | aa253e4 | jpark | 관리자 상품 UX를 대폭 개선하고, PDP 커스텀 상세(HTML/CSS)와 목록 인라인 편집을 추가한다.
+2026-11-23 | 1c085cf | jpark | 공지 상단바를 마크다운 기반으로 단순화하고, 관리자 미리보기·dev 배너 표현을 다듬는다.
+2026-11-23 | 37b80bb | jpark | 관리자 카카오 로그인·공지 관리·dev 배너를 추가하고 로컬/Preview DB를 분리한다.
+2026-11-23 | a8a2f07 | jpark | Update environment configuration by removing Toss Payments keys, adding Firebase service account JSON, and enhancing .gitignore for Android build files. Remove outdated development environment documentation and update README to reflect changes in app structure and features.
+2026-11-15 | 02eff22 | jpark | Refactor admin dashboard data fetching to use a single raw SQL query for improved performance. Update admin session handling to include user details and adjust password hashing strength in seed script.
+2026-11-15 | 3757b19 | jpark | Update admin login page to set default password for easier access during development.
+2026-11-15 | 0ec4ac0 | jpark | Update favicon, enhance wordmark styling in CSS, and improve layout metadata for better branding. Adjust footer and header components for consistent wordmark presentation.
+2026-11-15 | 7c0664c | jpark | Update environment configuration to use Supabase Postgres, add Kakao login support, and enhance product management features. Modify database schema and update README for new setup instructions. Include styling for admin image upload and crop functionality.
+2026-11-15 | fbec812 | jpark | first commit
+2026-11-14 | 1f6fb8c | jpark | Initial commit from Create Next App
