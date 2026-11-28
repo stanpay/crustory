@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ProductInquiry } from "@/components/shop/ProductInquiry";
 import { DetailTabs } from "@/components/shop/DetailTabs";
+import { ImageCarousel } from "@/components/shop/ImageCarousel";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { ProductCustomDetail } from "@/components/shop/ProductCustomDetail";
 import { business } from "@/lib/business";
-import { PRODUCT_IMAGE_FALLBACK, formatPrice, parseImages } from "@/lib/format";
+import { formatPrice, parseImages } from "@/lib/format";
 import { pickLocalized } from "@/lib/i18n";
 
 export type ProductDetailData = {
@@ -42,7 +43,6 @@ export function ProductDetailContent({
 }) {
   const { locale, t } = useLocale();
   const images = parseImages(product.images);
-  const image = images[0] || PRODUCT_IMAGE_FALLBACK;
   const isPre = product.saleType === "PREORDER";
   const displayName = pickLocalized(product.name, product.nameI18n, locale);
   const displayDescription = pickLocalized(
@@ -63,16 +63,13 @@ export function ProductDetailContent({
 
         <div className="pdp">
           <div className="pdp__gallery">
-            <div className="pdp__shot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt={displayName} width={800} height={800} />
-            </div>
-            {images.slice(1).map((src) => (
-              <div className="pdp__shot" key={src}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" width={800} height={800} loading="lazy" />
-              </div>
-            ))}
+            <ImageCarousel
+              images={images}
+              alt={displayName}
+              className="pdp__shot"
+              width={800}
+              height={800}
+            />
           </div>
 
           <div className="pdp__info">

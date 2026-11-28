@@ -782,22 +782,32 @@ body:has(.dev-site-banner) .announce {
   overflow: hidden;
 }
 
-.product-card__image img {
-  width: 100%;
-  height: 100%;
+.product-card__image .img-carousel,
+.product-card__image .img-carousel__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.product-card__image .img-carousel__track img {
   object-fit: contain;
   padding: 8%;
   transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.product-card:hover .product-card__image img {
+.product-card:hover .product-card__image .img-carousel__track img {
   transform: scale(1.04) rotate(-1.5deg);
+}
+
+.product-card__image .img-carousel__nav {
+  width: 30px;
+  height: 30px;
 }
 
 .product-card__tag {
   position: absolute;
   top: 12px;
   left: 12px;
+  z-index: 3;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--red);
@@ -884,29 +894,123 @@ body:has(.dev-site-banner) .announce {
 }
 
 .pdp__gallery {
-  display: grid;
-  gap: 8px;
+  position: relative;
 }
 
-.pdp__shot {
+.pdp__shot.img-carousel {
   aspect-ratio: 1;
   background: var(--tile);
-  display: grid;
-  /* 행 높이를 타일 높이로 고정 — 정사각형이 아닌 사진도 잘리지 않고 contain 된다 */
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
   overflow: hidden;
 }
 
-.pdp__shot img {
-  width: 100%;
-  height: 100%;
+.pdp__shot .img-carousel__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.pdp__shot .img-carousel__track img {
   object-fit: contain;
   padding: 10%;
 }
 
-.pdp__shot--scene {
-  background: var(--paper-2);
+/* ── Image carousel ──────────────────────────────────────── */
+.img-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+.img-carousel__frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.img-carousel__track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.img-carousel__track.is-instant {
+  transition: none;
+}
+
+.img-carousel__track img {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img-carousel__track {
+    transition: none;
+  }
+}
+
+.img-carousel__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.img-carousel__nav:hover {
+  background: var(--paper);
+}
+
+.img-carousel__nav:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.img-carousel__nav--prev {
+  left: 10px;
+}
+
+.img-carousel__nav--next {
+  right: 10px;
+}
+
+.img-carousel__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.img-carousel__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+  transition: background 0.45s ease;
+}
+
+.img-carousel__dot.is-active {
+  background: var(--ink);
 }
 
 .pdp__info {
