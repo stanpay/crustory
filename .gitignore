@@ -67,3 +67,12 @@ android/.gradle/
 
 # Sensitive business documents
 참고/사업자등록증*.pdf
+
+# Large local design/reference assets (keep on disk, do not track)
+참고/디자인/
+참고/CRUSTORY_*.html
+
+# Report capture duplicates / bulky drafts
+용역결과보고서_검수확인서/**/캡처/*_원본.png
+용역결과보고서_검수확인서/**/캡처/*_doc.png
+용역결과보고서_검수확인서/v0.19_초안/
