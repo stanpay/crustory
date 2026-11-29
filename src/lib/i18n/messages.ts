@@ -983,25 +983,43 @@ const dict = {
     zh: "商品与购买",
     ja: "商品・購入案内",
   },
-  guideShopBody: {
+  guideShopBodyBefore: {
     ko: "Shop은 상품 소개용입니다. 궁금한 점은",
     en: "Shop is for browsing products. Leave questions via",
-    zh: "Shop 用于介绍商品。有疑问请",
+    zh: "Shop 用于介绍商品。有疑问请通过",
     ja: "Shopは商品紹介用です。ご質問は",
   },
+  guideShopBodyAfter: {
+    ko: "로 남겨 주세요.",
+    en: ".",
+    zh: "联系我们。",
+    ja: "までお寄せください。",
+  },
   guidePizzaTitle: { ko: "매장·피자", en: "Store & pizza", zh: "门店与披萨", ja: "店舗・ピザ" },
-  guidePizzaBody: {
-    ko: "피자·매장 이용은 아래 Pizza 페이지와 인스타그램 공지를 참고해 주세요.",
-    en: "For pizza and store info, see the Pizza page below and Instagram updates.",
-    zh: "披萨与门店信息请参考下方 Pizza 页面与 Instagram 公告。",
-    ja: "ピザ・店舗のご利用は下記PizzaページとInstagramのお知らせをご覧ください。",
+  guidePizzaBodyBefore: {
+    ko: "피자·매장 이용은 아래",
+    en: "For pizza and store info, see the",
+    zh: "披萨与门店信息请参考下方",
+    ja: "ピザ・店舗のご利用は下記",
+  },
+  guidePizzaBodyAfter: {
+    ko: "페이지와 인스타그램 공지를 참고해 주세요.",
+    en: "page below and Instagram updates.",
+    zh: "页面与 Instagram 公告。",
+    ja: "ページとInstagramのお知らせをご覧ください。",
   },
   guideAccountTitle: { ko: "계정", en: "Account", zh: "账户", ja: "アカウント" },
-  guideAccountBody: {
+  guideAccountBodyBefore: {
     ko: "카카오 로그인으로 계정을 만들 수 있으며, 삭제는",
     en: "You can create an account with Kakao login. Request deletion on the",
     zh: "可通过 Kakao 登录创建账户，删除请前往",
     ja: "カカオログインでアカウントを作れます。削除は",
+  },
+  guideAccountBodyAfter: {
+    ko: "페이지에서 요청할 수 있습니다.",
+    en: "page.",
+    zh: "页面。",
+    ja: "ページから申請できます。",
   },
 
   // —— privacy ——
@@ -1120,10 +1138,10 @@ const dict = {
     ja: "7. 個人情報保護責任者・お問い合わせ",
   },
   privacyS6Body: {
-    ko: "개인정보 관련 문의·권리 행사는 아래로 연락해 주세요.\n• 책임자: 대표 {ceo}\n• 이메일: {email}\n• 카카오 채널: 문의하기\n• 인스타그램: {instagram}",
-    en: "For privacy questions or rights requests:\n• Officer: CEO {ceo}\n• Email: {email}\n• Kakao channel: Contact us\n• Instagram: {instagram}",
-    zh: "隐私相关咨询与权利行使请联系：\n• 负责人：代表人 {ceo}\n• 邮箱：{email}\n• Kakao 频道：咨询\n• Instagram：{instagram}",
-    ja: "個人情報に関するお問い合わせ・権利行使は下記へ。\n• 責任者：代表 {ceo}\n• メール：{email}\n• カカオチャネル：お問い合わせ\n• Instagram：{instagram}",
+    ko: "개인정보 관련 문의·권리 행사는 아래로 연락해 주세요.\n• 책임자: 대표 {ceo}",
+    en: "For privacy questions or rights requests:\n• Officer: CEO {ceo}",
+    zh: "隐私相关咨询与权利行使请联系：\n• 负责人：代表人 {ceo}",
+    ja: "個人情報に関するお問い合わせ・権利行使は下記へ。\n• 責任者：代表 {ceo}",
   },
   privacyS7Title: {
     ko: "8. 방침의 변경",

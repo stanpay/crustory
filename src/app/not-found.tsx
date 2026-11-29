@@ -11,12 +11,12 @@ export default async function NotFound() {
       <header className="page-head" style={{ paddingTop: 0 }}>
         <h1>{m.notFoundTitle}</h1>
         <p>{m.notFoundLead}</p>
+        <p style={{ marginTop: "1.25rem" }}>
+          <Link href="/" className="btn btn-primary">
+            {m.notFoundHome}
+          </Link>
+        </p>
       </header>
-      <p>
-        <Link href="/" className="btn btn-primary">
-          {m.notFoundHome}
-        </Link>
-      </p>
     </div>
   );
 }
