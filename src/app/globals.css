@@ -453,6 +453,11 @@ body:has(.dev-site-banner) .announce {
   .hd__util {
     gap: 2px;
   }
+
+  /* 좁은 폭: 로그인은 햄버거 메뉴 하단만 사용 (로고·KO 겹침 방지) */
+  .hd__auth-btn {
+    display: none;
+  }
 }
 
 /* 가장 좁은 폭: Menu 라벨 숨기고 간격 확보 */
