@@ -54,7 +54,7 @@
 
 body {
   margin: 0;
-  min-width: 300px;
+  min-width: 280px;
   overflow-x: hidden;
   background: var(--paper);
   color: var(--ink);
@@ -1068,8 +1068,9 @@ body:has(.dev-site-banner) .announce {
   padding: 10%;
 }
 
-/* 폰 가로: 갤러리·정보를 나란히 두고 이미지 높이 제한 */
-@media (max-width: 899px) and (max-height: 500px) {
+/* 폰 가로(600–799): 갤러리·정보를 나란히 두고 이미지 높이 제한.
+   좁고 짧은 세로(플립 커버 등)에는 적용하지 않음. */
+@media (min-width: 600px) and (max-width: 799px) and (max-height: 500px) and (orientation: landscape) {
   .pdp {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: 16px;
@@ -1384,7 +1385,7 @@ body:has(.dev-site-banner) .announce {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 800px) {
   .pdp {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: clamp(32px, 5vw, 80px);
@@ -1589,7 +1590,7 @@ body:has(.dev-site-banner) .announce {
   gap: 12px 28px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 800px) {
   .intro {
     width: min(var(--wrap), 100%);
     margin-inline: auto;
@@ -1603,6 +1604,25 @@ body:has(.dev-site-banner) .announce {
 
   .intro__text {
     padding: 48px clamp(40px, 6vw, 96px);
+  }
+}
+
+/* 짧은 가로(폴드/듀오 커버 등): 800 미만이어도 intro 2열 */
+@media (min-width: 600px) and (max-width: 799px) and (max-height: 520px) and (orientation: landscape) {
+  .intro {
+    width: min(var(--wrap), 100%);
+    margin-inline: auto;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 0;
+  }
+
+  .intro__art {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .intro__text {
+    padding: 24px clamp(20px, 4vw, 48px);
   }
 }
 
