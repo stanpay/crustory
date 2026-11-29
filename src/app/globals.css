@@ -1062,7 +1062,9 @@ body:has(.dev-site-banner) .announce {
 }
 
 .pdp__shot .img-carousel__track img {
+  /* width/height 100% 박스 안에서 원본보다 키우지 않음 */
   object-fit: scale-down;
+  object-position: center;
   padding: 10%;
 }
 
