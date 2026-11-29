@@ -15,7 +15,12 @@ export const DEFAULT_HOME_BANNER_HTML = [
   `<section data-locale="ja"><img class="banner-fill" src="${HOME_INTRO_SRC}" alt="Runie" /></section>`,
 ].join("");
 
-export const DEFAULT_HOME_BANNER_CSS = `.banner-fill {
+export const DEFAULT_HOME_BANNER_CSS = `section {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.banner-fill {
   width: 100%;
   height: 100%;
   object-fit: cover;

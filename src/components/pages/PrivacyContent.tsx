@@ -24,8 +24,6 @@ export function PrivacyContent() {
   const legalNote = t("privacyLegalNote");
   const contactBody = interpolate(t("privacyS6Body"), {
     ceo: business.ceo,
-    email: business.email,
-    instagram: business.instagramHandle,
   });
 
   return (

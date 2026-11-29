@@ -16,24 +16,26 @@ export function GuideContent() {
         <section>
           <h2>{t("guideShopTitle")}</h2>
           <p>
-            {t("guideShopBody")}{" "}
+            {t("guideShopBodyBefore")}{" "}
             <a href={business.kakaoChannel} target="_blank" rel="noreferrer">
               {t("contactUs")}
             </a>
+            {t("guideShopBodyAfter")}
           </p>
         </section>
         <section>
           <h2>{t("guidePizzaTitle")}</h2>
           <p>
-            {t("guidePizzaBody")}{" "}
-            <Link href="/pizza">Pizza</Link>
+            {t("guidePizzaBodyBefore")}{" "}
+            <Link href="/pizza">Pizza</Link> {t("guidePizzaBodyAfter")}
           </p>
         </section>
         <section>
           <h2>{t("guideAccountTitle")}</h2>
           <p>
-            {t("guideAccountBody")}{" "}
-            <Link href="/account">{t("account")}</Link>
+            {t("guideAccountBodyBefore")}{" "}
+            <Link href="/account">{t("account")}</Link>{" "}
+            {t("guideAccountBodyAfter")}
           </p>
         </section>
       </div>
