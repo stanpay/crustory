@@ -63,7 +63,7 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/members" className="btn btn-ghost">회원 관리</Link>
         <Link href="/admin/banners" className="btn btn-ghost">배너 관리</Link>
         <Link href="/admin/notices" className="btn btn-ghost">공지 관리</Link>
-        <Link href="/admin/kakao" className="btn btn-ghost">카카오톡</Link>
+        <Link href="/admin/kakao" className="btn btn-ghost">알림톡</Link>
       </div>
     </div>
   );

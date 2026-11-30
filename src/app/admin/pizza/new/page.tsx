@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { emptyPizzaForm, PizzaForm, type PizzaKindValue } from "@/components/admin/PizzaForm";
+import { PizzaForm, type PizzaKindValue } from "@/components/admin/PizzaForm";
 import { getAdminSession } from "@/lib/auth";
+import { emptyLocalizedMap } from "@/lib/i18n";
 
 type Props = { searchParams: Promise<{ kind?: string }> };
 
@@ -25,7 +26,23 @@ export default async function AdminNewPizzaPage({ searchParams }: Props) {
       <p className="section-text">
         시그니처는 이미지와 함께, 메뉴는 이름·가격·설명으로 `/pizza`에 표시됩니다.
       </p>
-      <PizzaForm mode="create" initial={emptyPizzaForm(kind)} />
+      <PizzaForm
+        mode="create"
+        initial={{
+          kind,
+          name: "",
+          nameI18n: emptyLocalizedMap(),
+          meta: "",
+          metaI18n: emptyLocalizedMap(),
+          description: "",
+          descriptionI18n: emptyLocalizedMap(),
+          priceLabel: "",
+          priceLabelI18n: emptyLocalizedMap(),
+          imageUrl: "",
+          published: true,
+          sortOrder: 0,
+        }}
+      />
     </div>
   );
 }

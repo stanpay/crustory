@@ -58,6 +58,7 @@ model Customer {
   kakaoId      String       @unique
   email        String?
   name         String?
+  phone        String?
   profileImage String?
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @updatedAt
@@ -219,24 +220,41 @@ model PizzaItem {
   @@index([kind, published, sortOrder])
 }
 
-/// 알림톡 발송 로그. 현재는 회원가입(SIGNUP)만. 실제 PG/알림톡 API 연동 전.
+/// 알림톡 발송 로그. 현재는 회원가입(signup)만. Aligo 연동.
 model AlimtalkLog {
-  id            String   @id @default(cuid())
-  /// SIGNUP (향후 ORDER 등)
-  kind          String   @default("SIGNUP")
-  /// PENDING | DELIVERED | FAILED | SKIPPED
-  status        String   @default("PENDING")
-  phone         String   @default("")
+  id            String    @id @default(cuid())
+  /// signup
+  kind          String    @default("signup")
+  /// pending | alimtalk | sms | failed
+  result        String    @default("pending")
+  phone         String    @default("")
   customerId    String?
   customerName  String?
-  providerMsgId String?
-  manual        Boolean  @default(false)
-  errorMessage  String?
-  /// JSON 템플릿 변수 등
-  payload       String   @default("{}")
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  tplCode       String?
+  message       String?
+  /// Aligo mid
+  mid           String?
+  smid          String?
+  atRslt        String?
+  atRsltMessage String?
+  smsState      String?
+  failReason    String?
+  /// Aligo raw JSON
+  response      String    @default("{}")
+  sentBy        String?
+  resendOf      String?
+  checkedAt     DateTime?
+  checkCount    Int       @default(0)
+  alertedAt     DateTime?
+  atReqAt       DateTime?
+  atSentAt      DateTime?
+  atResultAt    DateTime?
+  atReportAt    DateTime?
+  smsSentAt     DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 
   @@index([kind, createdAt])
-  @@index([status])
+  @@index([result])
+  @@index([customerId, kind])
 }
