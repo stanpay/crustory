@@ -1,0 +1,206 @@
+[
+  {
+    "name": "U01_홈",
+    "route": "/",
+    "ok": true,
+    "file": "U01_홈.png"
+  },
+  {
+    "name": "U02_OUR_STORY",
+    "route": "/our-story",
+    "ok": true,
+    "file": "U02_OUR_STORY.png"
+  },
+  {
+    "name": "U03_MEET_RUNIE",
+    "route": "/meet-runie",
+    "ok": true,
+    "file": "U03_MEET_RUNIE.png"
+  },
+  {
+    "name": "U04_PIZZA",
+    "route": "/pizza",
+    "ok": true,
+    "file": "U04_PIZZA.png"
+  },
+  {
+    "name": "U05_SHOP",
+    "route": "/shop",
+    "ok": true,
+    "file": "U05_SHOP.png"
+  },
+  {
+    "name": "U06_문의",
+    "route": "/contact",
+    "ok": true,
+    "file": "U06_문의.png"
+  },
+  {
+    "name": "U07_이용안내",
+    "route": "/policies/guide",
+    "ok": true,
+    "file": "U07_이용안내.png"
+  },
+  {
+    "name": "U08_이용약관",
+    "route": "/policies/terms",
+    "ok": true,
+    "file": "U08_이용약관.png"
+  },
+  {
+    "name": "U09_개인정보",
+    "route": "/policies/privacy",
+    "ok": true,
+    "file": "U09_개인정보.png"
+  },
+  {
+    "name": "U10_로그인",
+    "route": "/login",
+    "ok": true,
+    "file": "U10_로그인.png"
+  },
+  {
+    "name": "U11_계정",
+    "route": "/account",
+    "ok": true,
+    "file": "U11_계정.png"
+  },
+  {
+    "name": "U12_JEJU_GUIDE",
+    "route": "/jeju-guide",
+    "ok": true,
+    "file": "U12_JEJU_GUIDE.png"
+  },
+  {
+    "name": "U13_브랜드",
+    "route": "/brand",
+    "ok": true,
+    "file": "U13_브랜드.png"
+  },
+  {
+    "name": "U14_상품상세",
+    "route": "/shop/[slug]",
+    "ok": true,
+    "file": "U14_상품상세.png"
+  },
+  {
+    "name": "A01_대시보드",
+    "route": "/admin",
+    "ok": true,
+    "file": "A01_대시보드.png"
+  },
+  {
+    "name": "A02_방문객",
+    "route": "/admin/visitors",
+    "ok": true,
+    "file": "A02_방문객.png"
+  },
+  {
+    "name": "A03_상품목록",
+    "route": "/admin/products",
+    "ok": true,
+    "file": "A03_상품목록.png"
+  },
+  {
+    "name": "A04_상품등록",
+    "route": "/admin/products/new",
+    "ok": true,
+    "file": "A04_상품등록.png"
+  },
+  {
+    "name": "A17_상품수정",
+    "route": "/admin/products/[slug]/edit",
+    "ok": true,
+    "file": "A17_상품수정.png"
+  },
+  {
+    "name": "A06_회원목록",
+    "route": "/admin/members",
+    "ok": true,
+    "file": "A06_회원목록.png"
+  },
+  {
+    "name": "A18_회원상세",
+    "route": "/admin/members/[id]",
+    "ok": true,
+    "file": "A18_회원상세.png"
+  },
+  {
+    "name": "A07_배너목록",
+    "route": "/admin/banners",
+    "ok": true,
+    "file": "A07_배너목록.png"
+  },
+  {
+    "name": "A08_배너등록",
+    "route": "/admin/banners/new",
+    "ok": true,
+    "file": "A08_배너등록.png"
+  },
+  {
+    "name": "A19_배너수정",
+    "route": "/admin/banners/[id]/edit",
+    "ok": true,
+    "file": "A19_배너수정.png"
+  },
+  {
+    "name": "A09_공지목록",
+    "route": "/admin/notices",
+    "ok": true,
+    "file": "A09_공지목록.png"
+  },
+  {
+    "name": "A10_공지등록",
+    "route": "/admin/notices/new",
+    "ok": true,
+    "file": "A10_공지등록.png"
+  },
+  {
+    "name": "A20_공지수정",
+    "route": "/admin/notices/[id]/edit",
+    "ok": true,
+    "file": "A20_공지수정.png"
+  },
+  {
+    "name": "A11_피자목록",
+    "route": "/admin/pizza",
+    "ok": true,
+    "file": "A11_피자목록.png"
+  },
+  {
+    "name": "A12_피자등록",
+    "route": "/admin/pizza/new",
+    "ok": true,
+    "file": "A12_피자등록.png"
+  },
+  {
+    "name": "A21_피자수정",
+    "route": "/admin/pizza/[id]/edit",
+    "ok": true,
+    "file": "A21_피자수정.png"
+  },
+  {
+    "name": "A13_피자설정",
+    "route": "/admin/pizza/settings",
+    "ok": true,
+    "file": "A13_피자설정.png"
+  },
+  {
+    "name": "A14_카카오",
+    "route": "/admin/kakao",
+    "ok": true,
+    "file": "A14_카카오.png"
+  },
+  {
+    "name": "A15_카카오템플릿",
+    "route": "/admin/kakao/templates",
+    "ok": true,
+    "file": "A15_카카오템플릿.png"
+  },
+  {
+    "name": "A16_관리자로그인",
+    "route": "/admin/login",
+    "ok": true,
+    "file": "A16_관리자로그인.png"
+  }
+]
