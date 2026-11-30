@@ -3697,6 +3697,12 @@ body:has(.dev-site-banner) .announce {
   line-height: 1.45;
 }
 
+.alimtalk-admin__banner.is-ok {
+  background: #eef7ee;
+  border-color: #c5e0c5;
+  color: #2e4a2e;
+}
+
 .alimtalk-admin__tabs {
   display: flex;
   gap: 4px;
@@ -3718,13 +3724,55 @@ body:has(.dev-site-banner) .announce {
   border-bottom-color: var(--ink);
 }
 
+.alimtalk-admin__filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .alimtalk-admin__filter {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
   font-size: 0.9rem;
   cursor: pointer;
+}
+
+.alimtalk-fail-badge {
+  display: inline-flex;
+  min-width: 1.25rem;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #c62828;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.alimtalk-admin__hint {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  color: #6b6560;
+  line-height: 1.4;
+}
+
+.alimtalk-admin__alert {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #f0e0b8;
+  background: #fff8e8;
+  font-size: 0.85rem;
+  color: #5c5346;
 }
 
 .alimtalk-admin__toast {
@@ -3739,14 +3787,26 @@ body:has(.dev-site-banner) .announce {
   padding: 0;
   display: grid;
   gap: 10px;
-  max-width: 560px;
+  max-width: 640px;
 }
 
 .alimtalk-log-card {
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 14px 14px 12px;
+  padding: 12px 14px;
   background: #fff;
+}
+
+.alimtalk-log-card__toggle {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 .alimtalk-log-card__top {
@@ -3779,6 +3839,10 @@ body:has(.dev-site-banner) .announce {
   background: #6d6a63;
 }
 
+.alimtalk-status.is-sms {
+  background: #1565c0;
+}
+
 .alimtalk-manual {
   display: inline-flex;
   font-size: 0.72rem;
@@ -3789,15 +3853,6 @@ body:has(.dev-site-banner) .announce {
   color: #5c574f;
 }
 
-.alimtalk-log-card__title {
-  margin: 10px 0 0;
-  font-size: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  align-items: baseline;
-}
-
 .alimtalk-log-card__sub {
   font-size: 0.9rem;
   font-weight: 500;
@@ -3805,7 +3860,7 @@ body:has(.dev-site-banner) .announce {
 }
 
 .alimtalk-log-card__meta {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   font-size: 0.82rem;
   color: #6b6560;
 }
@@ -3831,6 +3886,10 @@ body:has(.dev-site-banner) .announce {
   cursor: pointer;
 }
 
+.alimtalk-resend.is-primary {
+  color: #c62828;
+}
+
 .alimtalk-resend:disabled {
   opacity: 0.55;
   cursor: wait;
@@ -3839,7 +3898,26 @@ body:has(.dev-site-banner) .announce {
 .alimtalk-log-card__err {
   margin: 8px 0 0;
   font-size: 0.78rem;
-  color: #8a6a3a;
+  color: #c62828;
+}
+
+.alimtalk-log-card__detail {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #eeeae3;
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.alimtalk-log-card__detail dt {
+  color: #6b6560;
+}
+
+.alimtalk-log-card__message {
+  white-space: pre-wrap;
+  margin: 0;
 }
 
 .alimtalk-log-empty {
@@ -3849,6 +3927,317 @@ body:has(.dev-site-banner) .announce {
   font-size: 0.9rem;
   border: 1px dashed var(--line);
   border-radius: 12px;
+}
+
+.alimtalk-muted {
+  color: #6b6560;
+}
+
+.alimtalk-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.alimtalk-timeline__row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.alimtalk-timeline__label {
+  color: #6b6560;
+}
+
+.alimtalk-timeline__time {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+
+.alimtalk-timeline__note {
+  font-family: inherit;
+  color: #6b6560;
+}
+
+.alimtalk-timeline__gap {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #6b6560;
+}
+
+.alimtalk-send-dialog {
+  max-width: 520px;
+  width: calc(100% - 24px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.alimtalk-send-dialog__head {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.alimtalk-send-dialog__head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.alimtalk-send-dialog__head p {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #6b6560;
+}
+
+.alimtalk-send-dialog__body {
+  padding: 14px 18px;
+  overflow-y: auto;
+  flex: 1;
+  display: grid;
+  gap: 14px;
+}
+
+.alimtalk-send-dialog__foot {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.alimtalk-send-dialog__section {
+  display: grid;
+  gap: 8px;
+}
+
+.alimtalk-send-dialog__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b6560;
+}
+
+.alimtalk-send-dialog__field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+
+.alimtalk-send-dialog__input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.alimtalk-send-dialog__error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c62828;
+}
+
+.alimtalk-send-dialog__ok {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #2e7d32;
+}
+
+.alimtalk-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.alimtalk-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.alimtalk-chip.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.alimtalk-chip__code {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+.alimtalk-customer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.alimtalk-customer-item {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #f0ece6;
+  background: none;
+  text-align: left;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 2px;
+}
+
+.alimtalk-customer-item span {
+  font-size: 0.75rem;
+  color: #6b6560;
+}
+
+.alimtalk-customer-item.is-active {
+  background: #f7f5f0;
+}
+
+.alimtalk-customer-empty {
+  padding: 12px;
+  font-size: 0.85rem;
+  color: #6b6560;
+  text-align: center;
+}
+
+.alimtalk-prepared {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 4px 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7f5f0;
+  font-size: 0.85rem;
+}
+
+.alimtalk-prepared dt {
+  color: #6b6560;
+}
+
+.alimtalk-preview {
+  white-space: pre-wrap;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fef9c340;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.alimtalk-preview__missing {
+  color: #c62828;
+  font-weight: 700;
+}
+
+.alimtalk-templates__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.alimtalk-template-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.alimtalk-template-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+}
+
+.alimtalk-template-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.alimtalk-template-card h2 {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.alimtalk-template-card__body {
+  margin: 10px 0 0;
+  padding: 12px 14px;
+  background: #f7f5f0;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.alimtalk-template-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.alimtalk-template-comments {
+  margin: 10px 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: #6b6560;
+}
+
+.alimtalk-kakao-preview {
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e5e0d8;
+  max-width: 280px;
+}
+
+.alimtalk-kakao-preview__bar {
+  background: #fee500;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #191919;
+}
+
+.alimtalk-kakao-preview__bubble {
+  padding: 12px;
+  background: #fff;
+  white-space: pre-wrap;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.alimtalk-button-row {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {

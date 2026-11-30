@@ -83,20 +83,18 @@ export async function GET(req: Request) {
           },
         });
 
-    // 신규 가입: 알림톡 연동 전이라 PENDING 로그만 남김
+    // 신규 가입: 알림톡 (키·번호 없으면 skip — 실패 로그 남기지 않음)
     if (!existingCustomer) {
-      await prisma.alimtalkLog.create({
-        data: {
-          kind: "SIGNUP",
-          status: "PENDING",
-          phone: "",
-          customerId: customer.id,
-          customerName: customer.name,
-          manual: false,
-          errorMessage: "알림톡 연동 전 — 실제 발송되지 않았습니다.",
-          payload: JSON.stringify({ template: "signup", note: "auto_signup" }),
-        },
+      const { sendSignupAlimtalk } = await import("@/lib/alimtalk-send");
+      const result = await sendSignupAlimtalk({
+        customerId: customer.id,
+        name: customer.name,
       });
+      if (result.skipped) {
+        console.info("signup alimtalk skipped", customer.id, result.skipped);
+      } else if (!result.sent) {
+        console.warn("signup alimtalk failed", customer.id, result.error);
+      }
     }
 
     const sessionToken = await createCustomerSessionToken(customer.id);

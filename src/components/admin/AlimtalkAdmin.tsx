@@ -1,95 +1,110 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ALIMTALK_KIND_LABEL,
-  ALIMTALK_STATUS_LABEL,
+  ALIMTALK_RESULT_LABEL,
+  type AlimtalkResult,
+  maskPhone,
 } from "@/lib/alimtalk";
+import { AlimtalkSendDialog } from "@/components/admin/AlimtalkSendDialog";
+import {
+  AlimtalkTimeline,
+  type TimelineProfile,
+} from "@/components/admin/AlimtalkTimeline";
 
 export type AlimtalkLogRow = {
   id: string;
   kind: string;
-  status: string;
+  result: string;
   phone: string;
-  phoneMasked: string;
+  phoneMasked?: string;
   customerId: string | null;
   customerName: string | null;
-  providerMsgId: string | null;
-  manual: boolean;
-  errorMessage: string | null;
+  tplCode: string | null;
+  message: string | null;
+  mid: string | null;
+  smid: string | null;
+  atRslt: string | null;
+  atRsltMessage: string | null;
+  smsState: string | null;
+  failReason: string | null;
+  sentBy: string | null;
+  resendOf: string | null;
+  checkedAt: string | null;
+  alertedAt: string | null;
+  atReqAt: string | null;
+  atSentAt: string | null;
+  atResultAt: string | null;
+  atReportAt: string | null;
+  smsSentAt: string | null;
   createdAt: string;
 };
 
 type Props = {
-  logs: AlimtalkLogRow[];
+  initialLogs: AlimtalkLogRow[];
+  initialProfiles?: Record<string, TimelineProfile>;
+  initialConnected?: boolean;
 };
 
-function statusClass(status: string) {
-  if (status === "DELIVERED") return "is-ok";
-  if (status === "FAILED") return "is-fail";
+function resultClass(result: string) {
+  const v = ALIMTALK_RESULT_LABEL[result as AlimtalkResult]?.variant;
+  if (v === "ok") return "is-ok";
+  if (v === "fail") return "is-fail";
+  if (v === "sms") return "is-sms";
   return "is-pending";
 }
 
-export function AlimtalkAdmin({ logs: initial }: Props) {
-  const router = useRouter();
+export function AlimtalkAdmin({
+  initialLogs,
+  initialProfiles = {},
+  initialConnected = false,
+}: Props) {
+  const [logs, setLogs] = useState(initialLogs);
+  const [profiles, setProfiles] = useState(initialProfiles);
+  const [connected, setConnected] = useState(initialConnected);
   const [failedOnly, setFailedOnly] = useState(false);
-  const [manualOpen, setManualOpen] = useState(false);
-  const [phone, setPhone] = useState("");
-  const [customerName, setCustomerName] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [sending, setSending] = useState<string | null>(null);
+  const [error, setError] = useState("");
   const [msg, setMsg] = useState("");
-  const [resendingId, setResendingId] = useState<string | null>(null);
 
-  const logs = useMemo(() => {
-    if (!failedOnly) return initial;
-    return initial.filter((l) => l.status === "FAILED");
-  }, [initial, failedOnly]);
-
-  async function onManualSubmit(e: FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setMsg("");
+  const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/admin/alimtalk", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          kind: "SIGNUP",
-          phone,
-          customerName: customerName.trim() || undefined,
-        }),
-      });
+      if (connected) {
+        await fetch("/api/admin/alimtalk/check-results", { method: "POST" }).catch(
+          () => undefined,
+        );
+      }
+      const res = await fetch("/api/admin/alimtalk");
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "기록 실패");
-      setMsg(data.message || "기록했습니다.");
-      setPhone("");
-      setCustomerName("");
-      setManualOpen(false);
-      router.refresh();
-    } catch (err) {
-      setMsg(err instanceof Error ? err.message : "기록 실패");
-    } finally {
-      setBusy(false);
+      if (!res.ok) throw new Error(data.error || "로그 조회 실패");
+      setLogs(data.logs || []);
+      setProfiles(data.profiles || {});
+      setConnected(Boolean(data.connected));
+      setError("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "로그를 다시 읽지 못했습니다.");
     }
-  }
+  }, [connected]);
 
-  async function onResend(id: string) {
-    setResendingId(id);
-    setMsg("");
-    try {
-      const res = await fetch(`/api/admin/alimtalk/${id}/resend`, { method: "POST" });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "재전송 실패");
-      setMsg(data.message || "재전송을 기록했습니다.");
-      router.refresh();
-    } catch (err) {
-      setMsg(err instanceof Error ? err.message : "재전송 실패");
-    } finally {
-      setResendingId(null);
-    }
-  }
+  useEffect(() => {
+    setLogs(initialLogs);
+    setProfiles(initialProfiles);
+    setConnected(initialConnected);
+  }, [initialLogs, initialProfiles, initialConnected]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => void load(), 60_000);
+    return () => window.clearInterval(timer);
+  }, [load]);
+
+  const visible = useMemo(
+    () => (failedOnly ? logs.filter((l) => l.result === "failed") : logs),
+    [logs, failedOnly],
+  );
+  const failedCount = logs.filter((l) => l.result === "failed").length;
 
   return (
     <div className="alimtalk-admin">
@@ -99,14 +114,14 @@ export function AlimtalkAdmin({ logs: initial }: Props) {
             카카오톡
           </h1>
           <p className="section-text" style={{ marginBottom: 0 }}>
-            알림톡 발송 로그 · 현재는 회원가입만
+            알림톡 발송 로그 · 회원가입
           </p>
         </div>
         <div className="alimtalk-admin__actions">
           <button
             type="button"
             className="btn btn-dark"
-            onClick={() => setManualOpen(true)}
+            onClick={() => setSending("new")}
           >
             수동 발송
           </button>
@@ -116,9 +131,13 @@ export function AlimtalkAdmin({ logs: initial }: Props) {
         </div>
       </div>
 
-      <div className="alimtalk-admin__banner" role="status">
-        알림톡 API는 아직 연동되지 않았습니다. 수동 발송·재전송·회원가입 시 로그만
-        남깁니다. 연동 후 실제 발송으로 전환됩니다.
+      <div
+        className={`alimtalk-admin__banner ${connected ? "is-ok" : ""}`}
+        role="status"
+      >
+        {connected
+          ? "알리고가 연결되어 있습니다. 발송·결과 확인이 동작합니다."
+          : "알리고 API 키가 없습니다. ALIGO_API_KEY · ALIGO_USER_ID · ALIGO_SENDER_KEY 를 설정하면 실발송됩니다."}
       </div>
 
       <div className="alimtalk-admin__tabs" role="tablist">
@@ -127,122 +146,144 @@ export function AlimtalkAdmin({ logs: initial }: Props) {
         </span>
       </div>
 
-      <label className="alimtalk-admin__filter">
-        <input
-          type="checkbox"
-          checked={failedOnly}
-          onChange={(e) => setFailedOnly(e.target.checked)}
-        />
-        실패만 보기
-      </label>
+      <div className="alimtalk-admin__filter-row">
+        <label className="alimtalk-admin__filter">
+          <input
+            type="checkbox"
+            checked={failedOnly}
+            onChange={(e) => setFailedOnly(e.target.checked)}
+          />
+          실패만 보기
+          {failedCount > 0 ? (
+            <span className="alimtalk-fail-badge">{failedCount}</span>
+          ) : null}
+        </label>
+        <button type="button" className="btn btn-ghost" onClick={() => void load()}>
+          새로고침
+        </button>
+      </div>
 
+      <p className="alimtalk-admin__hint">
+        알림톡이 실패하면 같은 내용이 문자로 갑니다(ALIGO_SENDER 설정 시). 서버가 1분마다
+        결과를 확인합니다.
+      </p>
+
+      {error && (
+        <div className="alimtalk-admin__alert" role="alert">
+          <span>{error}</span>
+          <button type="button" className="btn btn-ghost" onClick={() => void load()}>
+            다시 시도
+          </button>
+        </div>
+      )}
       {msg && <p className="alimtalk-admin__toast">{msg}</p>}
 
       <ul className="alimtalk-log-list">
-        {logs.map((log) => (
-          <li key={log.id} className="alimtalk-log-card">
-            <div className="alimtalk-log-card__top">
-              <span className={`alimtalk-status ${statusClass(log.status)}`}>
-                {ALIMTALK_STATUS_LABEL[log.status] || log.status}
-              </span>
-              {log.manual ? (
-                <span className="alimtalk-manual">수동 발송</span>
-              ) : null}
-            </div>
-            <p className="alimtalk-log-card__title">
-              <strong>{ALIMTALK_KIND_LABEL[log.kind] || log.kind}</strong>
-              {log.customerName ? (
-                <span className="alimtalk-log-card__sub">{log.customerName}</span>
-              ) : null}
-            </p>
-            {log.customerId ? (
-              <p className="alimtalk-log-card__meta">회원 {log.customerId.slice(0, 8)}…</p>
-            ) : null}
-            <p className="alimtalk-log-card__meta">
-              {new Date(log.createdAt).toLocaleString("ko-KR")}
-            </p>
-            <div className="alimtalk-log-card__foot">
-              <span>
-                {log.phoneMasked}
-                {log.providerMsgId ? ` · ${log.providerMsgId}` : ""}
-              </span>
+        {visible.map((log) => {
+          const resultMeta =
+            ALIMTALK_RESULT_LABEL[log.result as AlimtalkResult] ||
+            ALIMTALK_RESULT_LABEL.pending;
+          const expanded = openId === log.id;
+          return (
+            <li key={log.id} className="alimtalk-log-card">
               <button
                 type="button"
-                className="alimtalk-resend"
-                disabled={resendingId === log.id}
-                onClick={() => onResend(log.id)}
+                className="alimtalk-log-card__toggle"
+                onClick={() => setOpenId(expanded ? null : log.id)}
               >
-                {resendingId === log.id ? "기록 중…" : "재전송"}
+                <div className="alimtalk-log-card__top">
+                  <span className={`alimtalk-status ${resultClass(log.result)}`}>
+                    {resultMeta.label}
+                  </span>
+                  <strong>{ALIMTALK_KIND_LABEL[log.kind] || log.kind}</strong>
+                  {log.customerName ? (
+                    <span className="alimtalk-log-card__sub">{log.customerName}</span>
+                  ) : null}
+                  {log.sentBy ? (
+                    <span className="alimtalk-manual">
+                      {log.resendOf ? "재전송" : "수동 발송"}
+                    </span>
+                  ) : null}
+                </div>
+                <p className="alimtalk-log-card__meta">
+                  {new Date(log.createdAt).toLocaleString("ko-KR")}
+                  {" · "}
+                  {log.phoneMasked || maskPhone(log.phone)}
+                  {log.tplCode ? ` · ${log.tplCode}` : ""}
+                </p>
+                {log.failReason ? (
+                  <p className="alimtalk-log-card__err">{log.failReason}</p>
+                ) : null}
               </button>
-            </div>
-            {log.errorMessage ? (
-              <p className="alimtalk-log-card__err">{log.errorMessage}</p>
-            ) : null}
+
+              {(log.phone || log.mid) && (
+                <div className="alimtalk-log-card__foot">
+                  <span>{log.mid ? `mid ${log.mid}` : ""}</span>
+                  <button
+                    type="button"
+                    className={`alimtalk-resend ${log.result === "failed" ? "is-primary" : ""}`}
+                    onClick={() => setSending(log.id)}
+                  >
+                    재전송
+                  </button>
+                </div>
+              )}
+
+              {expanded && (
+                <dl className="alimtalk-log-card__detail">
+                  <dt>시간 (초)</dt>
+                  <dd>
+                    <AlimtalkTimeline
+                      log={log}
+                      profile={
+                        log.customerId ? profiles[log.customerId] : null
+                      }
+                    />
+                  </dd>
+                  <dt>알림톡 결과</dt>
+                  <dd>
+                    {log.atRslt
+                      ? `${log.atRslt} · ${log.atRsltMessage ?? ""}`
+                      : "아직 없음"}
+                  </dd>
+                  <dt>대체문자</dt>
+                  <dd>
+                    {log.smid
+                      ? `${log.smsState ?? "확인 중"} (smid ${log.smid})`
+                      : "없음"}
+                  </dd>
+                  <dt>마지막 확인</dt>
+                  <dd>
+                    {log.checkedAt
+                      ? new Date(log.checkedAt).toLocaleString("ko-KR")
+                      : "-"}
+                  </dd>
+                  <dt>보낸 내용</dt>
+                  <dd className="alimtalk-log-card__message">
+                    {log.message || "-"}
+                  </dd>
+                </dl>
+              )}
+            </li>
+          );
+        })}
+        {visible.length === 0 && (
+          <li className="alimtalk-log-empty">
+            {failedOnly ? "실패한 발송이 없습니다." : "표시할 알림톡 로그가 없습니다."}
           </li>
-        ))}
-        {logs.length === 0 && (
-          <li className="alimtalk-log-empty">표시할 알림톡 로그가 없습니다.</li>
         )}
       </ul>
 
-      {manualOpen && (
-        <div
-          className="admin-crop-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-label="회원가입 알림톡 수동 발송"
-          onClick={() => !busy && setManualOpen(false)}
-        >
-          <div
-            className="admin-crop-modal"
-            style={{ maxWidth: 420, padding: 20 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h2 style={{ margin: "0 0 8px", fontSize: "1.15rem" }}>수동 발송</h2>
-            <p style={{ margin: "0 0 16px", fontSize: "0.85rem", color: "#6b6560" }}>
-              회원가입 템플릿 로그를 남깁니다. 연동 전이므로 실제 알림톡은 가지 않습니다.
-            </p>
-            <form onSubmit={onManualSubmit}>
-              <div className="form-field">
-                <label htmlFor="alimtalk-phone">휴대폰 번호</label>
-                <input
-                  id="alimtalk-phone"
-                  type="tel"
-                  inputMode="numeric"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="01012345678"
-                  required
-                  autoFocus
-                />
-              </div>
-              <div className="form-field">
-                <label htmlFor="alimtalk-name">이름 (선택)</label>
-                <input
-                  id="alimtalk-name"
-                  type="text"
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  placeholder="홍길동"
-                />
-              </div>
-              <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-                <button type="submit" className="btn btn-dark" disabled={busy}>
-                  {busy ? "기록 중…" : "기록하기"}
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  disabled={busy}
-                  onClick={() => setManualOpen(false)}
-                >
-                  취소
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      <AlimtalkSendDialog
+        open={sending !== null}
+        logId={sending && sending !== "new" ? sending : null}
+        onClose={() => setSending(null)}
+        onSent={() => {
+          setMsg("발송 요청을 접수했습니다.");
+          setSending(null);
+          void load();
+        }}
+      />
     </div>
   );
 }

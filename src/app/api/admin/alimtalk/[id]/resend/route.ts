@@ -1,47 +1,75 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
+import { isAlimtalkConfigured } from "@/lib/alimtalk";
+import { prepareSignup, sendSignupAlimtalk } from "@/lib/alimtalk-send";
 import { prisma } from "@/lib/prisma";
-import { maskPhone } from "@/lib/alimtalk";
 
-type Ctx = { params: Promise<{ id: string }> };
-
-/** 재전송 — 연동 전이므로 새 PENDING 로그만 생성 */
-export async function POST(_req: Request, ctx: Ctx) {
+export async function POST(
+  _req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) {
   try {
-    await requireAdmin();
-    const { id } = await ctx.params;
+    const admin = await requireAdmin();
+    const { id } = await params;
+
     const existing = await prisma.alimtalkLog.findUnique({ where: { id } });
     if (!existing) {
       return NextResponse.json({ error: "로그를 찾을 수 없습니다." }, { status: 404 });
     }
 
-    const log = await prisma.alimtalkLog.create({
-      data: {
-        kind: existing.kind,
-        status: "PENDING",
-        phone: existing.phone,
-        customerId: existing.customerId,
-        customerName: existing.customerName,
-        manual: true,
-        errorMessage: "알림톡 연동 전 — 재전송 요청만 기록되었습니다.",
-        payload: JSON.stringify({
-          template: existing.kind.toLowerCase(),
-          note: "resend",
-          fromLogId: existing.id,
-        }),
-      },
+    const prepared = await prepareSignup({ logId: id });
+    if ("skipped" in prepared && prepared.skipped) {
+      return NextResponse.json({ error: prepared.skipped }, { status: 400 });
+    }
+    if (!("recipientPhone" in prepared) || !prepared.recipientPhone) {
+      return NextResponse.json(
+        { error: "받는 번호가 없어 다시 보낼 수 없습니다." },
+        { status: 400 },
+      );
+    }
+
+    const result = await sendSignupAlimtalk({
+      customerId: prepared.customerId,
+      phone: prepared.recipientPhone,
+      name: prepared.recipientName,
+      variables: prepared.variables,
+      force: true,
+      sentBy: admin.id,
+      resendOf: id,
     });
 
+    if (result.skipped) {
+      return NextResponse.json({
+        sent: false,
+        skipped: result.skipped,
+        connected: isAlimtalkConfigured(),
+        message: result.skipped,
+      });
+    }
+    if (!result.sent) {
+      return NextResponse.json(
+        {
+          sent: false,
+          error: result.error,
+          logId: result.logId,
+          connected: isAlimtalkConfigured(),
+        },
+        { status: 400 },
+      );
+    }
+
     return NextResponse.json({
-      log: { ...log, phoneMasked: maskPhone(log.phone) },
-      connected: false,
-      message: "재전송 요청을 기록했습니다. 알림톡 연동 후 실제 발송됩니다.",
+      sent: true,
+      mid: result.mid,
+      logId: result.logId,
+      connected: isAlimtalkConfigured(),
+      message: "재전송 요청을 접수했습니다. 1분쯤 뒤 로그에 결과가 반영됩니다.",
     });
   } catch (e) {
     if (e instanceof Error && e.message === "UNAUTHORIZED") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
     console.error(e);
-    return NextResponse.json({ error: "재전송 기록 실패" }, { status: 500 });
+    return NextResponse.json({ error: "재전송 실패" }, { status: 500 });
   }
 }
