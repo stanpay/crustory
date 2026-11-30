@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
   attachAdminSession,
@@ -83,18 +83,26 @@ export async function GET(req: Request) {
           },
         });
 
-    // 신규 가입: 알림톡 (키·번호 없으면 skip — 실패 로그 남기지 않음)
+    // 신규 가입 알림톡은 로그인 리다이렉트를 막지 않도록 응답 이후로 미룬다.
     if (!existingCustomer) {
-      const { sendSignupAlimtalk } = await import("@/lib/alimtalk-send");
-      const result = await sendSignupAlimtalk({
-        customerId: customer.id,
-        name: customer.name,
+      const customerId = customer.id;
+      const customerName = customer.name;
+      after(async () => {
+        try {
+          const { sendSignupAlimtalk } = await import("@/lib/alimtalk-send");
+          const result = await sendSignupAlimtalk({
+            customerId,
+            name: customerName,
+          });
+          if (result.skipped) {
+            console.info("signup alimtalk skipped", customerId, result.skipped);
+          } else if (!result.sent) {
+            console.warn("signup alimtalk failed", customerId, result.error);
+          }
+        } catch (e) {
+          console.warn("signup alimtalk error", customerId, e);
+        }
       });
-      if (result.skipped) {
-        console.info("signup alimtalk skipped", customer.id, result.skipped);
-      } else if (!result.sent) {
-        console.warn("signup alimtalk failed", customer.id, result.error);
-      }
     }
 
     const sessionToken = await createCustomerSessionToken(customer.id);
