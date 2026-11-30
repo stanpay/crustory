@@ -1,5 +1,5 @@
 /**
- * 알림톡 도착 결과 확인 (cron·관리자 폴링이 1분마다 부른다).
+ * 알림톡 도착 결과 확인 (관리자 수동 확인 + Vercel cron 일 1회).
  */
 
 import { aligoHistoryDetail, aligoSmsList } from "@/lib/aligo";
