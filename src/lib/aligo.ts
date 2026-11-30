@@ -40,17 +40,38 @@ async function postForm(
   data: Record<string, string>,
   attempts = 1,
 ): Promise<Record<string, unknown>> {
+  const proxyUrl = process.env.ALIGO_PROXY_URL?.trim() || "";
+  const proxySecret = process.env.ALIGO_PROXY_SECRET?.trim() || "";
   let last: Error | null = null;
   for (let i = 0; i < attempts; i++) {
     try {
-      const body = new URLSearchParams(data);
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
-      });
+      let res: Response;
+      if (proxyUrl) {
+        if (!proxySecret) {
+          throw new AligoError("ALIGO_PROXY_SECRET 이(가) 설정되지 않았습니다.");
+        }
+        res = await fetch(proxyUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Proxy-Secret": proxySecret,
+          },
+          body: JSON.stringify({ url, form: data }),
+        });
+      } else {
+        const body = new URLSearchParams(data);
+        res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+      }
       if (!res.ok) {
-        throw new AligoError(`알리고 응답 오류 (HTTP ${res.status})`);
+        throw new AligoError(
+          proxyUrl
+            ? `알리고 중계 응답 오류 (HTTP ${res.status})`
+            : `알리고 응답 오류 (HTTP ${res.status})`,
+        );
       }
       return (await res.json()) as Record<string, unknown>;
     } catch (e) {
